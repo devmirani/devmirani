@@ -753,17 +753,26 @@
   .range-ladder { border-left: 2px solid #ececec; margin: 0 0 22px 6px; }
   .range-row { display: flex; align-items: baseline; gap: 14px; padding: 9px 12px 9px 18px; position: relative; }
   .range-row::before { content: ''; position: absolute; left: -7px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: #d6d6d6; border: 2px solid #ffffff; }
-  .range-row.target::before { background: #9bc47a; }
+  /* Range map colors: support green, profit take blue, resistance red, bull/bear line gold (thick), watch-only gray dashed */
+  .range-row.target::before { background: #2f6fd0; }
   .range-row.price { background: #f7f7f5; border-radius: 0 8px 8px 0; }
   .range-row.price::before { background: #111111; }
-  .range-row.ceiling::before { background: #a8720f; }
-  .range-row.floor::before { background: #3b6d11; }
-  .range-row.below::before { background: #a8362e; }
+  .range-row.ceiling::before { background: #c0392b; }
+  .range-row.floor::before { background: #2e7d32; }
+  .range-row.below::before { background: #2e7d32; }
+  .range-row.mid::before { background: #ffffff; border: 2px dashed #9a9a9a; }
+  .range-row.line { background: #fdf6dc; border-radius: 0 8px 8px 0; }
+  .range-row.line::before { background: #d9a400; width: 16px; height: 16px; left: -9px; top: 14px; }
   .range-level { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #333333; min-width: 118px; flex-shrink: 0; }
   .range-row.price .range-level { color: #111111; font-weight: 700; }
-  .range-row.ceiling .range-level { color: #a8720f; font-weight: 600; }
-  .range-row.floor .range-level { color: #3b6d11; font-weight: 600; }
-  .range-row.below .range-level { color: #a8362e; }
+  .range-row.target .range-level { color: #2f6fd0; font-weight: 600; }
+  .range-row.ceiling .range-level { color: #c0392b; font-weight: 600; }
+  .range-row.floor .range-level { color: #2e7d32; font-weight: 600; }
+  .range-row.below .range-level { color: #2e7d32; }
+  .range-row.mid .range-level { color: #7a7a7a; }
+  .range-row.line .range-level { color: #8a6a00; font-weight: 800; font-size: 15px; }
+  .range-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'Inter', sans-serif; font-size: 12px; color: #6a6a6a; margin: 0 0 12px 0; }
+  .range-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
   .range-label { font-family: var(--font-voice); font-size: 14px; line-height: 1.65; color: #444444; }
   .range-notes { margin: 0; padding-left: 18px; }
   .range-notes li { font-family: var(--font-voice); font-size: 14px; line-height: 1.7; color: #333333; margin-bottom: 8px; }
@@ -1000,6 +1009,18 @@
   .po-dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; font-size: 12px; }
   .po-dl dt { color: var(--text2); }
   .po-dl dd { margin: 0; text-align: right; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  .tw-wrap { margin-bottom: 32px; }
+  .tw-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+  .tw-title { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#9a9a9a; font-family:'Inter',sans-serif; }
+  .tw-upd { font-size:11px; color:#9a9a9a; font-family:'Inter',sans-serif; }
+  .tw-item { padding:12px 0; border-top:1px solid #ececec; }
+  .tw-meta { font-size:12px; color:#9a9a9a; font-family:'Inter',sans-serif; margin-bottom:4px; }
+  .tw-meta a { color:#9a9a9a; text-decoration:none; }
+  .tw-meta a:hover { color:#111; }
+  .tw-text { font-size:14px; line-height:1.55; color:#111; font-family:'Inter',sans-serif; white-space:pre-wrap; }
+  .tw-hl { background: #fff1a8; border-radius: 3px; padding: 0 2px; }
+  .tw-more { font-size:12px; color:#6a6a6a; cursor:pointer; margin-top:8px; font-family:'Inter',sans-serif; background:none; border:none; padding:0; }
 </style>
 </head>
 <body>
@@ -1044,8 +1065,13 @@
 
       <div class="today-runner" id="td-runner-row">
         <span class="today-runner-dot" id="td-runner-dot"></span>
-        <span class="today-runner-text" id="td-runner-text">Holding 10% runners from 6992 FBD (11/25), 7385 FBD (12/02) &amp; 7328 FBD (12/03)</span>
-        <span class="today-runner-since" id="td-runner-since">since Wed 11/25 9:45AM, Wed 12/02 7:20PM &amp; Thu 12/03 7:30AM</span>
+        <span class="today-runner-text" id="td-runner-text">Holding a 10% runner from 7108 FBD (12/11)</span>
+        <span class="today-runner-since" id="td-runner-since">since Fri 12/11 11:30AM</span>
+      </div>
+
+      <div class="tw-wrap" id="td-tweets" style="display:none">
+        <div class="tw-head"><span class="tw-title">Adam on X</span><span class="tw-upd" id="td-tweets-upd"></span></div>
+        <div id="td-tweets-list"></div>
       </div>
 
       <div class="today-levels">
@@ -1103,6 +1129,7 @@
         <p class="range-headline" id="td-range-headline"></p>
         <p class="range-summary" id="td-range-summary"></p>
         <div class="today-targets-col-label">Range map (top to bottom)</div>
+        <div class="range-legend"><span><i style="background:#2e7d32"></i>Support</span><span><i style="background:#2f6fd0"></i>Profit take / target</span><span><i style="background:#c0392b"></i>Resistance</span><span><i style="background:#d9a400"></i>Bull/bear line</span><span><i style="background:#fff;border:2px dashed #9a9a9a;width:7px;height:7px"></i>Watch / add-on</span></div>
         <div class="range-ladder" id="td-range-ladder"></div>
         <div class="today-targets-col-label">How to read it</div>
         <ul class="range-notes" id="td-range-notes"></ul>
@@ -1251,13 +1278,353 @@ var weeks = [
 ];
 
 var trades = [
-  { id:233, date:"12/03/2026", entryTime:"7:21 PM", entryPrice:7386.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:4, account:"PA 2", tradeLabel:"7386 Long (PA 2)",
+  { id:276, date:"12/10/2026", entryTime:"10:47 AM", entryPrice:7178.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 2", tradeLabel:"7178 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7152.50,contracts:3,status:"stopped",pnl:-382.50,exitTime:"10:57 AM"}
+    ],
+    times:[{label: "Entry", value: "10:47 AM"},{label: "Stop", value: "10:57 AM (10 min 1 sec)"}],
+    totalPts:-76.50, totalPnl:-382.50, exitNote:"PA 2. MESZ6, 3 lots, Thursday 10:47 AM at 7178.00. All 3 lots stopped @ 7152.50 at 10:57 AM (-$382.50). Total -$382.50.", journal:"" },
+  { id:275, date:"12/10/2026", entryTime:"10:21 AM", entryPrice:7179.75, stopPrice:0, setup:"SHORT", result:"win", contracts:2, direction:"short", account:"PA 2", tradeLabel:"7180 Short (PA 2)",
+    targets:[
+      {label:"Cover 1",price:7156.00,contracts:1,status:"hit",pnl:118.75,exitTime:"10:25 AM"},
+      {label:"Cover 2",price:7162.50,contracts:1,status:"hit",pnl:86.25,exitTime:"10:40 AM"}
+    ],
+    times:[{label: "Entry", value: "10:21 AM"},{label: "Cover 1", value: "10:25 AM (3 min 20 sec)"},{label: "Cover 2", value: "10:40 AM (18 min 36 sec)"}],
+    totalPts:41.00, totalPnl:205.00, exitNote:"PA 2. MESZ6, 2 lots short, Thursday 10:21 AM at 7179.75. Covered 1 @ 7156.00 (+$118.75) at 10:25 AM and 1 @ 7162.50 (+$86.25) at 10:40 AM. Total +$205.00.", journal:"" },
+  { id:274, date:"12/10/2026", entryTime:"10:04 AM", entryPrice:7206.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7206 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7189.00,contracts:5,status:"stopped",pnl:-425.00,exitTime:"10:08 AM"}
+    ],
+    times:[{label: "Entry", value: "10:04 AM"},{label: "Stop", value: "10:08 AM (3 min 33 sec)"}],
+    totalPts:-85.00, totalPnl:-425.00, exitNote:"PA 2. MESZ6, 5 lots, Thursday 10:04 AM at 7206.00. All 5 lots stopped @ 7189.00 at 10:08 AM (-$425.00). Total -$425.00.", journal:"" },
+  { id:273, date:"12/10/2026", entryTime:"9:01 AM", entryPrice:7191.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:2, account:"PA 2", tradeLabel:"7192 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7183.00,contracts:2,status:"stopped",pnl:-87.50,exitTime:"9:18 AM"}
+    ],
+    times:[{label: "Entry", value: "9:01 AM"},{label: "Stop", value: "9:18 AM (17 min 2 sec)"}],
+    totalPts:-17.50, totalPnl:-87.50, exitNote:"PA 2. MESZ6, 2 lots, Thursday 9:01 AM at 7191.75. Both lots stopped @ 7183.00 at 9:18 AM (-$87.50). Total -$87.50.", journal:"" },
+  { id:272, date:"12/10/2026", entryTime:"1:07 AM", entryPrice:7216.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 1", tradeLabel:"7216 Long (Thu Overnight)",
+    targets:[
+      {label:"T1",price:7221.00,contracts:3,status:"hit",pnl:75.00,exitTime:"1:52 AM"},
+      {label:"Runner",price:7203.00,contracts:2,status:"stopped",pnl:-130.00,exitTime:"3:35 AM"}
+    ],
+    times:[{label: "Entry", value: "1:07 AM"},{label: "T1", value: "1:52 AM (45 min 2 sec)"},{label: "Runner", value: "3:35 AM (2 hr 28 min)"}],
+    totalPts:-11.00, totalPnl:-55.00, exitNote:"PA 1. MESZ6, 5 lots, Thursday 1:07 AM at 7216.00. Sold 3 @ 7221.00 (+$75.00) at 1:52 AM; the last 2 lots were stopped @ 7203.00 at 3:35 AM (-$130.00). Total -$55.00.", journal:"" },
+  { id:271, date:"12/10/2026", entryTime:"11:07 PM", entryPrice:7218.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 1", tradeLabel:"7219 Long (Wed Evening)",
+    targets:[
+      {label:"T1",price:7223.75,contracts:3,status:"hit",pnl:75.00,exitTime:"11:28 PM"},
+      {label:"Runner",price:7207.00,contracts:2,status:"stopped",pnl:-117.50,exitTime:"12:14 AM"}
+    ],
+    times:[{label: "Entry", value: "11:07 PM"},{label: "T1", value: "11:28 PM (21 min 2 sec)"},{label: "Runner", value: "12:14 AM (1 hr 6 min)"}],
+    totalPts:-8.50, totalPnl:-42.50, exitNote:"PA 1. MESZ6, 5 lots, Wednesday 11:07 PM at 7218.75. Sold 3 @ 7223.75 (+$75.00) at 11:28 PM; the last 2 lots were stopped @ 7207.00 at 12:14 AM (-$117.50). Total -$42.50.", journal:"" },
+  { id:270, date:"12/10/2026", entryTime:"9:00 PM", entryPrice:7192.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7192 Long (Wed Evening)",
+    targets:[
+      {label:"T1",price:7197.00,contracts:3,status:"hit",pnl:75.00,exitTime:"9:00 PM"},
+      {label:"T2",price:7205.00,contracts:1,status:"hit",pnl:65.00,exitTime:"9:18 PM"},
+      {label:"Runner",price:7187.00,contracts:1,status:"stopped",pnl:-25.00,exitTime:"8:55 AM"}
+    ],
+    times:[{label: "Entry", value: "9:00 PM"},{label: "T1", value: "9:00 PM (51 sec)"},{label: "T2", value: "9:18 PM (18 min 8 sec)"},{label: "Runner", value: "8:55 AM (about 12 hr)"}],
+    totalPts:23.00, totalPnl:115.00, exitNote:"PA 2. MESZ6, 5 lots, Wednesday 9:00 PM at 7192.00. Sold 3 @ 7197.00 (+$75.00) at 9:00 PM, 1 @ 7205.00 (+$65.00) at 9:18 PM; the last lot was stopped @ 7187.00 at 8:55 AM Thursday (-$25.00). Total +$115.00.", journal:"" },
+  { id:269, date:"12/09/2026", entryTime:"3:28 PM", entryPrice:7178.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7178 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7183.33,contracts:3,status:"hit",pnl:76.25,exitTime:"3:28 PM"},
+      {label:"T2",price:7201.50,contracts:1,status:"hit",pnl:116.25,exitTime:"3:40 PM"},
+      {label:"Runner",price:7212.25,contracts:1,status:"hit",pnl:170.00,exitTime:"3:43 PM"}
+    ],
+    times:[{label: "Entry", value: "3:28 PM"},{label: "T1", value: "3:28 PM (17 sec)"},{label: "T2", value: "3:40 PM (12 min 22 sec)"},{label: "Runner", value: "3:43 PM (14 min 38 sec)"}],
+    totalPts:72.50, totalPnl:362.50, exitNote:"PA 2. MESZ6, 5 lots, Wednesday 3:28 PM at 7178.25. Sold 1 @ 7183.50 (+$26.25) and 2 @ 7183.25 (+$50.00) at 3:28 PM, 1 @ 7201.50 (+$116.25) at 3:40 PM, 1 @ 7212.25 (+$170.00) at 3:43 PM. Total +$362.50.", journal:"" },
+  { id:268, date:"12/09/2026", entryTime:"2:37 PM", entryPrice:7203.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:2, account:"PA 2", tradeLabel:"7203 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7220.75,contracts:1,status:"hit",pnl:87.50,exitTime:"2:37 PM"},
+      {label:"Runner",price:7178.25,contracts:1,status:"stopped",pnl:-125.00,exitTime:"3:20 PM"}
+    ],
+    times:[{label: "Entry", value: "2:37 PM"},{label: "T1", value: "2:37 PM (43 sec)"},{label: "Runner", value: "3:20 PM (43 min 8 sec)"}],
+    totalPts:-7.50, totalPnl:-37.50, exitNote:"PA 2. MESZ6, 2 lots, Wednesday 2:37 PM at 7203.25. Sold 1 @ 7220.75 (+$87.50) at 2:37 PM; the last lot was stopped @ 7178.25 at 3:20 PM (-$125.00). Total -$37.50.", journal:"" },
+  { id:267, date:"12/09/2026", entryTime:"12:21 PM", entryPrice:7249.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7249 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7254.25,contracts:3,status:"hit",pnl:75.00,exitTime:"12:21 PM"},
+      {label:"Runner",price:7236.63,contracts:2,status:"stopped",pnl:-126.25,exitTime:"2:00 PM"}
+    ],
+    times:[{label: "Entry", value: "12:21 PM"},{label: "T1", value: "12:21 PM (38 sec)"},{label: "Runner", value: "2:00 PM (1 hr 38 min)"}],
+    totalPts:-10.25, totalPnl:-51.25, exitNote:"PA 2. MESZ6, 5 lots, Wednesday 12:21 PM at 7249.25. Sold 3 @ 7254.25 (+$75.00) at 12:21 PM; the last 2 lots were stopped @ 7236.75 and 7236.50 at 2:00 PM (-$126.25). Total -$51.25.", journal:"" },
+  { id:266, date:"12/09/2026", entryTime:"10:41 AM", entryPrice:7273.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 2", tradeLabel:"7273 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7278.25,contracts:2,status:"hit",pnl:50.00,exitTime:"10:49 AM"},
+      {label:"Runner",price:7262.75,contracts:1,status:"stopped",pnl:-52.50,exitTime:"11:27 AM"}
+    ],
+    times:[{label: "Entry", value: "10:41 AM"},{label: "T1", value: "10:49 AM (7 min 40 sec)"},{label: "Runner", value: "11:27 AM (about 45 min)"}],
+    totalPts:-0.50, totalPnl:-2.50, exitNote:"PA 2. MESZ6, 3 lots, Wednesday 10:41 AM at 7273.25. Sold 2 @ 7278.25 (+$50.00) at 10:49 AM; the last lot was stopped @ 7262.75 at about 11:27 AM (-$52.50). Total -$2.50.", journal:"" },
+  { id:265, date:"12/09/2026", entryTime:"6:48 AM", entryPrice:7221.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7221 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7228.00,contracts:3,status:"hit",pnl:105.00,exitTime:"7:36 AM"},
+      {label:"T2",price:7233.00,contracts:1,status:"hit",pnl:60.00,exitTime:"7:37 AM"},
+      {label:"Runner",price:7280.25,contracts:1,status:"hit",pnl:296.25,exitTime:"10:18 AM"}
+    ],
+    times:[{label: "Entry", value: "6:48 AM"},{label: "T1", value: "7:36 AM (48 min 49 sec)"},{label: "T2", value: "7:37 AM (49 min 47 sec)"},{label: "Runner", value: "10:18 AM (3 hr 30 min)"}],
+    totalPts:92.25, totalPnl:461.25, exitNote:"PA 2. MESZ6, 5 lots, Wednesday 6:48 AM at 7221.00. Sold 3 @ 7228.00 (+$105.00) at 7:36 AM, 1 @ 7233.00 (+$60.00) at 7:37 AM, 1 @ 7280.25 (+$296.25) at 10:18 AM. Total +$461.25.", journal:"" },
+  { id:264, date:"12/09/2026", entryTime:"8:35 PM", entryPrice:7236.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7236 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7232.75,contracts:5,status:"stopped",pnl:-93.75,exitTime:"9:33 PM"}
+    ],
+    times:[{label: "Entry", value: "8:35 PM"},{label: "Stopped", value: "9:33 PM (58 min 39 sec)"}],
+    totalPts:-18.75, totalPnl:-93.75, exitNote:"PA 2. MESZ6, 5 lots, Tuesday 8:35 PM at 7236.50 (after 6PM, so counted to the next session). Sold 5 @ 7232.75 (-$93.75) at 9:33 PM. Total -$93.75.", journal:"" },
+  { id:263, date:"12/09/2026", entryTime:"7:50 PM", entryPrice:7245.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 2", tradeLabel:"7245 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7233.75,contracts:3,status:"stopped",pnl:-180.00,exitTime:"8:11 PM"}
+    ],
+    times:[{label: "Entry", value: "7:50 PM"},{label: "Stopped", value: "8:11 PM (20 min 44 sec)"}],
+    totalPts:-36.00, totalPnl:-180.00, exitNote:"PA 2. MESZ6, 3 lots, Tuesday 7:50 PM at 7245.75 (after 6PM, so counted to the next session). Sold 3 @ 7233.75 (-$180.00) at 8:11 PM. Total -$180.00.", journal:"" },
+  { id:262, date:"12/08/2026", entryTime:"2:40 PM", entryPrice:7261.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7261 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7271.00,contracts:3,status:"hit",pnl:150.00,exitTime:"3:07 PM"},
+      {label:"Runner",price:7267.50,contracts:2,status:"hit",pnl:65.00,exitTime:"3:46 PM"}
+    ],
+    times:[{label: "Entry", value: "2:40 PM"},{label: "T1", value: "3:07 PM (27 min 15 sec)"},{label: "Runner", value: "3:46 PM (1 hr 6 min)"}],
+    totalPts:43.00, totalPnl:215.00, exitNote:"PA 2. MESZ6, 5 lots, Tuesday 2:40 PM at 7261.00. Sold 3 @ 7271.00 (+$150.00) at 3:07 PM, 2 @ 7267.50 (+$65.00) at 3:46 PM. Total +$215.00.", journal:"" },
+  { id:261, date:"12/08/2026", entryTime:"2:00 PM", entryPrice:7257.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7257 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7263.75,contracts:2,status:"hit",pnl:60.00,exitTime:"2:08 PM"},
+      {label:"Runner",price:7252.50,contracts:3,status:"stopped",pnl:-78.75,exitTime:"2:33 PM"}
+    ],
+    times:[{label: "Entry", value: "2:00 PM"},{label: "T1", value: "2:08 PM (8 min 11 sec)"},{label: "Runner", value: "2:33 PM (33 min 43 sec)"}],
+    totalPts:-3.75, totalPnl:-18.75, exitNote:"PA 2. MESZ6, 5 lots, Tuesday 2:00 PM at 7257.75. Sold 2 @ 7263.75 (+$60.00) at 2:08 PM, 3 @ 7252.50 (-$78.75) at 2:33 PM. Total -$18.75.", journal:"" },
+  { id:260, date:"12/08/2026", entryTime:"11:14 AM", entryPrice:7225.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7225 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7232.00,contracts:3,status:"hit",pnl:105.00,exitTime:"11:51 AM"},
+      {label:"T2",price:7241.00,contracts:1,status:"hit",pnl:80.00,exitTime:"12:00 PM"},
+      {label:"Runner",price:7263.75,contracts:1,status:"hit",pnl:193.75,exitTime:"2:08 PM"}
+    ],
+    times:[{label: "Entry", value: "11:14 AM"},{label: "T1", value: "11:51 AM (36 min 20 sec)"},{label: "T2", value: "12:00 PM (45 min 15 sec)"},{label: "Runner", value: "2:08 PM (2 hr 53 min)"}],
+    totalPts:75.75, totalPnl:378.75, exitNote:"PA 2. MESZ6, 5 lots, Tuesday 11:14 AM at 7225.00. Sold 3 @ 7232.00 (+$105.00) at 11:51 AM, 1 @ 7241.00 (+$80.00) at 12:00 PM, 1 @ 7263.75 (+$193.75) at 2:08 PM. Total +$378.75.", journal:"" },
+  { id:259, date:"12/08/2026", entryTime:"11:00 AM", entryPrice:7217.50, stopPrice:0, setup:"SHORT", result:"loss", contracts:2, direction:"short", account:"PA 2", tradeLabel:"7217 Short (PA 2)",
+    targets:[
+      {label:"Cover 1",price:7222.25,contracts:2,status:"stopped",pnl:-47.50,exitTime:"11:07 AM"}
+    ],
+    times:[{label: "Entry", value: "11:00 AM"},{label: "Cover 1", value: "11:07 AM (6 min 40 sec)"}],
+    totalPts:-9.50, totalPnl:-47.50, exitNote:"PA 2. MESZ6, 2 lots short, Tuesday 11:00 AM at 7217.50. Sold short, then covered 2 @ 7222.25 (-$47.50) at 11:07 AM. Total -$47.50.", journal:"" },
+  { id:258, date:"12/08/2026", entryTime:"10:20 AM", entryPrice:7252.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 1", tradeLabel:"7252 Long (Tue Morning)",
+    targets:[
+      {label:"Stop",price:7237.00,contracts:3,status:"stopped",pnl:-228.75,exitTime:"10:36 AM"}
+    ],
+    times:[{label: "Entry", value: "10:20 AM"},{label: "Stopped", value: "10:36 AM (15 min 41 sec)"}],
+    totalPts:-45.75, totalPnl:-228.75, exitNote:"PA 1. MESZ6, 3 lots, Tuesday 10:20 AM at 7252.25. Sold 3 @ 7237.00 (-$228.75) at 10:36 AM. Total -$228.75.", journal:"" },
+  { id:257, date:"12/08/2026", entryTime:"11:46 PM", entryPrice:7248.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 1", tradeLabel:"7248 Long (Mon Evening)",
+    targets:[
+      {label:"T1",price:7254.75,contracts:3,status:"hit",pnl:97.50,exitTime:"12:01 AM (Tue)"},
+      {label:"T2",price:7269.00,contracts:1,status:"hit",pnl:103.75,exitTime:"9:46 AM (Tue)"},
+      {label:"Runner",price:7238.25,contracts:1,status:"stopped",pnl:-50.00,exitTime:"10:15 AM (Tue)"}
+    ],
+    times:[{label: "Entry", value: "11:46 PM"},{label: "T1", value: "12:01 AM Tue (15 min 19 sec)"},{label: "T2", value: "9:46 AM Tue (9 hr 59 min)"},{label: "Runner", value: "10:15 AM Tue (10 hr 28 min)"}],
+    totalPts:30.25, totalPnl:151.25, exitNote:"PA 1. MESZ6, 5 lots, Monday 11:46 PM at 7248.25 (after 6PM, so counted to the next session). Sold 3 @ 7254.75 (+$97.50) at 12:01 AM (Tue), 1 @ 7269.00 (+$103.75) at 9:46 AM (Tue), 1 @ 7238.25 (-$50.00) at 10:15 AM (Tue). Total +$151.25.", journal:"" },
+  { id:256, date:"12/08/2026", entryTime:"7:42 PM", entryPrice:7229.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:3, account:"PA 2", tradeLabel:"7229 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7235.00,contracts:1,status:"hit",pnl:28.75,exitTime:"9:08 PM"},
+      {label:"T2",price:7249.50,contracts:1,status:"hit",pnl:101.25,exitTime:"11:33 PM"},
+      {label:"Runner",price:7223.25,contracts:1,status:"stopped",pnl:-30.00,exitTime:"10:41 AM (Tue)"}
+    ],
+    times:[{label: "Entry", value: "7:42 PM"},{label: "T1", value: "9:08 PM (1 hr 25 min)"},{label: "T2", value: "11:33 PM (3 hr 51 min)"},{label: "Runner", value: "10:41 AM Tue (14 hr 59 min)"}],
+    totalPts:20.00, totalPnl:100.00, exitNote:"PA 2. MESZ6, 3 lots, Monday 7:42 PM at 7229.25 (after 6PM, so counted to the next session). Sold 1 @ 7235.00 (+$28.75) at 9:08 PM, 1 @ 7249.50 (+$101.25) at 11:33 PM, 1 @ 7223.25 (-$30.00) at 10:41 AM (Tue). Total +$100.00.", journal:"" },
+  { id:255, date:"12/08/2026", entryTime:"7:14 PM", entryPrice:7224.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7224 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7229.50,contracts:3,status:"hit",pnl:75.00,exitTime:"7:33 PM"},
+      {label:"Runner",price:7235.00,contracts:2,status:"hit",pnl:105.00,exitTime:"9:08 PM"}
+    ],
+    times:[{label: "Entry", value: "7:14 PM"},{label: "T1", value: "7:33 PM (18 min 18 sec)"},{label: "Runner", value: "9:08 PM (1 hr 53 min)"}],
+    totalPts:36.00, totalPnl:180.00, exitNote:"PA 2. MESZ6, 5 lots, Monday 7:14 PM at 7224.50 (after 6PM, so counted to the next session). Sold 3 @ 7229.50 (+$75.00) at 7:33 PM, 2 @ 7235.00 (+$105.00) at 9:08 PM. Total +$180.00.", journal:"" },
+  { id:254, date:"12/07/2026", entryTime:"3:53 PM", entryPrice:7229.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 2", tradeLabel:"7229 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7228.00,contracts:3,status:"stopped",pnl:-22.50,exitTime:"4:47 PM"}
+    ],
+    times:[{label: "Entry", value: "3:53 PM"},{label: "Stopped", value: "4:47 PM (53 min 26 sec)"}],
+    totalPts:-4.50, totalPnl:-22.50, exitNote:"PA 2. MESZ6, 3 lots, Monday 3:53 PM at 7229.50. Sold 3 @ 7228.00 (-$22.50) at 4:47 PM. Total -$22.50.", journal:"" },
+  { id:253, date:"12/07/2026", entryTime:"3:05 PM", entryPrice:7216.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7216 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7221.50,contracts:3,status:"hit",pnl:75.00,exitTime:"3:09 PM"},
+      {label:"Runner",price:7228.00,contracts:2,status:"hit",pnl:115.00,exitTime:"4:47 PM"}
+    ],
+    times:[{label: "Entry", value: "3:05 PM"},{label: "T1", value: "3:09 PM (4 min 19 sec)"},{label: "Runner", value: "4:47 PM (1 hr 41 min)"}],
+    totalPts:38.00, totalPnl:190.00, exitNote:"PA 2. MESZ6, 5 lots, Monday 3:05 PM at 7216.50. Sold 3 @ 7221.50 (+$75.00) at 3:09 PM, 2 @ 7228.00 (+$115.00) at 4:47 PM. Total +$190.00.", journal:"" },
+  { id:252, date:"12/07/2026", entryTime:"2:09 PM", entryPrice:7228.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7228 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7220.25,contracts:5,status:"stopped",pnl:-206.25,exitTime:"2:22 PM"}
+    ],
+    times:[{label: "Entry", value: "2:09 PM"},{label: "Stopped", value: "2:22 PM (12 min 56 sec)"}],
+    totalPts:-41.25, totalPnl:-206.25, exitNote:"PA 2. MESZ6, 5 lots, Monday 2:09 PM at 7228.50. Sold 5 @ 7220.25 (-$206.25) at 2:22 PM. Total -$206.25.", journal:"" },
+  { id:251, date:"12/07/2026", entryTime:"1:19 PM", entryPrice:7230.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 2", tradeLabel:"7230 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7218.25,contracts:3,status:"stopped",pnl:-187.50,exitTime:"1:57 PM"}
+    ],
+    times:[{label: "Entry", value: "1:19 PM"},{label: "Stopped", value: "1:57 PM (38 min 12 sec)"}],
+    totalPts:-37.50, totalPnl:-187.50, exitNote:"PA 2. MESZ6, 3 lots, Monday 1:19 PM at 7230.75. Sold 3 @ 7218.25 (-$187.50) at 1:57 PM. Total -$187.50.", journal:"" },
+  { id:250, date:"12/07/2026", entryTime:"1:13 PM", entryPrice:7224.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7224 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7229.25,contracts:3,status:"hit",pnl:71.25,exitTime:"1:14 PM"},
+      {label:"Runner",price:7218.25,contracts:2,status:"stopped",pnl:-62.50,exitTime:"1:57 PM"}
+    ],
+    times:[{label: "Entry", value: "1:13 PM"},{label: "T1", value: "1:14 PM (1 min 21 sec)"},{label: "Runner", value: "1:57 PM (44 min 6 sec)"}],
+    totalPts:1.75, totalPnl:8.75, exitNote:"PA 2. MESZ6, 5 lots, Monday 1:13 PM at 7224.50. Sold 3 @ 7229.25 (+$71.25) at 1:14 PM, 2 @ 7218.25 (-$62.50) at 1:57 PM. Total +$8.75.", journal:"" },
+  { id:249, date:"12/07/2026", entryTime:"11:50 AM", entryPrice:7230.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7230 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7235.00,contracts:3,status:"hit",pnl:71.25,exitTime:"11:51 AM"},
+      {label:"Runner",price:7213.50,contracts:2,status:"stopped",pnl:-167.50,exitTime:"12:34 PM"}
+    ],
+    times:[{label: "Entry", value: "11:50 AM"},{label: "T1", value: "11:51 AM (59 sec)"},{label: "Runner", value: "12:34 PM (43 min 55 sec)"}],
+    totalPts:-19.25, totalPnl:-96.25, exitNote:"PA 2. MESZ6, 5 lots, Monday 11:50 AM at 7230.25. Sold 3 @ 7235.00 (+$71.25) at 11:51 AM, 2 @ 7213.50 (-$167.50) at 12:34 PM. Total -$96.25.", journal:"" },
+  { id:248, date:"12/07/2026", entryTime:"9:42 AM", entryPrice:7255.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7255 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7260.00,contracts:3,status:"hit",pnl:63.75,exitTime:"9:45 AM"},
+      {label:"Runner",price:7239.50,contracts:2,status:"stopped",pnl:-162.50,exitTime:"10:47 AM"}
+    ],
+    times:[{label: "Entry", value: "9:42 AM"},{label: "T1", value: "9:45 AM (2 min 46 sec)"},{label: "Runner", value: "10:47 AM (1 hr 4 min)"}],
+    totalPts:-19.75, totalPnl:-98.75, exitNote:"PA 2. MESZ6, 5 lots, Monday 9:42 AM at 7255.75. Sold 3 @ 7260.00 (+$63.75) at 9:45 AM, 2 @ 7239.50 (-$162.50) at 10:47 AM. Total -$98.75.", journal:"" },
+  { id:247, date:"12/07/2026", entryTime:"1:42 AM", entryPrice:7278.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7278 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7283.25,contracts:3,status:"hit",pnl:75.00,exitTime:"1:48 AM"},
+      {label:"Runner",price:7270.00,contracts:2,status:"stopped",pnl:-82.50,exitTime:"8:38 AM"}
+    ],
+    times:[{label: "Entry", value: "1:42 AM"},{label: "T1", value: "1:48 AM (6 min 15 sec)"},{label: "Runner", value: "8:38 AM (6 hr 55 min)"}],
+    totalPts:-1.50, totalPnl:-7.50, exitNote:"PA 2. MESZ6, 5 lots, Monday 1:42 AM at 7278.25. Sold 3 @ 7283.25 (+$75.00) at 1:48 AM, 2 @ 7270.00 (-$82.50) at 8:38 AM. Total -$7.50.", journal:"" },
+  { id:246, date:"12/06/2026", entryTime:"11:54 PM", entryPrice:7282.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7282 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7287.00,contracts:3,status:"hit",pnl:71.25,exitTime:"11:58 PM"},
+      {label:"Runner",price:7275.00,contracts:2,status:"stopped",pnl:-72.50,exitTime:"12:06 AM (Mon)"}
+    ],
+    times:[{label: "Entry", value: "11:54 PM"},{label: "T1", value: "11:58 PM (4 min 18 sec)"},{label: "Runner", value: "12:06 AM Mon (12 min 36 sec)"}],
+    totalPts:-0.25, totalPnl:-1.25, exitNote:"PA 2. MESZ6, 5 lots, Sunday 11:54 PM at 7282.25 (after 6PM, so counted to the next session). Sold 3 @ 7287.00 (+$71.25) at 11:58 PM, 2 @ 7275.00 (-$72.50) at 12:06 AM (Mon). Total -$1.25.", journal:"" },
+  { id:245, date:"12/06/2026", entryTime:"10:41 PM", entryPrice:7293.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 2", tradeLabel:"7293 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7276.00,contracts:3,status:"stopped",pnl:-258.75,exitTime:"11:29 PM"}
+    ],
+    times:[{label: "Entry", value: "10:41 PM"},{label: "Stopped", value: "11:29 PM (48 min 42 sec)"}],
+    totalPts:-51.75, totalPnl:-258.75, exitNote:"PA 2. MESZ6, 3 lots, Sunday 10:41 PM at 7293.25 (after 6PM, so counted to the next session). Sold 3 @ 7276.00 (-$258.75) at 11:29 PM. Total -$258.75.", journal:"" },
+  { id:244, date:"12/06/2026", entryTime:"9:41 PM", entryPrice:7290.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, account:"PA 2", tradeLabel:"7290 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7296.75,contracts:1,status:"hit",pnl:30.00,exitTime:"10:00 PM"},
+      {label:"Runner",price:7276.00,contracts:2,status:"stopped",pnl:-147.50,exitTime:"11:29 PM"}
+    ],
+    times:[{label: "Entry", value: "9:41 PM"},{label: "T1", value: "10:00 PM (19 min 36 sec)"},{label: "Runner", value: "11:29 PM (1 hr 48 min)"}],
+    totalPts:-23.50, totalPnl:-117.50, exitNote:"PA 2. MESZ6, 3 lots, Sunday 9:41 PM at 7290.75 (after 6PM, so counted to the next session). Sold 1 @ 7296.75 (+$30.00) at 10:00 PM, 2 @ 7276.00 (-$147.50) at 11:29 PM. Total -$117.50.", journal:"" },
+  { id:243, date:"12/06/2026", entryTime:"8:37 PM", entryPrice:7290.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7290 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7297.00,contracts:3,status:"hit",pnl:105.00,exitTime:"9:00 PM"},
+      {label:"Runner",price:7296.75,contracts:2,status:"hit",pnl:67.50,exitTime:"10:00 PM"}
+    ],
+    times:[{label: "Entry", value: "8:37 PM"},{label: "T1", value: "9:00 PM (23 min 28 sec)"},{label: "Runner", value: "10:00 PM (1 hr 23 min)"}],
+    totalPts:34.50, totalPnl:172.50, exitNote:"PA 2. MESZ6, 5 lots, Sunday 8:37 PM at 7290.00 (after 6PM, so counted to the next session). Sold 3 @ 7297.00 (+$105.00) at 9:00 PM, 2 @ 7296.75 (+$67.50) at 10:00 PM. Total +$172.50.", journal:"" },
+  { id:242, date:"12/06/2026", entryTime:"8:36 PM", entryPrice:7288.00, stopPrice:0, setup:"SHORT", result:"loss", contracts:3, direction:"short", account:"PA 2", tradeLabel:"7288 Short (PA 2)",
+    targets:[
+      {label:"Cover 1",price:7289.00,contracts:3,status:"stopped",pnl:-15.00,exitTime:"8:36 PM"}
+    ],
+    times:[{label: "Entry", value: "8:36 PM"},{label: "Cover 1", value: "8:36 PM (5 sec)"}],
+    totalPts:-3.00, totalPnl:-15.00, exitNote:"PA 2. MESZ6, 3 lots short, Sunday 8:36 PM at 7288.00 (after 6PM, so counted to the next session). Sold short, then covered 3 @ 7289.00 (-$15.00) at 8:36 PM. Total -$15.00.", journal:"" },
+  { id:241, date:"12/06/2026", entryTime:"8:29 PM", entryPrice:7281.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7281 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7287.00,contracts:3,status:"hit",pnl:78.75,exitTime:"8:31 PM"},
+      {label:"T2",price:7292.50,contracts:1,status:"hit",pnl:53.75,exitTime:"8:33 PM"},
+      {label:"Runner",price:7288.00,contracts:1,status:"hit",pnl:31.25,exitTime:"8:36 PM"}
+    ],
+    times:[{label: "Entry", value: "8:29 PM"},{label: "T1", value: "8:31 PM (2 min 16 sec)"},{label: "T2", value: "8:33 PM (4 min 8 sec)"},{label: "Runner", value: "8:36 PM (7 min 47 sec)"}],
+    totalPts:32.75, totalPnl:163.75, exitNote:"PA 2. MESZ6, 5 lots, Sunday 8:29 PM at 7281.75 (after 6PM, so counted to the next session). Sold 3 @ 7287.00 (+$78.75) at 8:31 PM, 1 @ 7292.50 (+$53.75) at 8:33 PM, 1 @ 7288.00 (+$31.25) at 8:36 PM. Total +$163.75.", journal:"" },
+  { id:240, date:"12/06/2026", entryTime:"6:28 PM", entryPrice:7318.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7318 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7295.25,contracts:5,status:"stopped",pnl:-587.50,exitTime:"7:57 PM"}
+    ],
+    times:[{label: "Entry", value: "6:28 PM"},{label: "Stopped", value: "7:57 PM (1 hr 29 min)"}],
+    totalPts:-117.50, totalPnl:-587.50, exitNote:"PA 2. MESZ6, 5 lots, Sunday 6:28 PM at 7318.75 (after 6PM, so counted to the next session). Sold 5 @ 7295.25 (-$587.50) at 7:57 PM. Total -$587.50.", journal:"" },
+  { id:284, date:"12/04/2026", entryTime:"2:52 PM", entryPrice:7316.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:2, account:"PA 2", tradeLabel:"7317 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7308.25,contracts:2,status:"stopped",pnl:-85.00,exitTime:"2:56 PM"}
+    ],
+    times:[{label: "Entry", value: "2:52 PM"},{label: "Stop", value: "2:56 PM (4 min 45 sec)"}],
+    totalPts:-17.00, totalPnl:-85.00, exitNote:"PA 2. MESZ6, 2 lots, Friday 2:52 PM at 7316.75. Both lots stopped @ 7308.25 at 2:56 PM (-$85.00). Total -$85.00.", journal:"" },
+  { id:283, date:"12/04/2026", entryTime:"10:16 AM", entryPrice:7331.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7331 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7336.0,contracts:3,status:"hit",pnl:75.00,exitTime:"10:16 AM"},
+      {label:"Runner",price:7308.25,contracts:2,status:"stopped",pnl:-227.50,exitTime:"12:40 PM"}
+    ],
+    times:[{label: "Entry", value: "10:16 AM"},{label: "T1", value: "10:16 AM (14 sec)"},{label: "Runner", value: "12:40 PM (2 hr 24 min)"}],
+    totalPts:-30.50, totalPnl:-152.50, exitNote:"PA 2. MESZ6, 5 lots, Friday 10:16 AM at 7331.00. Sold 3 @ 7336.00 (+$75.00) at 10:16 AM; the last 2 lots were stopped @ 7308.25 at 12:40 PM (-$227.50). Total -$152.50.", journal:"" },
+  { id:282, date:"12/04/2026", entryTime:"8:36 AM", entryPrice:7384.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:2, account:"PA 2", tradeLabel:"7385 Long (PA 2)",
+    targets:[
+      {label:"Stop",price:7329.25,contracts:2,status:"stopped",pnl:-552.50,exitTime:"10:05 AM"}
+    ],
+    times:[{label: "Entry", value: "8:36 AM"},{label: "Stop", value: "10:05 AM (1 hr 28 min)"}],
+    totalPts:-110.50, totalPnl:-552.50, exitNote:"PA 2. MESZ6, 2 lots, Friday 8:36 AM at 7384.50. Both lots stopped @ 7329.25 at 10:05 AM (-$552.50). Total -$552.50.", journal:"" },
+  { id:281, date:"12/04/2026", entryTime:"8:35 AM", entryPrice:7386.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:2, account:"PA 2", tradeLabel:"7386 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7391.0,contracts:2,status:"hit",pnl:47.50,exitTime:"8:39 AM"}
+    ],
+    times:[{label: "Entry", value: "8:35 AM"},{label: "T1", value: "8:39 AM (4 min 52 sec)"}],
+    totalPts:9.50, totalPnl:47.50, exitNote:"PA 2. MESZ6, 2 lots, Friday 8:35 AM at 7386.25. Sold 2 @ 7391.00 (+$47.50) at 8:39 AM. Total +$47.50.", journal:"" },
+  { id:280, date:"12/04/2026", entryTime:"1:35 AM", entryPrice:7332.21, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:7, account:"PA 2", tradeLabel:"7332 Long (Fri Overnight)",
+    targets:[
+      {label:"T1",price:7337.0,contracts:2,status:"hit",pnl:48.75,exitTime:"1:39 AM"},
+      {label:"T2",price:7341.5,contracts:2,status:"hit",pnl:92.50,exitTime:"2:10 AM"},
+      {label:"T3",price:7363.0,contracts:2,status:"hit",pnl:307.50,exitTime:"5:30 AM"},
+      {label:"Runner",price:7373.5,contracts:1,status:"hit",pnl:206.25,exitTime:"6:47 AM"}
+    ],
+    times:[{label: "Entry", value: "1:35 AM"},{label: "T1", value: "1:39 AM (4 min 33 sec)"},{label: "T2", value: "2:10 AM (35 min 39 sec)"},{label: "T3", value: "5:30 AM (3 hr 55 min)"},{label: "Runner", value: "6:47 AM (5 hr 12 min)"}],
+    totalPts:131.00, totalPnl:655.00, exitNote:"PA 2. MESZ6, 7 lots, Friday 1:35 AM at about 7332.21. Sold 2 @ 7337.00 (+$48.75) at 1:39 AM, 2 @ 7341.50 (+$92.50) at 2:10 AM, 2 @ 7363.00 (+$307.50) at 5:30 AM, 1 @ 7373.50 (+$206.25) at 6:47 AM. Total +$655.00.", journal:"" },
+  { id:279, date:"12/04/2026", entryTime:"11:35 PM", entryPrice:7349.40, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7349 Long (Thu Evening)",
+    targets:[
+      {label:"Stop",price:7346.0,contracts:5,status:"stopped",pnl:-85.00,exitTime:"11:50 PM"}
+    ],
+    times:[{label: "Entry", value: "11:35 PM"},{label: "Stop", value: "11:50 PM (15 min 42 sec)"}],
+    totalPts:-17.00, totalPnl:-85.00, exitNote:"PA 2. MESZ6, 5 lots, Thursday 11:35 PM at about 7349.40. All 5 lots stopped @ 7346.00 at 11:50 PM (-$85.00). Total -$85.00.", journal:"" },
+  { id:278, date:"12/04/2026", entryTime:"8:00 PM", entryPrice:7408.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7409 Long (Thu Evening)",
+    targets:[
+      {label:"Stop",price:7396.0,contracts:5,status:"stopped",pnl:-318.75,exitTime:"9:12 PM"}
+    ],
+    times:[{label: "Entry", value: "8:00 PM"},{label: "Stop", value: "9:12 PM (1 hr 11 min)"}],
+    totalPts:-63.75, totalPnl:-318.75, exitNote:"PA 2. MESZ6, 5 lots, Thursday 8:00 PM at 7408.75. All 5 lots stopped @ 7396.00 at 9:12 PM (-$318.75). Total -$318.75.", journal:"" },
+  { id:277, date:"12/04/2026", entryTime:"6:10 PM", entryPrice:7411.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7411 Long (Thu Evening)",
+    targets:[
+      {label:"Stop",price:7400.0,contracts:5,status:"stopped",pnl:-281.25,exitTime:"7:04 PM"}
+    ],
+    times:[{label: "Entry", value: "6:10 PM"},{label: "Stop", value: "7:04 PM (54 min)"}],
+    totalPts:-56.25, totalPnl:-281.25, exitNote:"PA 2. MESZ6, 5 lots, Thursday 6:10 PM at 7411.25. All 5 lots stopped @ 7400.00 at 7:04 PM (-$281.25). Total -$281.25.", journal:"" },
+  { id:236, date:"12/03/2026", entryTime:"3:05 PM", entryPrice:7403.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7403 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7408.25,contracts:3,status:"hit",pnl:75.00,exitTime:"3:09 PM"},
+      {label:"T2",price:7416.75,contracts:1,status:"hit",pnl:67.50,exitTime:"4:06 PM"},
+      {label:"Runner",price:7418.75,contracts:1,status:"hit",pnl:77.50,exitTime:"4:31 PM"}
+    ],
+    times:[{label:"Entry",value:"3:05 PM"},{label:"T1",value:"3:09 PM (4 min 22 sec)"},{label:"T2",value:"4:06 PM (1 hr 0 min)"},{label:"Runner",value:"4:31 PM (1 hr 26 min)"}],
+    totalPts:44.00, totalPnl:220.00, exitNote:"PA 2. MESZ6, 5 lots, Thursday 3:05PM at 7403.25. Sold 3 @ 7408.25 (+$75.00), 1 @ 7416.75 (+$67.50) and 1 @ 7418.75 (+$77.50). Total +$220.00.", journal:"" },
+  { id:235, date:"12/03/2026", entryTime:"9:18 AM", entryPrice:7358.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, account:"PA 2", tradeLabel:"7358 Long (PA 2)",
+    targets:[
+      {label:"T1",price:7363.50,contracts:3,status:"hit",pnl:75.00,exitTime:"9:30 AM"},
+      {label:"T2",price:7379.00,contracts:1,status:"hit",pnl:102.50,exitTime:"10:04 AM"},
+      {label:"Runner",price:7401.75,contracts:1,status:"hit",pnl:216.25,exitTime:"1:40 PM"}
+    ],
+    times:[{label:"Entry",value:"9:18 AM"},{label:"T1",value:"9:30 AM (11 min 51 sec)"},{label:"T2",value:"10:04 AM (46 min 14 sec)"},{label:"Runner",value:"1:40 PM (4 hr 22 min)"}],
+    totalPts:78.75, totalPnl:393.75, exitNote:"PA 2. MESZ6, 5 lots, Thursday 9:18AM at 7358.50. Sold 3 @ 7363.50 (+$75.00), 1 @ 7379.00 (+$102.50) and 1 @ 7401.75 (+$216.25). Total +$393.75.", journal:"" },
+  { id:239, date:"12/03/2026", entryTime:"1:51 AM", entryPrice:7411.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 1", tradeLabel:"7411 Long (Thu Overnight)",
+    targets:[
+      {label:"Stop",price:7404.00,contracts:5,status:"stopped",pnl:-181.25,exitTime:"2:03 AM"}
+    ],
+    times:[{label:"Entry",value:"1:51 AM"},{label:"Stopped",value:"2:03 AM (12 min 5 sec)"}],
+    totalPts:-36.25, totalPnl:-181.25, exitNote:"MESZ6, 5 lots, Thursday 1:51AM at 7411.25. Sold all @ 7404.00 at 2:03AM. Total -$181.25.", journal:"" },
+  { id:238, date:"12/03/2026", entryTime:"1:25 AM", entryPrice:7411.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 1", tradeLabel:"7411 Long (Thu Overnight)",
+    targets:[
+      {label:"Stop",price:7406.75,contracts:5,status:"stopped",pnl:-118.75,exitTime:"1:49 AM"}
+    ],
+    times:[{label:"Entry",value:"1:25 AM"},{label:"Stopped",value:"1:49 AM (23 min 50 sec)"}],
+    totalPts:-23.75, totalPnl:-118.75, exitNote:"MESZ6, 5 lots, Thursday 1:25AM at 7411.50. Sold all @ 7406.75 at 1:49AM. Total -$118.75.", journal:"" },
+  { id:237, date:"12/03/2026", entryTime:"1:04 AM", entryPrice:7412.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 1", tradeLabel:"7412 Long (Thu Overnight)",
+    targets:[
+      {label:"Stop",price:7406.75,contracts:5,status:"stopped",pnl:-131.25,exitTime:"1:49 AM"}
+    ],
+    times:[{label:"Entry",value:"1:04 AM"},{label:"Stopped",value:"1:49 AM (45 min 24 sec)"}],
+    totalPts:-26.25, totalPnl:-131.25, exitNote:"MESZ6, 5 lots, Thursday 1:04AM at 7412.00. Sold all @ 7406.75 at 1:49AM. Total -$131.25.", journal:"" },
+  { id:233, date:"12/03/2026", entryTime:"7:21 PM", entryPrice:7386.25, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 2", tradeLabel:"7386 Long (PA 2)",
     targets:[
       {label:"T1",price:7393.00,contracts:3,status:"hit",pnl:101.25,exitTime:"7:30 PM"},
-      {label:"Runner",price:7405.00,contracts:1,status:"hit",pnl:93.75,exitTime:"8:35 PM"}
+      {label:"T2",price:7405.00,contracts:1,status:"hit",pnl:93.75,exitTime:"8:35 PM"},
+      {label:"Runner",price:7323.75,contracts:1,status:"stopped",pnl:-312.50,exitTime:"7:45 AM (Thu)"}
     ],
-    times:[{label:"Entry",value:"7:21 PM"},{label:"T1",value:"7:30 PM (9 min 37 sec)"},{label:"Runner",value:"8:35 PM (1 hr 14 min)"}],
-    totalPts:39.00, totalPnl:195.00, exitNote:"PA 2. MESZ6, 4 lots, Wednesday 7:21PM at 7386.25 (after 6PM, so counted to the next session). Sold 3 @ 7393.00 (+$101.25), 1 @ 7405.00 (+$93.75). Total +$195.00.", journal:"" },
+    times:[{label:"Entry",value:"7:21 PM"},{label:"T1",value:"7:30 PM (9 min 36 sec)"},{label:"T2",value:"8:35 PM (1 hr 14 min)"},{label:"Runner",value:"7:45 AM Thu (12 hr 24 min)"}],
+    totalPts:-23.50, totalPnl:-117.50, exitNote:"PA 2. MESZ6, 5 lots, Wednesday 7:21PM at 7386.25 (after 6PM, so counted to the next session). Sold 3 @ 7393.00 (+$101.25) and 1 @ 7405.00 (+$93.75); the last lot was held overnight and sold @ 7323.75 at 7:45AM Thursday (-$312.50). Total -$117.50.", journal:"" },
   { id:234, date:"12/02/2026", entryTime:"7:07 PM", entryPrice:7412.75, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:5, account:"PA 1", tradeLabel:"7412 Long (Tue Evening)",
     targets:[
       {label:"Stop",price:7406.25,contracts:5,status:"stopped",pnl:-162.50,exitTime:"8:26 PM"}
@@ -1383,14 +1750,14 @@ var trades = [
     ],
     times:[{label:"Entry",value:"12:05 AM"},{label:"Stopped",value:"1:15 AM (1 hr 9 min)"}],
     totalPts:-20.00, totalPnl:-100.00, exitNote:"MESZ6, 5 lots, Monday 12:05AM at 7365.75. Sold all @ 7361.75 at 1:15AM. Total -$100.00.", journal:"" },
-  { id:215, date:"11/30/2026", entryTime:"8:45 PM", entryPrice:7348.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:3, tradeLabel:"7348 Long (Sun Session)",
+  { id:215, date:"11/29/2026", entryTime:"8:45 PM", entryPrice:7348.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:3, tradeLabel:"7348 Long (Sun Session)",
     targets:[
       {label:"T1",price:7353.25,contracts:2,status:"hit",pnl:47.50,exitTime:"8:46 PM"},
       {label:"Runner",price:7346.75,contracts:1,status:"stopped",pnl:-8.75,exitTime:"9:46 PM"}
     ],
     times:[{label:"Entry",value:"8:45 PM"},{label:"T1",value:"8:46 PM (1 min 6 sec)"},{label:"Runner",value:"9:46 PM (1 hr 1 min)"}],
     totalPts:7.75, totalPnl:38.75, exitNote:"MESZ6, 3 lots, Sunday 8:45PM at 7348.50. Sold 2 @ 7353.25 (+$47.50); the last lot was stopped @ 7346.75 (-$8.75). Net +$38.75.", journal:"" },
-  { id:214, date:"11/30/2026", entryTime:"6:09 PM", entryPrice:7310.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, tradeLabel:"7310 Long (Sun Session)",
+  { id:214, date:"11/29/2026", entryTime:"6:09 PM", entryPrice:7310.00, stopPrice:0, setup:"LEVEL_RECLAIM", result:"win", contracts:5, tradeLabel:"7310 Long (Sun Session)",
     targets:[
       {label:"T1",price:7315.00,contracts:3,status:"hit",pnl:75.00,exitTime:"6:11 PM"},
       {label:"T2",price:7323.00,contracts:1,status:"hit",pnl:65.00,exitTime:"6:20 PM"},
@@ -1480,7 +1847,7 @@ var trades = [
     ],
     times:[{label:"Entry",value:"1:41 AM"},{label:"T1",value:"3:07 AM (1 hr 25 min)"},{label:"Runner",value:"8:55 AM (7 hr 14 min)"}],
     totalPts:120.00, totalPnl:600.00, exitNote:"MESZ6, 3 lots, Monday 1:41AM at 7077. Sold 2 @ 7100.25 (+$232.50), held the last 7 hr 14 min and closed @ 7150.50 (+$367.50). Total +$600.00.", journal:"" },
-  { id:202, date:"11/23/2026", entryTime:"10:50 PM", entryPrice:7091.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, tradeLabel:"7091 Long (Sun Night)",
+  { id:202, date:"11/22/2026", entryTime:"10:50 PM", entryPrice:7091.50, stopPrice:0, setup:"LEVEL_RECLAIM", result:"loss", contracts:3, tradeLabel:"7091 Long (Sun Night)",
     targets:[
       {label:"Stop",price:7078.5,contracts:3,status:"stopped",pnl:-195.00,exitTime:"1:20 AM"}
     ],
@@ -2926,6 +3293,324 @@ var watchDays = [
 ];
 
 var setupDays = [
+  { date:"12/14/2026", title:"Is Today's Bounce A Dead Cat Bounce For SPX? Dec 14th Plan", control:"bear", setups:[
+    {level:7316,type:"BACKTEST",priority:"b",notes:"The bull/bear line if ES really rips. A high-risk backtest-short spot. Adam doesn't short."},
+    {level:7210,type:"BACKTEST",priority:"a",notes:"7210-15 (major): the shelf lost Thursday morning after a week of tests. Bears control fully below it; it must recover for bulls to regain control. Its backtest is a high-risk short spot, as is 7195 and 7168. Adam doesn't short."},
+    {level:7136,type:"Reclaim",priority:"a",notes:"A major zone of interest at 7128/36 (Wednesday's low of day, plus the 11AM Thursday 20-point low at 7128). The recovery of 7136 is actionable."},
+    {level:7108,type:"FBD",priority:"a",notes:"The 11:40AM Thursday ~25-point low. Its recovery is actionable and the first step of the bull case (7108 then 7136, then backtest 7210-15). Adam took this Friday 11:30AM at 7113 (7108 + 5) and is holding a 10% runner."},
+    {level:7096,type:"Reclaim",priority:"b",notes:"7085 is first support down but he won't buy it into a falling market: wait for it to test 7085, then recover 7096 to get long."},
+    {level:7042,type:"FBD",priority:"a",notes:"7042 is support below 7085. While one could bid it, a much safer entry is to wait for ES to flush the 7031 10AM Friday low and recover both that and 7042 to get long."},
+    {level:7015,type:"FBD",priority:"a",notes:"A 25-point low at 10:15PM Thursday that was swept at 3:15AM down to 7015, then recovered as a Failed Breakdown. One can try to bid 7015 (a Failed Breakdown Re-Test), but it's a higher-risk entry; below it, the Failed Breakdown of the 7015 overnight low is actionable."},
+    {level:6994,type:"FBD",priority:"a",notes:"Under 7015, 6994 is where things get interesting: the overnight low. The Failed Breakdown here is actionable. Also watch the Failed Breakdown of the 6982 11/25 low under it."},
+    {level:6960,type:"Reclaim",priority:"b",notes:"A spot to try a bid, but if ES is knifing down at full speed skip it and wait for a flush and recovery. Remember bears control."},
+    {level:6925,type:"Reclaim",priority:"b",notes:"Another spot to grab some points but quite dangerous."},
+    {level:6900,type:"FBD",priority:"a",notes:"The November lows at about 6900 (the 11/20 6898 low): the Failed Breakdown here is highly actionable."},
+    {level:6790,type:"FBD",priority:"a",notes:"6785-90 (major): no very high quality supports until here (over 100 points down), which he considers extremely high quality. There's a gap with little to no support and ES could sell violently; if knifing down at full speed, don't rush in and give price some time to react."}
+  ],
+  bull:"Bulls want to see 7015 defended (and if ES sells hard, go no lower than a Failed Breakdown of the 6994 overnight low). The bull case is ES heads up to 7210-15 via numerous reclaims/Failed Breakdowns: 7108 recoveries are one such entry (the 11:40AM Thursday ~25-point low), then 7136 (Wednesday's low of day at 7136 plus the 11AM 7128 low), from which it can backtest 7210-15. That needs to clear to see 7274 then 7316.",
+  bear:"Begins below 7002 (a breakdown trade, about 80% trap, expect 60%+ to fail). For the 7002 short, ideally price puts in one final bounce or a Failed Breakdown, then one can short beneath the lows of that bounce, likely at 6994. Adam never shorts: backtest shorts are 7168, 7195, 7210-15 and 7316 if ES really rips (all high risk).",
+  summary:"Plan for Monday Dec 14 (the Dec 11 session recap). Bears control fully under 7210-15 (lost Thursday morning after a week of tests), and under 7316 as the bull/bear line. Thursday ES went elevator down; at 3:20AM Friday it swept the 7002 11/25 low to 6994 and recovered 7002, triggering a long at 7007 (Adam was asleep); it ripped into the morning. At 7:30AM Friday ES was in the 7070s and he did nothing. After ES spent the morning engaging the 7040 zone, it hit the 7113 trigger for the 7108 reclaim around 11:30AM; he went long, locked 75% at 7117, more at 7128, and left 10% (profit protection mode, he wrapped up). Rips occur only when ES puts in a major Failed Breakdown; when below multiple shelves he never just buys supports. First support is 7085 (wait for a test and a 7096 recovery), then 7042 (wait for a flush of the 7031 10AM low and recovery), 7015, 6994 and the 6900 November lows; no very high quality support until 6785-90. His lean: ES can take a crack at 7136/7108, which must recover to see 7210-15 and higher; bulls want to defend 7015. Contract roll: Monday 12/14 at 6pm (March, ESH2027).",
+  targets: {
+    major: [7108,7136,7150,7168,7180,7195,7210,7215,7242,7264,7272,7282,7290,7316,7335,7362,7395,7416,7438],
+    minor: [7117,7128,7155,7177,7205,7223,7234,7250,7260,7277,7296,7304,7309,7326,7344,7355,7384,7390,7405,7410,7420,7432]
+  },
+  supports: {
+    major: [7085,7066,7042,7015,7002,6982,6960,6941,6925,6900,6879,6858,6810,6790,6785],
+    minor: [7096,7070,7052,7036,7025,7009,6992,6976,6967,6958,6947,6932,6917,6911,6894,6891,6874,6846,6834,6825,6800]
+  },
+  range: {
+    status: "Bears fully control under 7210-15",
+    headline: "ES lost the 7210-15 shelf Thursday morning; Friday it flushed 7002 to 6994, recovered, and bounced to the 7100s. Bears fully control under 7210-15: bulls need 7136/7108 to recover for a path back up, and want 7015 defended.",
+    summary: "Never just buy supports when ES is below multiple shelves: Failed Breakdowns and reclaims only. Actionable longs: 7108 and 7136 recoveries, the 7096 recovery after a 7085 test, the 7031/7042 flush and recovery, 7015 and 6994, the 6900 November lows. There's a gap of poor supports down to 6785-90.",
+    ladder: [
+      {level:"7316", kind:"line", label:"The bull/bear line (bears control below). A high-risk backtest-short spot if ES really rips."},
+      {level:"7210 - 7215", kind:"ceiling", label:"The lost shelf: bears fully control below it. Must recover to restore control. High-risk backtest short (as are 7195 and 7168)."},
+      {level:"7136 / 7128", kind:"target", label:"A major zone of interest (Wednesday's low of day and the 7128 20-point low). The recovery of 7136 is actionable."},
+      {level:"7108", kind:"target", label:"The 11:40AM Thursday ~25-point low; recovery actionable (Adam's Friday long at 7113 was this). First step of the bull case."},
+      {level:"7085 - 7096", kind:"floor", label:"First support down. Don't buy 7085: wait for a test of 7085, then recover 7096."},
+      {level:"7042 / 7031", kind:"floor", label:"Support below 7085. A safer entry is to flush the 7031 10AM Friday low, then recover it and 7042."},
+      {level:"7015", kind:"floor", label:"The 3:15AM swept low (previously a 25-point low from 10:15PM Thursday). Bulls want it defended; bidding is a higher-risk Failed Breakdown Re-Test."},
+      {level:"6994 / 6982", kind:"below", label:"The overnight low (Failed Breakdown actionable); also the 6982 11/25 low. The bear-case short is below 7002, likely 6994."},
+      {level:"6960 / 6925", kind:"below", label:"Higher-risk bids; skip them if knifing down at full speed and wait for a flush and recovery."},
+      {level:"6900 / 6785-90", kind:"below", label:"The 6898 November low is highly actionable; 6785-90 is the first extremely high quality support (over 100 points below)."}
+    ],
+    notes: [
+      "Bears fully control under 7210-15 and under 7316, so I set control to bear. He says 'whenever a major shelf fails bears take control and keep control until said shelf recovers.'",
+      "The bear case begins 'below 7002' but the short's likely trigger is 'beneath the bounce lows likely at 6994', which is also the overnight low he calls the Failed Breakdown spot. I kept both numbers.",
+      "He says the 7031 'Friday 10AM low' in the 7042 entry; I treated 7031 as the low from this morning's flush.",
+      "He writes 'Yesterday ES lost a major shelf at 7210-15' and 'At 11:40AM yesterday we set a nice ~25 point low' (Thursday), and 'Wednesday's low of day was at 7136'; I used those dates.",
+      "The roll notice says the March roll is effective Monday December 14 at 6pm but still cites September dates; the last full day on the December contract is Monday 12/14.",
+      "He says he's still holding his 10% long runner from the 7108 Failed Breakdown; the runner strip shows just that."
+    ]
+  },
+  },
+  { date:"12/11/2026", title:"Will Bears Be Able To Sustain Today's SPX Sell? Dec 11 Plan", control:"bear", setups:[
+    {level:7316,type:"BACKTEST",priority:"b",notes:"The bull/bear line (the 11/17-11/18 massive shelf that failed 11/19, recovered last week, failed again). A high-risk backtest-short spot if ES really rips. Adam doesn't short."},
+    {level:7210,type:"Reclaim",priority:"a",notes:"7210-15 (major): the shelf that held all week (lows Mon-Thu) and failed this morning. It must recover or bears retain full control; its backtest is also a high-risk short spot. Adam doesn't short."},
+    {level:7168,type:"BACKTEST",priority:"b",notes:"The big 11/25 3:40PM low (Wednesday's Failed Breakdown trigger). Its backtest is one high-risk short spot; long reclaims here are not the plan today. Adam doesn't short."},
+    {level:7136,type:"Reclaim",priority:"a",notes:"A major zone of interest at 7128/36: Wednesday's low of day, plus a 20-point low at 11AM today (7128). Recovery of 7136 is actionable."},
+    {level:7108,type:"FBD",priority:"a",notes:"11:40AM today set a nice ~25-point low here. The recovery (Failed Breakdown) is actionable and the first step of the bull case: recover 7108, then 7136, then backtest 7210-15."},
+    {level:7066,type:"FBD",priority:"a",notes:"First support of interest: today's low of day. The Failed Breakdown here is actionable. A breakdown short below it is the bear case (ideally one final bounce first, then short beneath that bounce's lows, likely 7057). Adam doesn't short."},
+    {level:7040,type:"Reclaim",priority:"b",notes:"Nothing of interest between 7066 and 7040; he won't trade 7040. If it's a slow grind into the zone you can try your luck, otherwise wait for a flush and recovery."},
+    {level:7025,type:"Reclaim",priority:"b",notes:"Same drill as 7040: wait for a flush and recovery."},
+    {level:7002,type:"FBD",priority:"a",notes:"A huge low from 8:30AM Wednesday 11/25: the Failed Breakdown here is actionable."},
+    {level:6982,type:"FBD",priority:"b",notes:"The 11/25 low under 7002: its Failed Breakdown is watchable, bonus if ES tags 6975 on it."},
+    {level:6941,type:"Reclaim",priority:"b",notes:"Nothing of interest until about 6941; another high-risk spot to grab some points but nothing he'd trade in this region."},
+    {level:6900,type:"FBD",priority:"a",notes:"The major November 20th 6898 low: a mostly clean drop from 6941. Its Failed Breakdown is highly actionable. Below it is another black hole (6879 is one support; wait for a flush and recovery)."}
+  ],
+  bull:"For bulls to stop the sell-bounces theme, both 7210-15 and 7316 must recover. The bull case is ES heads up to 7210-15: recover 7108 (the 11:40AM ~25-point low), then 7136 (Wednesday's low of day, plus the 11AM 7128 low), from which it can backtest 7210-15. That has to clear to see 7274 then 7316, which targets 7168 and 7210 on the way.",
+  bear:"Begins below 7066 (a breakdown trade, about 80% trap, expect 60%+ to fail). For the 7066 short, ideally price puts in one final bounce or a Failed Breakdown, then one can short beneath that bounce's lows, likely 7057. Adam never shorts: backtest shorts are 7168 (high risk), 7210-15 (high risk) and 7316 if ES really rips.",
+  summary:"Plan for Friday Dec 11 (the Dec 10 session recap). After FOMC, ES went elevator down 100+ points at 3:20PM Wednesday to 7163 (losing the 7168 11/25 low); Adam took the recovery of 7168 at 7173 (75% at 7177, more at 7190, 10% left), then ES ripped to 7280, wicked to 7137 at 4:40PM (a double dip Failed Breakdown that trailed out his runner while he was away) and he re-entered the 7168 Level Reclaim at 7173 around 8:52PM. Thursday morning he did nothing at 7:30AM (ES glued to 7223), then at 9:15AM ES went elevator down to 7180 and he longed the 7210-15 recovery at 7220 around 9:30AM (75% at 7234, more at 7242, 10% left). ES then sold to the 7060s, losing the 7210-15 shelf that held all week, and he stopped for the day. Bears control below 7316 and 7210-15 is now resistance; for bulls to restore control both must recover. Most supports should fail until ES sees a fast, high-momentum Failed Breakdown; 7136 to 6982 is a technical black hole after the 11/25 vertical rip. Actionable: 7066 (today's low), 7108 and 7136 recoveries, 7002, 6900; nothing of interest otherwise. His lean: ES can recover 7108/7136 targeting 7168 and 7210; 7210 must recover or bears keep full control.",
+  targets: {
+    major: [7108,7136,7150,7168,7180,7210,7215,7242,7264,7272,7282,7290,7316,7335,7362,7395,7416,7438],
+    minor: [7096,7117,7128,7155,7177,7193,7205,7223,7234,7250,7260,7277,7296,7304,7309,7326,7344,7355,7384,7390,7405,7410,7420,7432]
+  },
+  supports: {
+    major: [7085,7066,7040,7025,7002,6982,6967,6956,6941,6925,6900,6879],
+    minor: [7070,7052,7030,7009,6992,6975,6963,6947,6932,6917,6911,6894,6891]
+  },
+  range: {
+    status: "Bears control below 7316; 7210-15 lost",
+    headline: "ES broke the week's 7210-15 to 7272 range to the downside, elevator down to the 7060s. Bulls must recover both 7210-15 and 7316 to restore control; until then bounces are weak and most supports should fail.",
+    summary: "Failed Breakdowns only: 7066 (today's low of day), the 7108 and 7136 recoveries (the 11:40AM and 11AM lows), 7002 and the 6898 low. Nothing of interest between them; 7136 to 6982 is a technical black hole after the 11/25 vertical rip.",
+    ladder: [
+      {level:"7316", kind:"line", label:"The bull/bear line: recover it for bulls to restore control. A high-risk backtest-short spot."},
+      {level:"7272 - 7282", kind:"ceiling", label:"The week's range top (highs Monday/Tuesday). The bull case needs 7274 then 7316 after 7210-15 clears."},
+      {level:"7210 - 7215", kind:"ceiling", label:"The shelf that held all week and failed this morning: it must recover or bears retain full control. High-risk backtest short."},
+      {level:"7168", kind:"ceiling", label:"The 11/25 low (Wednesday's Failed Breakdown trigger): backtest is a high-risk short spot; a target on the way to 7210."},
+      {level:"7128 - 7136", kind:"target", label:"A major zone of interest: Wednesday's low of day and the 11AM 7128 low. Recovery of 7136 is actionable."},
+      {level:"7108", kind:"target", label:"The 11:40AM ~25-point low: its recovery is actionable and the first step of the bull case."},
+      {level:"7066", kind:"floor", label:"First support of interest: today's low of day; its Failed Breakdown is actionable. Below it is the bear case (breakdown short near 7057)."},
+      {level:"7040 / 7025", kind:"below", label:"Nothing of interest; wait for a flush and recovery, or try it only on a slow grind."},
+      {level:"7002 / 6982", kind:"below", label:"7002 (the 11/25 8:30AM low) is actionable; also the 6982 11/25 low, bonus if ES tags 6975."},
+      {level:"6941 / 6900", kind:"below", label:"6941 is a high-risk spot; the 6898 11/20 low is highly actionable."}
+    ],
+    notes: [
+      "Bears control below 7316 and 7210-15 is now resistance, so I set control to bear. He says ES lost the 7210-15 shelf 'this morning' and that 'we broke this range to the downside'.",
+      "He lists the contract roll as effective Monday December 14 at 6pm (March, ESH2027) but still cites September dates. The last full day on the December contract is Monday 12/14.",
+      "The text says 'We could enter another black hole below there ... 7879 is one support'; I read this as 6879 (a major support in his list).",
+      "He puts Wednesday's low of day at 7136 and yesterday's 4:40PM wick at 7137; the 11AM Thursday low is 7128 and the 11:40AM low is 7108. I used 7136 as the Reclaim level and noted 7128/7136 as one zone.",
+      "He mentions 7274 in the bull case but 7272 as the range high elsewhere; I treated them as the same ceiling.",
+      "He doesn't say whether any runner is still open after the Wednesday-night 7173 and Thursday 9:30AM 7220 longs (his stops would normally be under the prior day's low), so I show the runner strip as last stated."
+    ]
+  },
+  },
+  { date:"12/10/2026", title:"Bulls Survive FOMC Day (So Far). Can SPX Continue Higher? Dec 10 Plan", control:"contested", setups:[
+    {level:7519,type:"BACKTEST",priority:"b",notes:"The highest-odds backtest-short spot. Adam doesn't short."},
+    {level:7423,type:"BACKTEST",priority:"b",notes:"Another backtest-short spot. Adam doesn't short."},
+    {level:7395,type:"BACKTEST",priority:"b",notes:"Another high-risk backtest-short spot. Adam doesn't short."},
+    {level:7316,type:"Reclaim",priority:"a",notes:"The critical bull/bear line: bulls control above, bounces are weak below. A massive 11/17-11/18 shelf whose failure on 11/19 caused the historic selloff; it recovered last week (3-touch shelf Thu/Fri) and failed again Monday. Recovering it gives a path to 7416 with 7342 and 7370 en route. A high-risk short spot for those who short."},
+    {level:7290,type:"BACKTEST",priority:"b",notes:"One backtest-short spot (high risk). Adam doesn't short."},
+    {level:7264,type:"Reclaim",priority:"a",notes:"The top of this week's tight range (resistance around 7264/72 all week). The bull case needs ES to defend 7210-15 and break the 7264 range."},
+    {level:7242,type:"Reclaim",priority:"b",notes:"7242 reclaims are the spot to add on strength; actionable."},
+    {level:7212,type:"FBD",priority:"a",notes:"7210-15 is first support down and the bottom of this week's range (Monday, Tuesday, last evening and Wednesday morning lows). It's traded to death and noisy, but there are significant lows here: wait for 7210 to flush by 5-10 points, then recover to try long."},
+    {level:7190,type:"Reclaim",priority:"b",notes:"Mild support, but he would not buy it after a big shelf failure. If desperate, wait for a flush/recover and take profits aggressively level to level. A much better option: wait for ES to flush the 7185 post-FOMC low, then recover 7185 AND 7190 to get long."},
+    {level:7168,type:"FBD",priority:"a",notes:"There is really nothing of high interest until 7168. The Failed Breakdown of this low (the big Wednesday 11/25 3:40PM low) is actionable. Bonus if ES tags 7150-55 on this."},
+    {level:7150,type:"Reclaim",priority:"b",notes:"7150-55 (major) is a good support zone in its own right. Lots of empty space under it; expect most longs to fail or go a level or two until closer to the November lows."},
+    {level:7096,type:"FBD",priority:"b",notes:"A spot of potential interest: watch for a flush and recovery here."},
+    {level:7052,type:"Reclaim",priority:"b",notes:"If ES is grinding slowly one can try a high-risk long here; otherwise at least wait for a flush and recovery."},
+    {level:7002,type:"FBD",priority:"a",notes:"A huge low from 8:30AM Wednesday 11/25: the Failed Breakdown here is actionable. Also watch the Failed Breakdown of the 6982 11/25 low under it."}
+  ],
+  bull:"For the last week ES has been stuck in a tight range, mostly 7210-15 to 7264, and the support shelf has numerous touches. The bull case is that ES 1) continues to defend 7210-15 and breaks the 7264 range, then 2) recovers 7316, after which there is a path back to 7416 with 7342 and 7370 en route. Spot to add on strength: 7242 reclaims.",
+  bear:"Begins under 7190 (a breakdown trade; about 80% trap, expect 60%+ to fail). For the 7190 short, ideally price puts in one final bounce or Failed Breakdown, then one can short beneath the lows of that bounce, likely around 7182. Adam never shorts: backtest shorts are 7290, 7316 (high risk), 7395, 7423 and 7519 (highest odds).",
+  summary:"Plan for Thursday Dec 10 (the Dec 9 FOMC session recap). The week has been a tight 7210-15 to 7264 range, with 7316 the critical bull/bear line (bulls control above, bounces weak below). Adam longed the 7212 Failed Breakdown at 7:30AM (ES ~7222, a few points above the 7217 trigger; 75% at 7223, more at 7233, left 10%). At 2PM FOMC sent ES elevator down to 7185; it recovered 7212 by 2:35PM, hit 7217 and he took the long again, same management. With a green trade in the books he is in profit protection mode, holding his 10% runner. Everything between 7210-15 and 7264 is pure chop: wait for a 7210 flush and recovery, or better, a flush of 7185 and recovery of 7185 AND 7190, then nothing of high interest until 7168. His lean: break the range targeting 7316, then 7416 (7342, 7370 en route), then 7519.",
+  targets: {
+    major: [7244,7255,7264,7290,7316,7342,7370,7395,7416,7438,7455,7472,7508,7519,7549,7569,7600,7639,7650,7676,7690,7711,7740],
+    minor: [7234,7240,7250,7272,7277,7282,7296,7304,7309,7326,7335,7355,7362,7384,7390,7405,7410,7420,7432,7450,7468,7485,7494,7534,7557,7578,7612,7619,7628,7644,7665,7696,7723,7738]
+  },
+  supports: {
+    major: [7210,7215,7190,7168,7150,7155,7141,7096,7085,7052,7038,7002,6982],
+    minor: [7223,7205,7177,7131,7126,7117,7105,7070,7023,7009,6993]
+  },
+  range: {
+    status: "Tight range 7210-15 to 7264; 7316 is the bull/bear line",
+    headline: "Bulls survived FOMC: ES flushed to 7185 at 2PM, recovered 7212 by 2:35PM and popped. The week is a tight range from 7210-15 to 7264; between them is pure chop. Break the range and recover 7316 to open 7416.",
+    summary: "Adam longed the 7212 Failed Breakdown twice Wednesday (7:30AM and 2:35PM) and is now in profit protection mode with a 10% runner. For new entries: a 7210 flush of 5-10 points and recovery, or (better) flush 7185, recover 7185 AND 7190; nothing of high interest until 7168.",
+    ladder: [
+      {level:"7416", kind:"target", label:"The path once 7316 clears, with 7342 and 7370 en route; then 7519."},
+      {level:"7316", kind:"line", label:"The critical bull/bear line: bulls control above, bounces are weak below. A high-risk short spot for those who short."},
+      {level:"7290", kind:"ceiling", label:"A backtest-short spot (high risk); Adam doesn't short."},
+      {level:"7264 - 7272", kind:"ceiling", label:"The ceiling all week. The bull case needs ES to break this range."},
+      {level:"7242", kind:"target", label:"7242 reclaims are actionable to add on strength; also a target on the way up."},
+      {level:"7223", kind:"mid", label:"The magnet: ES keeps returning here (Wednesday's first target, 7212 recovery)."},
+      {level:"7210 - 7215", kind:"floor", label:"First support down and the range bottom. Traded to death and noisy; wait for a 5-10 point flush of 7210 and a recovery to try long."},
+      {level:"7185 / 7190", kind:"floor", label:"The post-FOMC 7185 low. Better entry: flush 7185, then recover 7185 AND 7190. Don't just buy 7190."},
+      {level:"7168 / 7150-55", kind:"below", label:"Nothing of high interest until 7168: its Failed Breakdown (11/25 3:40PM low) is actionable. Bonus if ES tags 7150-55."},
+      {level:"7096 / 7052", kind:"below", label:"Watch for a flush and recovery; 7052 is a high-risk long on a slow grind only."},
+      {level:"7002 / 6982", kind:"below", label:"7002 Failed Breakdown (the 11/25 8:30AM low) is actionable; also the 6982 11/25 low."}
+    ],
+    notes: [
+      "I set control to contested: ES is range-bound between 7210-15 and 7264, with 7316 above as the bull/bear line (bulls control above, bounces weak below). His lean is to break the range targeting 7316.",
+      "The newsletter states several times that Wednesday's range 'support is 7210-15' and the Failed Breakdown trigger is 7217 (7212 + 5). The 7:30AM entry was a few points above that trigger (ES ~7222), which he says is acceptable within about 10 points of the original entry.",
+      "He says the 7316 shelf was 'massive' on Nov 17/18 and its failure on Nov 19 caused the historic selloff; the plan text and recap both reference 7264 as the Sunday/Monday low. The bear-case heading reads 'under 72190' in the PDF; I treated that as 7190.",
+      "The contract-roll notice says the roll is effective Monday December 14 at 6pm (March, ESH2027) but still cites September dates; the last full day on the December contract is Monday 12/14.",
+      "The 11:00 AM chart screenshot in the PDF is unreadable at this size; levels come from the written plan.",
+      "I only see 'I am holding my 10% long runner from the 730AM 7212 FBD' and no mention of the 2:35PM runner or his older runners; I updated the runner strip to match."
+    ]
+  },
+  },
+  { date:"12/09/2026", title:"FOMC Tomorrow. Will It Ruin The 2 Week Old SPX Rally? Dec 9 Plan", control:"bear", setups:[
+    {level:7519,type:"BACKTEST",priority:"b",notes:"The highest-odds backtest-short spot. Adam doesn't short."},
+    {level:7423,type:"BACKTEST",priority:"b",notes:"Another backtest-short spot. Adam doesn't short."},
+    {level:7395,type:"BACKTEST",priority:"b",notes:"Another backtest-short spot. Adam doesn't short."},
+    {level:7316,type:"Reclaim",priority:"a",notes:"The critical pivot: bulls control above, bounces are weak below. ES lost it Monday and has tried to backtest it. High-risk short spot for those who short; once it clears, 7342 and 7370 are en route to 7416."},
+    {level:7292,type:"Reclaim",priority:"b",notes:"7292 reclaims are actionable to add on strength but higher risk. 7290 is also one backtest-short spot."},
+    {level:7264,type:"Reclaim",priority:"a",notes:"A major shelf from Sunday/Monday lows that bulls lost and must recover and defend. 7264 reclaims are actionable to add on strength; ES backtested it overnight."},
+    {level:7240,type:"FBD",priority:"b",notes:"First support of interest (a shelf of lows Tuesday morning that failed to 7215 and recovered). The zone is heavily trappy: don't buy it, wait for a flush (perhaps down to 7232 or 7228) and recovery."},
+    {level:7228,type:"Reclaim",priority:"b",notes:"7228 (major) is a fairly strong support in itself and the non-acceptance trigger for the 7223 Failed Breakdown."},
+    {level:7212,type:"FBD",priority:"a",notes:"A very nice 3-touch shelf of lows (Monday's 7210 low of day and Tuesday's ~7215 low). The Failed Breakdown of this region is actionable; if bulls can't stick it, ES could sell very hard. Bulls want to hold 7210-12."},
+    {level:7190,type:"Reclaim",priority:"b",notes:"Mild support where one can try a bid, but low win rate: ES would be under three major shelves (7316, 7264, 7212), so be very skeptical of bounces."},
+    {level:7168,type:"FBD",priority:"a",notes:"Nothing under 7190 until 7168. The Failed Breakdown of this low (the big Wednesday 11/25 3:40PM low) is actionable. Bonus if ES can tag 7150-55."},
+    {level:7150,type:"Reclaim",priority:"b",notes:"7150-55 (major): a good support zone in its own right. Lots of empty space under it; expect most longs to fail or go a level or two."},
+    {level:7096,type:"FBD",priority:"b",notes:"A spot of potential interest: watch for a flush and recovery here."},
+    {level:7052,type:"Reclaim",priority:"b",notes:"If ES is grinding slowly one can try a high-risk long here; otherwise at least wait for a flush and recovery."},
+    {level:7002,type:"FBD",priority:"a",notes:"A huge low from 8:30AM Wednesday 11/25: the Failed Breakdown here is actionable. Also watch the Failed Breakdown of the 6982 low (the 11/25 low) under it."}
+  ],
+  bull:"Bulls lost two key shelves in a day or so, 7316 and 7264, and must recover and defend them to take momentum back. In a strong bull case ES holds Monday's ~7212 shelf of lows; from there 7264 can recover, then 7290 and 7316. Once 7316 clears there is a path back to 7416 with 7342 and 7370 en route. Spots to add on strength: 7264 reclaims are actionable, 7292 reclaims too but higher risk.",
+  bear:"Begins under 7210: a breakdown trade (about 80% trap; expect 60%+ to fail), ideally after one final bounce or Failed Breakdown at 7212, then shorting beneath that bounce's lows, likely near 7206. Bulls want to hold 7210-12 or ES sells hard. Adam never shorts; backtest shorts are 7290, 7316 (high risk), 7395, 7423 and 7519 (highest odds).",
+  summary:"Plan for Wednesday Dec 9 (the Dec 8 session recap), and tomorrow is FOMC. ES lost 7316 and 7264 Monday, bottomed at 7210, and Adam took the 7223 Failed Breakdown at 7228 again at 3:50PM Monday (75% at 7232, more at 7242, 10% left). ES popped to the 7260s overnight and 7277+ Tuesday; at 10:20AM it went elevator down from the 7270s to 7216 and he took the same 7223 trigger again at 10:47AM. He is still holding his 25% runner from the 1:15PM Monday 7223 long. FOMC rules: size down to half or a quarter of normal, expect traps (the first, second and third moves are often traps), wait for a level to flush and reclaim, trade level to level, and do not over-trade. His lean: contest 7316 and recover to see 7342, 7370, 7416; bulls want to hold 7210-12.",
+  targets: {
+    major: [7264,7271,7292,7316,7342,7370,7395,7416,7438,7455,7472,7508,7519,7549,7569,7600,7639,7650,7676,7690,7711,7740],
+    minor: [7277,7282,7296,7304,7309,7326,7335,7355,7362,7384,7390,7405,7410,7420,7432,7450,7468,7485,7494,7534,7557,7578,7612,7619,7628,7644,7665,7696,7723,7738]
+  },
+  supports: {
+    major: [7240,7228,7217,7190,7168,7150,7141,7096,7085,7052,7038,7002],
+    minor: [7250,7244,7233,7223,7210,7205,7177,7155,7131,7126,7117,7105,7070,7023,7009]
+  },
+  range: {
+    status: "FOMC tomorrow: bears control under 7316",
+    headline: "ES popped to 7277+ after Monday's 7223 Failed Breakdown, then went elevator down again at 10:20AM to 7216 and recovered 7223 for a second 7228 entry. 7316 and 7264 must recover; hold the 7210-12 shelf. FOMC: size down, expect traps, don't over-trade.",
+    summary: "Heavily trappy zone near 7240; Adam wants a flush and recovery rather than a bid. Actionable: the 7212 Failed Breakdown (a 3-touch shelf), 7168 and 7002; 7264 reclaims are the add-on-strength spot (7292 is higher risk).",
+    ladder: [
+      {level:"7416", kind:"target", label:"The path back once 7316 clears, with 7342 and 7370 en route."},
+      {level:"7342 - 7370", kind:"target", label:"En-route targets above 7316."},
+      {level:"7316", kind:"line", label:"The critical pivot: bulls control above, bears below. ES lost it Monday; its backtest is the rally's task."},
+      {level:"7290 - 7292", kind:"ceiling", label:"A backtest-short spot (7290) and a higher-risk reclaim for adding on strength (7292)."},
+      {level:"7264 - 7277", kind:"ceiling", label:"7264 (major): a Sunday/Monday shelf that bulls must recover and defend; reclaims are actionable."},
+      {level:"7240 - 7250", kind:"price", label:"Heavily trappy shelf (Tuesday morning lows that failed to 7215). Don't bid; wait for a flush to 7232/7228 and recovery."},
+      {level:"7228 - 7233", kind:"floor", label:"7228 (major) is a fairly strong support and the non-acceptance trigger for the 7223 Failed Breakdown."},
+      {level:"7210 - 7217", kind:"floor", label:"A 3-touch shelf (Monday's 7210 low of day, Tuesday's ~7215 low): its Failed Breakdown is actionable. Hold it or ES sells hard."},
+      {level:"7190", kind:"below", label:"Mild support; a bid is low win rate under three lost shelves."},
+      {level:"7168 / 7150-55", kind:"below", label:"7168 Failed Breakdown (11/25 3:40PM low) is actionable; bonus if ES tags 7150-55."},
+      {level:"7096 / 7052", kind:"below", label:"Watch for a flush and recovery; 7052 is a high-risk long on a slow grind only."},
+      {level:"7002 / 6982", kind:"below", label:"7002 Failed Breakdown (the 11/25 8:30AM low) is actionable; also the 6982 11/25 low."}
+    ],
+    notes: [
+      "FOMC is tomorrow. His rules: Rule 1 size down to half or a quarter of usual; Rule 2 expect traps (the first move, often the second and third, are traps; wait for a level to flush, run stops and reclaim before entering); final rule: trade level to level and do not over-trade.",
+      "I set control to bear because bears control under 7316 (ES is around 7240-7260). His lean is that ES can contest 7316 and recover to 7342, 7370, 7416, and bulls want to hold 7210-12.",
+      "The recap puts Monday's trade at 3:50PM (the 7223 recovery after a sell to 7211 into 3PM, 7228 trigger, 75% at 7232, more at 7242, 10% left), while the plan says he is holding a 25% runner from the '1:15PM yesterday 7223 Failed Breakdown'. These are two Monday entries; the 11:50AM and 1:15PM trades came from his Dec 8 newsletter and are in the 12/07 dissection, and the 3:50PM one is in the 12/08 dissection.",
+      "He says 'ES went elevator down 195 points to 7210 low of day yesterday' (carried over from last time) and again quotes the 7223 low as set at '945AM Friday'; I kept 11/27. The contract-roll notice has the Dec 14 date but still cites September dates.",
+      "The support list has 7217 (major) and 7210/7205 as minor; the text calls the shelf '7212' and '7210-12'. I used 7217 as major, 7210 as minor, and 7212 as the shelf level in the ladder.",
+      "Tuesday's low is given as 7215 (the elevator down reached 7216) and later as 'today's low at 7215 or so'. I treated 7215/7216 as the same low."
+    ]
+  },
+  },
+  { date:"12/08/2026", title:"After a 500+ Point November Rally, SPX Is Resting and Retracing. Is It Setting Up A Santa Rally? Dec 8 Plan", control:"bear", setups:[
+    {level:7519,type:"BACKTEST",priority:"b",notes:"The highest-odds backtest-short spot (the big shelf of lows from 11/13 and 11/16 that bulls still need to recover). Adam doesn't short."},
+    {level:7423,type:"BACKTEST",priority:"b",notes:"Another backtest-short spot, and a target above 7316 (7335, 7362, 7395, then 7423). Adam doesn't short."},
+    {level:7395,type:"BACKTEST",priority:"b",notes:"Another high-risk backtest-short spot, and one of the targets above 7316. Adam doesn't short."},
+    {level:7316,type:"Reclaim",priority:"a",notes:"The critical pivot: bulls control above, bounces are weak below. It was the major target of the 11/25 Failed Breakdown and the three-touch shelf from last Thursday/Friday. A high-risk short spot for those who short; Adam doesn't."},
+    {level:7264,type:"Reclaim",priority:"b",notes:"7264 reclaims are an actionable spot to add on strength, and 7264 must recover for ES to contest 7316 (it was the Sunday low of day that ES lost on Monday)."},
+    {level:7242,type:"Reclaim",priority:"b",notes:"7242 reclaims are actionable to add on strength (T2 of Monday's 7223 trade). If 7242 fails, a breakdown short is possible: ideally one final bounce or Failed Breakdown, then short beneath that bounce's lows (likely 7235)."},
+    {level:7223,type:"FBD",priority:"a",notes:"Major support and Monday's 7223 Failed Breakdown (recovered 11:50AM). A choppy, dangerous battleground; instead of bidding, wait for a Failed Breakdown. If ES loses 7223 but not 7210, a 7223 reclaim is tradable. The newsletter says 7223 (his tweets say 7225)."},
+    {level:7210,type:"FBD",priority:"a",notes:"Monday's daily low: wait for ES to recover 7210 AND 7223 to get long. Bonus if it tags 7215 first."},
+    {level:7205,type:"Reclaim",priority:"b",notes:"A small support: one could try a bid only on a slow grind. If ES is knifing full speed, never catch it; wait for a Failed Breakdown."},
+    {level:7168,type:"FBD",priority:"a",notes:"Nothing under 7205 until 7168. The Failed Breakdown of this low (the big Wednesday 11/25 3:40PM low) is actionable. Bonus if ES can tag 7150-55, itself a good support zone."},
+    {level:7150,type:"Reclaim",priority:"b",notes:"7150-55 (major): a good support zone. Lots of empty space under it; expect most longs to fail or go only a level or two until ES nears the November lows."},
+    {level:7096,type:"Reclaim",priority:"b",notes:"A spot of potential interest: watch for a flush and recovery here."},
+    {level:7052,type:"Reclaim",priority:"b",notes:"Another spot: in a slow grind one can try a high risk long, otherwise at least wait for a flush and recovery."},
+    {level:7002,type:"FBD",priority:"a",notes:"Where things get interesting: a huge low from 8:30AM Wednesday 11/25. The Failed Breakdown here is actionable."},
+    {level:6982,type:"FBD",priority:"b",notes:"Also watch the Failed Breakdown of the 6982 November 25th low underneath."}
+  ],
+  bull:"Generally in the bull case ES holds 7223/7210 (traps below are fine). 7316 then tests, reacts and recovers, and once that clears bounces have less trouble sticking. Targets above 7316 are 7335, 7362, 7395, then 7423, with 7519 above. Spots to add on strength: 7242 reclaims and 7264 reclaims. To contest 7316, 7264 must recover.",
+  bear:"Bears have the ball under 7316, so most bounces will struggle (a go-a-level, two or three, then fail). For hard selling, 7242 likely has to fail: a breakdown trade (about 80% trap; expect 60%+ to fail), ideally after one final bounce or Failed Breakdown, shorting beneath its lows likely near 7235. Adam never shorts; his high-risk short spots are 7316, 7395, 7423 and 7519 (the highest-odds one).",
+  summary:"Plan for Tuesday Dec 8 (the Dec 7 session recap). Sunday 6:25PM Adam took the 7316 Failed Breakdown at 7321 for a one-level win. Monday ES chopped around 7275 until a 9:40AM elevator down to 7216 by 11:40AM; he recovered 7223 by 11:50AM and got long at 7228, locked 75% at 7238 and more at 7242, then cut the 10% runner when ES ran to 7248 and rejected to 7210. He took the same 7223 trigger again around 1:15PM, locked most at 7233, and is holding a 25% runner. Next: 7316 is the pivot (bears control under it); 7223/7210 is the support to hold, with Failed Breakdowns at 7210+7223, 7168 and 7002. He notes the Dec contract rolls to March Monday Dec 14 at 6PM.",
+  targets: {
+    major: [7242,7255,7272,7292,7316,7335,7362,7395,7416,7438,7455,7472,7508,7519,7549,7569,7600,7639,7650,7676,7690,7711,7740],
+    minor: [7232,7250,7264,7282,7296,7304,7309,7326,7344,7355,7384,7390,7405,7410,7420,7432,7450,7468,7485,7494,7534,7557,7578,7612,7619,7628,7644,7665,7696,7723,7738]
+  },
+  supports: {
+    major: [7223,7205,7150,7141,7096,7085,7052,7038,7002,6982],
+    minor: [7210,7188,7177,7168,7155,7131,7126,7117,7105,7070,7023,7009,6993]
+  },
+  range: {
+    status: "Bears control under 7316",
+    headline: "ES chopped near 7275, went elevator down to 7216 on Monday, and Adam longed the 7223 Failed Breakdown at 7228 (T1 7238, T2 7242), then again around 1:15PM. 7316 is the pivot; hold 7223/7210 and ES can contest it, with 7264 needing to recover first.",
+    summary: "Under 7316 bounces struggle; Monday's 7223 Failed Breakdown is the active long zone. Actionable: the 7210 Failed Breakdown (with 7223 recovered), 7168, and 7002; 7242 and 7264 reclaims are add-on-strength spots.",
+    ladder: [
+      {level:"7519", kind:"ceiling", label:"Highest-odds backtest-short spot and the next major shelf bulls must recover."},
+      {level:"7395 - 7423", kind:"target", label:"Targets above 7316 (7335, 7362, 7395, then 7423)."},
+      {level:"7335 - 7362", kind:"target", label:"First targets once 7316 clears."},
+      {level:"7316", kind:"line", label:"The critical pivot: bulls control above, bears below. Three-touch shelf last Thursday/Friday."},
+      {level:"7242 - 7264", kind:"mid", label:"Add-on-strength reclaims; 7264 must recover for ES to contest 7316."},
+      {level:"7223 - 7248", kind:"price", label:"Monday's zone: the 7223 Failed Breakdown, T1 7238/T2 7242, high 7248, then a rejection to 7210."},
+      {level:"7210 / 7205", kind:"floor", label:"Monday's daily low: wait for 7210 AND 7223 to recover. Slow-grind bid only at 7205; never knife-catch."},
+      {level:"7168 / 7150-55", kind:"below", label:"7168 Failed Breakdown (the 11/25 3:40PM low) is actionable; bonus if ES tags 7150-55."},
+      {level:"7096 / 7052", kind:"below", label:"Watch for flush and recovery; 7052 is a slow-grind, high-risk long only."},
+      {level:"7002 / 6982", kind:"below", label:"The 7002 Failed Breakdown (huge 11/25 8:30AM low) is actionable; also the 6982 November 25 low."}
+    ],
+    notes: [
+      "I set control to bear because the plan says bears have the ball under 7316 and ES was far below it (7223-7248). His bull case is that 7223/7210 holds and 7316 gets contested.",
+      "The newsletter says 7223 but his tweets say 7225. I used 7223 throughout (he says to always use newsletter levels).",
+      "He writes the 7223 low was set at 9:45AM 'Friday' in this newsletter but the Dec 7 plan dates it Fri 11/27; I kept 11/27 (the 7223 low was a Friday low of day).",
+      "He says ES went elevator down 195 points to 7210 'Friday... today', but the 7223 trade section says 7275 to 7216 by 11:40AM Monday with the 7210 low coming after the 7248 rejection. I treated 7210 as Monday's low and noted the mix of Friday and Monday wording.",
+      "The title says a 500+ point rally but the text says 450. The contract-roll notice has the new Dec 14 date but still cites September dates.",
+      "On Sunday he says the trade ran to the '~7333' first profit take but topped out at 7331 and locked about 9 points; I recorded T1 as about 7330. On the re-entry he gives 7233 as 1st up and that he took 'the same entry' (7228 assumed).",
+      "Adam says he is holding his 25% runner from the 1:15PM 7223 Failed Breakdown; the earlier 10% runners in the strip are still my inference."
+    ]
+  },
+  },
+  { date:"12/07/2026", title:"Is Today's Dip Another SPX Buy Opportunity? December 7 Plan", control:"contested", setups:[
+    {level:7600,type:"BACKTEST",priority:"b",notes:"7598-7603 (major): the next backtest-short spot after 7423 and 7519. Adam doesn't short."},
+    {level:7519,type:"BACKTEST",priority:"b",notes:"Backtest-short spot and the big shelf of lows from Fri 11/13 and Sun 11/16 that bulls still need to recover."},
+    {level:7423,type:"BACKTEST",priority:"b",notes:"One backtest-short spot to try (the resistance list shows 7425). Adam doesn't short."},
+    {level:7375,type:"Reclaim",priority:"b",notes:"7375-80 reclaims are one spot to add on strength: the shelf comprising the Wednesday low of day."},
+    {level:7344,type:"Reclaim",priority:"b",notes:"7344 reclaims are another spot to add on strength."},
+    {level:7316,type:"Reclaim",priority:"b",notes:"7316 reclaims are one add-on spot. 7316 was the low of day Thursday and Friday (a massive 75+ point low at 1AM overnight) and first major support."},
+    {level:7307,type:"FBD",priority:"a",notes:"The Failed Breakdown of 7307 is actionable (ES flushed 7310 down to 7307 at about 12:40PM Friday and popped), but ideally wait for 7307 AND 7316 to recover before getting long. Lots of empty space under it."},
+    {level:7282,type:"Reclaim",priority:"b",notes:"One support in the empty space: Adam won't touch it; bid only on a slow grind, otherwise wait for it to flush and recover."},
+    {level:7255,type:"BACKTEST",priority:"b",notes:"The shelf of Thursday 11/26 highs that broke out Thursday evening and was retested Friday. Desperate backtest long only; if knifing, wait for a flush and recovery."},
+    {level:7223,type:"FBD",priority:"a",notes:"The 9:45AM Friday 11/27 low of day: high quality, its Failed Breakdown is actionable. Bonus if ES tags 7215. Nothing between here and 7150."},
+    {level:7150,type:"Reclaim",priority:"b",notes:"A bid is possible on a slow grind; if knifing, wait for 7150 to defend and recover 7165 (the Wednesday 3:20PM low Failed Breakdown is actionable)."}
+  ],
+  bull:"No change. The bull task was to hold 7309 after recovering it, and bulls held it into and through Friday: ES spent most of the day contesting 7307-7316, flushing 7310 to 7307 and popping. The bull case is that ES keeps defending 7309/7316 on dips, then heads up to 7375-80, 7438, 7458, 7472 and 7519. Spots to add on strength: 7316 reclaims, 7344 reclaims and 7375-80. The next shelves bulls must recover are 7405 and 7519.",
+  bear:"No real bear case until ES loses 6994, which would invalidate the 6992 Failed Breakdown. A dip under 7309 is possible: a breakdown trade (about 80% trap; expect 60%+ to fail), ideally after one final bounce or Failed Breakdown there, then shorting beneath the bounce lows, likely near 7302. Adam never shorts; backtest shorts are 7423, 7519 and 7598-7603.",
+  summary:"Plan for Monday Dec 7 (the Dec 4 session recap). ES spent Friday battling around 7309/7316: elevator down from 7370 to 7310 at 10AM, Adam longed the recovery of 7323 at 7328 and managed 75% at 7333 and more at 7342, then ES dipped under 7300 into 1PM. He would add size again if ES recovers 7316/23. His lean: ES keeps defending 7309/7316 and heads to 7375-80, 7438, 7458, 7472, 7519. The December contract rolls to March on Monday Dec 14 at 6PM.",
+  targets: {
+    major: [7344,7375,7395,7425,7438,7458,7472,7519,7532,7567,7600,7639,7650,7676,7690,7711,7740],
+    minor: [7323,7333,7353,7363,7380,7385,7416,7432,7442,7451,7483,7494,7501,7509,7523,7540,7551,7558,7577,7612,7619,7628,7644,7665,7696,7723,7738]
+  },
+  supports: {
+    major: [7316,7309,7282,7255,7223,7215,7185,7165,7150,7105,7086,7052,7025,7008,6981,6957,6926,6900,6887,6858],
+    minor: [7307,7304,7295,7277,7264,7242,7238,7202,7192,7179,7157,7133,7121,7095,7072,7038,7020,7014,7002,6994,6970,6951,6940,6932,6912,6873,6864]
+  },
+  range: {
+    status: "Contested around 7309 / 7316",
+    headline: "ES battled 7307-7316 all Friday after a 10AM elevator down to 7310 and a 7323 Failed Breakdown. Adam's lean: defend 7309/7316, then 7375-80, 7438, 7458, 7472, 7519. The 7307 Failed Breakdown (with 7316 recovered) is the key long.",
+    summary: "The battleground is 7307-7316 (the Thursday and Friday lows of day). Adam's only actionable Failed Breakdowns are 7307 (wait for 7316 too) and 7223; 7282 and 7255 are wait-for-recovery spots. Reclaims at 7316, 7344 and 7375-80 are add-on-strength spots.",
+    ladder: [
+      {level:"7519", kind:"ceiling", label:"Big shelf of lows from 11/13 and 11/16; a backtest-short spot and the next major bull shelf."},
+      {level:"7438 - 7472", kind:"target", label:"Adam's targets after 7375-80 (7438, 7458, 7472)."},
+      {level:"7405", kind:"ceiling", label:"The 11/19 shelf whose failure started the cascade; the next major shelf bulls must recover."},
+      {level:"7375 - 7380", kind:"mid", label:"Shelf of the Wednesday low of day: an add-on-strength spot and first bull target."},
+      {level:"7344", kind:"mid", label:"Reclaims of 7344 are another add-on-strength spot."},
+      {level:"7316 - 7323", kind:"price", label:"Thursday/Friday low of day (the 1AM 75+ point low); reclaims are an add-on spot."},
+      {level:"7307 - 7309", kind:"floor", label:"Battleground: Failed Breakdown of 7307 is actionable (wait for 7316 too). Below it a breakdown trade."},
+      {level:"7282 / 7255", kind:"below", label:"Wait-for-recovery spots; 7255 is a desperate backtest long."},
+      {level:"7223 / 7215", kind:"below", label:"Friday 11/27 low of day: a high quality Failed Breakdown."},
+      {level:"7150", kind:"below", label:"Bid on a slow grind only; if knifing, wait for the 7165 recovery."},
+      {level:"6994 / 6992", kind:"below", label:"Losing this invalidates the 6992 Failed Breakdown and starts a real bear case."}
+    ],
+    notes: [
+      "I set control to contested because Adam says bulls held 7309 but ES spent the whole day battling 7307-7316. His bull case is unchanged (no real bear case until 6994).",
+      "The Dec 4 session the plan describes is Thursday evening into Friday. He calls the Dec 7 plan 'Trade Plan Monday' and the resistance list gives 7425 where the text names 7423 as a short spot, and 7600 vs '7598-7603'.",
+      "In the recap he says ES was 'too strong to see' the 7323 Failed Breakdown Thursday evening, but overnight ES sold to 7316 by 1AM and recovered 7323 by 1:10AM (the 7328 trigger, which he slept through). The 10AM trade is the 7323 Failed Breakdown again.",
+      "He writes the 7309 shelf 'recovered late last week' and 'rallied to back-test it on Thursday last week' while the recap says the Thursday 11/26 test; the contract-roll notice has an updated date (Dec 14) but still mentions September.",
+      "'7309-07 (major)' is a zone; I used 7309 as major and 7307 as minor, and 7375-80 as 7375 major, 7380 minor.",
+      "He is still holding the 10% runner from the 6992 Failed Breakdown. The runner strip now also adds the new 10AM Friday 7328 entry, along with the Wed and Thu entries I assumed earlier (all inference)."
+    ]
+  },
+  },
   { date:"12/04/2026", title:"Is That All Bears Have Left For 2026? Dec 4 Plan", control:"bull", setups:[
     {level:7598,type:"BACKTEST",priority:"b",notes:"7598-7603 (major): the next backtest-short spot after 7423 and 7519. Adam doesn't short."},
     {level:7519,type:"BACKTEST",priority:"b",notes:"Backtest-short spot and the big shelf of lows from Fri 11/13 and Sun 11/16 that bulls still need to recover."},
@@ -6243,6 +6928,197 @@ var setupDays = [
 // discloses lot/contract counts or dollar P&L), so it's rendered with a dedicated
 // card, not the $-based MES/SPY renderCard() used for Dev's own trades.
 var dissections = {
+  "12/11/2026": {
+    intro: "A Thursday-night flush, a 3:20AM 7002 Failed Breakdown while Adam slept, and one Friday long on the 7108 reclaim. ES sold to 6994 at 3:20AM, losing the 11/25 7002 low, then recovered 7002 and hit the 7007 trigger and ripped into the morning. At 7:30AM ES was in the 7070s with volatility lower after a big week, and he was fine waiting on the sidelines for 7108+ or sub-6989. After ES spent the morning engaging the 7040 zone (which he'd discussed but chose not to engage), it ran and hit the 7113 trigger for the 7108 reclaim around 11:30AM: he locked 75% at 7117, more at 7128, left 10%, and wrapped up with one trade.",
+    adamTrade: {
+      label: "7108 FBD Long (Fri ~11:30 AM)",
+      entryPrice: 7113,
+      entryTime: "~11:30 AM Fri",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"T1", price:7117, portion:"75%", status:"hit"},
+        {label:"T2", price:7128, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"Runner", price:null, portion:"10% still being held", status:"open"}
+      ],
+      narrative: "The trade is the 7108 Failed Breakdown he'd flagged in Thursday's newsletter (the 11:40AM Thursday ~25-point low, definition #2: a low that produces a 20+ point move). ES spent Friday morning engaging the 7040 support zone, then finally ran and hit the 7113 long trigger (7108 + 5, non-acceptance protocol). It followed through: he locked 75% at 7117 1st up, left 25% to run, locked more at 7128 2nd up and left 10% to go. With a green trade in the books he entered profit protection mode (sit on the runner and do absolutely nothing; a second trade only if the runner stops out below break-even and a pre-planned setup emerges, risking only the profits) and 'was good wrapping it up here.' He is still holding the 10% runner into the weekend."
+    },
+    recapSetups: [
+      { level:"7108", setupLabel:"7108 Failed Breakdown, Thursday Evening (Never Triggered)", time:"Thu Evening", outcome:"notrigger", outcomeLabel:"Never Triggered: ES Too Weak", note:"The first quality Failed Breakdown, written in Thursday's newsletter ('7108 recoveries are one such entry. At 11:40AM we set a nice ~25 point low'). At 7108 it was definition #2, a 20+ point low. ES was 'far too weak' to see the non-acceptance trigger at 7113, though there were multiple entries Thursday evening below it, in the 'black hole' between 7136 and 6982, with the highest quality below 7002." },
+      { level:"7002", setupLabel:"3:20AM 7002 Failed Breakdown (Triggered, Adam Asleep)", time:"3:20 AM Fri", outcome:"notrigger", outcomeLabel:"Triggered: Adam Was Asleep", note:"The newsletter said 'Under there we see 7002 and this is where things get interesting. We set a huge low here at 830AM Wednesday November 25th and the Failed Breakdown here is actionable.' At 3:20AM ES sold to 6994, recovered 7002 shortly after and hit the long trigger (7002 + 5 = 7007), ripping into the morning. 'I was asleep for this unfortunately.'" },
+      { level:"7070", setupLabel:"Friday 7:30AM Check: Nothing To Do", time:"7:30 AM Fri", outcome:"notrigger", outcomeLabel:"ES In The 7070s, Not Much To Engage", note:"ES was in the 7070s with lower volatility after a big week; he was fine just waiting on the sidelines for 7108+ or sub-6989. He doesn't trade unless ES is doing an elevator-down sell into a Failed Breakdown, otherwise he is only riding his runner." },
+      { level:"7108", setupLabel:"11:30AM 7108 Failed Breakdown (Triggered, Adam Long)", time:"~11:30 AM Fri", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7113 And Won", note:"After ES spent the morning engaging the 7040 zone (discussed Thursday, but he chose not to engage), it ran and hit the 7113 trigger for the 7108 reclaim. He locked 75% at 7117, more at 7128 and left 10%, then stopped trading." }
+    ],
+    whatsDifferent: [
+      "He passed on the 7040 zone in the morning, which he had discussed and written about, preferring the 7108 reclaim: 'I chose not to engage' and waited for 7113 (7108 + 5).",
+      "At 7:30AM he made no trade at all: ES wasn't doing an elevator-down sell, volatility was lower, and he was happy waiting on the sidelines for 7108+ or sub-6989.",
+      "He took exactly one trade for the session (before 11AM was not strictly followed: it came about 11:30AM, after the morning window, since there was no good earlier entry) and then stopped in profit protection mode.",
+      "He slept through the 3:20AM 7002 Failed Breakdown rather than set an alarm; the setup still triggered cleanly and he notes it only as a miss."
+    ]
+  },
+  "12/10/2026": {
+    intro: "A post-FOMC double dip and a Thursday-morning range reclaim. Wednesday at 3:20PM ES went elevator down over 100 points to 7163, losing the 11/25 7168 low; Adam took the recovery of 7168 at 7173 (75% at 7177, more at 7190, 10% left) and ES ripped to 7280. At 4:40PM it wicked to 7137 and recovered 7168 again, trailing out his runner while he was away from the computer, and he re-entered the 7168 Level Reclaim at 7173 around 8:52PM after another drop to 7163. Thursday 7:30AM there was nothing to do (ES glued to 7223); after a 9:15AM elevator down to 7180 he longed the 7210-15 recovery at 7220 around 9:30AM and wrapped up. ES then sold to the 7060s.",
+    adamTrade: {
+      label: "7168 FBD (Wed 3:20 PM) + 7168 Level Reclaim (Wed 8:52 PM) + 7215 Reclaim (Thu 9:30 AM)",
+      entryPrice: 7173,
+      entryTime: "~3:20 PM Wed (also ~8:52 PM Wed, ~9:30 AM Thu)",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"Wed PM T1", price:7177, portion:"75% (7173 entry)", status:"hit"},
+        {label:"Wed PM T2", price:7190, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"Wed PM Runner", price:null, portion:"10% trailed out by the 4:40PM wick to 7137", status:"stopped"},
+        {label:"Wed Eve T1", price:7177, portion:"75% (7173 entry)", status:"hit"},
+        {label:"Wed Eve T2", price:7190, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"Wed Eve Runner", price:null, portion:"10% left to work", status:"open"},
+        {label:"Thu AM T1", price:7234, portion:"75% (7220 entry)", status:"hit"},
+        {label:"Thu AM T2", price:7242, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"Thu AM Runner", price:null, portion:"10% left to work", status:"open"}
+      ],
+      narrative: "After FOMC ES sold hard below 7185 down to 7163 at 3:20PM, taking out 7168, the major 11/25 3:40PM low. He had written at 3:10PM that there was 'nothing of high interest after this until 7168; the Failed Breakdown here is actionable.' ES recovered 7168 shortly after and hit the 7173 trigger (7168 + 5, the non-acceptance protocol); he went long, locked 75% at 7177 1st up, left 25%, locked more at 7190 and left 10%, and ES ran to 7280 by 4PM. At 4:40PM ES went elevator down to 7137 in about a minute then recovered 7168 again: a double dip Failed Breakdown that trailed out his runner while he was away from the computer, so he couldn't take it. By 8:50PM ES went elevator down again to 7163 and recovered 7168 by 8:52PM, which he took at 7173 as a Level Reclaim (the closest significant low was 7137, so there was no immediate Failed Breakdown), managing it identically (75% at 7177, more at 7190, 10% left); it rose to 7223+. Thursday at 7:30AM ES was glued to 7223 with nothing to do ('overnight traders got all the action'). Around 9:15AM ES finally went elevator down to 7180, and with 7210-15 still a pervasive shelf he chose to wait for its recovery: by 9:30AM he went long at about 7220 (non-acceptance protocol, 7215 + 5), locked 75% at 7234, more at 7242, and left 10%. ES then went elevator down again to 7130; he'd have taken the 7168 reclaim if it triggered but it never did, and he wrapped up with one large trade that morning."
+    },
+    recapSetups: [
+      { level:"7168", setupLabel:"7168 Failed Breakdown #1 (Triggered, Adam Long)", time:"3:20 PM Wed", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7173 And Won", note:"Definition #2 (a multi-hour low, the big 11/25 3:40PM low). ES went elevator down over 100 points to 7163 after FOMC, recovered 7168 and hit the 7173 trigger. He locked 75% at 7177 and more at 7190, leaving 10%, and ES ripped to 7280 by 4PM." },
+      { level:"7168", setupLabel:"7168 Failed Breakdown #2, Double Dip (Triggered, Adam Away)", time:"4:40 PM Wed", outcome:"notrigger", outcomeLabel:"Triggered: Adam Was Away From The Computer", note:"After running to 7280, ES went elevator down to 7137 in about a minute and rapidly recovered 7168 again, a double dip Failed Breakdown (it loses the low of the first Failed Breakdown, recovers, and rips again). The wick trailed out his runner and he couldn't take this one; ES returned to 7300+ by 7PM." },
+      { level:"7168", setupLabel:"7168 Level Reclaim #3 (Triggered, Adam Long)", time:"8:52 PM Wed", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7173 And Won", note:"ES went elevator down again to 7163 by 8:50PM and recovered 7168 by 8:52PM, triggering the 7173 long. He notes this is a Level Reclaim, not a Failed Breakdown, because there was no significant low immediately to the left (the closest low was 7137). He locked 75% at 7177 and more at 7190 and left 10%; it ran to 7223+." },
+      { level:"7223", setupLabel:"Thursday 7:30AM Check: Nothing To Do", time:"7:30 AM Thu", outcome:"notrigger", outcomeLabel:"ES Glued To 7223, No Setup", note:"When he woke up ES was glued to 7223 and there was nothing to do; 'overnight traders got all the action'. He trades one hyper-specific condition only (an elevator down sell into a Failed Breakdown) and otherwise rides his runner." },
+      { level:"7215", setupLabel:"7210-15 Recovery, NAP (Triggered, Adam Long)", time:"9:30 AM Thu", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7220 And Won", note:"ES went elevator down to 7180 around 9:15AM. 7210-15 was still a pervasive shelf with no clear significant low for a Failed Breakdown, so he waited for it to recover: by 9:30AM he went long at about 7220 (7215 + 5, non-acceptance protocol). He locked 75% at 7234 and more at 7242, leaving 10%." },
+      { level:"7168", setupLabel:"7168 Reclaim After The Drop To 7130 (Never Triggered)", time:"Thu Morning", outcome:"notrigger", outcomeLabel:"Never Triggered", note:"After the morning rally ES went elevator down again to 7130 and he would have taken the 7168 reclaim again if triggered. It never triggered; ES kept going lower and he wrapped up with one large trade." }
+    ],
+    whatsDifferent: [
+      "All three entries were off the same 7168 level or the 7210-15 shelf: a clean Failed Breakdown at 3:20PM, a Level Reclaim at 8:52PM (no significant low to the left), and a non-acceptance-protocol entry at 9:30AM on a shelf he calls 'traded to death'.",
+      "He used the non-acceptance protocol in both cases (7168 + 5 = 7173; 7215 + 5 = 7220), which he says he uses whenever there is no clear, obvious 'jumps out at you' acceptance.",
+      "He took the 8:52PM Wednesday entry despite having already traded Wednesday afternoon: his trailer stopped the first runner out via the 4:40PM wick, which is the profit-protection condition for another trade ('runner stops out below break-even AND a new pre-planned setup emerges').",
+      "Thursday's trade was his only morning entry (9:30AM, inside his usual before-11AM window); after it he did nothing for the rest of the session and 'wrapped it up with one large trade this morning', even as ES sold to the 7060s.",
+      "He says he was away from the computer for the 4:40PM double dip and never chases or forces a trade he can't manage."
+    ]
+  },
+  "12/09/2026": {
+    intro: "A two-entry Wednesday off the same 7212 Failed Breakdown, split by FOMC. ES made its way down to 7212 by 12:20AM Wednesday, recovered by 12:30AM and hit the 7217 trigger (he was asleep). At 7:30AM ES was ~7222, a few points above the trigger, and he hopped long, locking 75% at 7223 and more at 7233, leaving 10%. At 2PM FOMC sent ES elevator down to 7185; it recovered 7212 by 2:35PM, hit 7217 and he took the long again. With a green trade, he moved into profit protection mode and did nothing else.",
+    adamTrade: {
+      label: "7212 FBD Long (7:30 AM Wed) + 7212 FBD Long (2:35 PM Wed, post-FOMC)",
+      entryPrice: 7222,
+      entryTime: "~7:30 AM Wed / ~2:35 PM Wed",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"AM T1", price:7223, portion:"75% (~7222 entry)", status:"hit"},
+        {label:"AM T2", price:7233, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"AM Runner", price:null, portion:"10% still being held", status:"open"},
+        {label:"PM T1", price:7223, portion:"75% (7217 entry)", status:"hit"},
+        {label:"PM T2", price:7233, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"PM Runner", price:null, portion:"10% left to work", status:"open"}
+      ],
+      narrative: "The Tuesday-night setup was the 7212 low (Tuesday's low of day, plus 10:40AM 7216, 11AM 7212.75 and 11:30AM 7216 lows). ES sold to 7212 by 12:20AM, recovered by 12:30AM and hit the 7217 trigger (7212 + 5, the non-acceptance protocol) - he was asleep. At 7:30AM ES was ~7222 and basing at range support, a few points above the trigger and within 10 points of the original entry, so he hopped in long. He locked 75% at 7223 1st up, left 25%, locked more at 7233 2nd up and left 10%. At 2PM FOMC hit and ES went elevator down to 7185, setting up the 7212 Failed Breakdown again; ES returned to 7212 by 2:35PM and hit 7217 the same minute, and he took the long, managing it identically (75% at 7223, more at 7233, 10% left). With a green trade in the books he entered profit protection mode: sit on the runner and do absolutely nothing; a second or third trade is only allowed if the runner stops out below break-even AND a new pre-planned setup emerges, risking only profits from the first."
+    },
+    recapSetups: [
+      { level:"7212", setupLabel:"7212 Failed Breakdown, Overnight (Triggered, Adam Asleep)", time:"12:20-12:30 AM Wed", outcome:"notrigger", outcomeLabel:"Triggered: Adam Was Asleep", note:"Definition #1 (the prior day's low) applied to Tuesday's 7212 low of day. ES sold to 7212 by 12:20AM, losing the 7216 / 7212.75 / 7216 lows from the day before, recovered by 12:30AM and hit the 7217 non-acceptance trigger. 'One could have longed here. I was asleep for this.'" },
+      { level:"7212", setupLabel:"7:30AM 7212-15 Failed Breakdown (Adam Long)", time:"7:30 AM Wed", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long ~7222 And Won", note:"At 7:30AM ES was ~7222, a few points above the 7217 trigger and basing at the 7210/7223 range support. He took the Failed Breakdown anytime-entry rule (within about 10 points of the original entry), locked 75% at 7223, more at 7233, and left 10%." },
+      { level:"7212", setupLabel:"2PM FOMC 7212 Failed Breakdown #2 (Adam Long)", time:"2:35 PM Wed", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7217 And Won", note:"At 2PM FOMC hit and ES went elevator down to 7185, setting up another entry on the 7212 Failed Breakdown. By 2:35PM it returned to 7212 and hit the 7217 trigger; he took the long, locked 75% at 7223, more at 7233 and left 10%. He then did nothing (profit protection mode)." }
+    ],
+    whatsDifferent: [
+      "Both entries were off the same 7212 level; the first was ~5 points above the 7217 trigger (an accepted late entry in low-volatility overnight chop, within ~10 points), the second was a clean 7217 non-acceptance trigger after the FOMC elevator down.",
+      "The AM entry at 7:30AM sits in his 'often enter 7:30-8:30AM' window, and the 2:35PM entry is after 2PM and before 3PM; he normally avoids 11AM-2PM, but the FOMC flush was a fresh elevator down.",
+      "The first target was 7223, not 7232 or 7238, because 7223 is the nearest level once ES recovers the 7210-15 range support.",
+      "He did nothing after the PM trade (profit protection mode): 'sit on the runner and do nothing all day', with no other trades unless the runner stops below break-even and a pre-planned setup emerges.",
+      "'Bulls survive FOMC day (so far)': Wednesday's newsletter was sent early because there are multiple quality entries in this region, and he tweeted that the first FOMC move is usually a trap."
+    ]
+  },
+  "12/08/2026": {
+    intro: "Adam took the 7223 Failed Breakdown twice more. Monday ES sold to 7211 into 3PM, recovered 7223 by 3:50PM in a choppy, complex reclaim, and hit the 7228 trigger; he got long, locked 75% at 7232 and more at 7242, and left 10%. ES resumed up into the evening, popping to the 7260s by Tuesday 7:30AM (nothing for him to do) and 7277+. Around 10:20AM ES went elevator down from the 7270s to 7216; the 7223 recovered by 10:47AM, hit 7228 again, and he took the same trade. He is still holding his 25% runner from Monday's 1:15PM 7223 long.",
+    adamTrade: {
+      label: "7223 FBD Long (3:50 PM Mon) + 7223 FBD Long (10:47 AM Tue)",
+      entryPrice: 7228,
+      entryTime: "~3:50 PM Mon / ~10:47 AM Tue",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"Mon T1", price:7232, portion:"75% (7228 entry)", status:"hit"},
+        {label:"Mon T2", price:7242, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"Mon Runner", price:null, portion:"10% still being held", status:"open"},
+        {label:"Tue T1", price:7232, portion:"75% (7228 entry)", status:"hit"},
+        {label:"Tue T2", price:7242, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"Tue Runner", price:null, portion:"10% still being held", status:"open"},
+        {label:"1:15 PM Mon Runner", price:null, portion:"25% still being held", status:"open"}
+      ],
+      narrative: "His Monday plan said that instead of bidding 7223 (a shelf of Friday lows), the safer trade was a Failed Breakdown of Monday's 7210 low: wait for ES to recover 7210 AND 7223. Into 3PM ES sold to about 7211, then by 3:50PM recovered 7223 and hit the 7228 trigger (7223 + 5, the non-acceptance protocol) in what he calls a choppy, complex reclaim, and he went long. He locked 75% at 7232, left 25%, locked more at 7242 and left 10%. After some chop it resumed up into the evening. Tuesday 7:30AM: ES had popped to the 7260s overnight, so there was nothing to do (he doesn't chase), and it continued to 7277+. At 10:20AM ES went elevator down from the 7270s to 7216, which meant he could stalk entries again: the 7223 Failed Breakdown for a second crack recovered by 10:47AM, hit the 7228 trigger, and he took the long, managing it the same way: 75% at 7232, more at 7242, 10% left."
+    },
+    recapSetups: [
+      { level:"7223", setupLabel:"7223 Failed Breakdown (Triggered, Adam Long)", time:"3:50 PM Mon", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7228 And Won", note:"Definition #1 (the prior day's low) applied to Monday's low of day at 7210/7223. ES sold to about 7211 into 3PM, recovered 7223 by 3:50PM in a choppy, complex reclaim, and hit the 7228 non-acceptance trigger. He locked 75% at 7232 and more at 7242, leaving 10%." },
+      { level:"7270", setupLabel:"Tuesday 7:30AM Check: Nothing To Do", time:"7:30 AM Tue", outcome:"notrigger", outcomeLabel:"ES Popped To 7260s, No Setup", note:"ES popped to the 7260s in the evening and kept going to 7277+. There was nothing for him to do: he doesn't chase longs, and his only planned entries were lower." },
+      { level:"7223", setupLabel:"7223 Failed Breakdown, Second Crack (Triggered, Adam Long)", time:"10:47 AM Tue", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7228 And Won", note:"Around 10:20AM ES went elevator down from the 7270s to 7216, losing the 7240 shelf of lows from that morning, and recovered 7223 by 10:47AM. He hit the 7228 trigger again and took it the same way: 75% at 7232, more at 7242, 10% left." }
+    ],
+    whatsDifferent: [
+      "Both entries were off the same 7223 level and the same 7228 trigger, a choppy, complex reclaim on Monday and then another elevator down Tuesday morning; his Tuesday tweets called 7223 an 'ATM Machine'.",
+      "Monday's 3:50PM entry is after 3PM and Tuesday's 10:47AM entry is before 11AM, both inside his usual windows (before 11AM or after 3PM), unlike Monday's 11:50AM and 1:15PM entries.",
+      "He took Tuesday's 10:47AM entry while still holding the 25% runner from Monday's 1:15PM 7223 long; he treats an elevator down as a fresh cycle ('we could stalk entries again').",
+      "Both first targets were 7232 (not 7238) because 7232 is the nearest resistance after a reclaim of 7228.",
+      "Wednesday is FOMC: size down to half or a quarter, expect traps (the first, second and third moves are often traps), and trade level to level without over-trading."
+    ]
+  },
+  "12/07/2026": {
+    intro: "A Sunday-evening win and a two-entry Monday. Adam took the Sunday 6pm 7316 Failed Breakdown at 7321 (a one-level, 9-point win), then sat out a choppy morning at 7275 because there was no planned trigger. At 9:40AM ES went elevator down from 7275 to 7216 by 11:40AM; he longed the 7223 recovery at 7228 (75% at 7238, more at 7242, left 10%), cut the runner when ES ran to 7248 and rejected to 7210, and re-entered the same 7223 trigger around 1:15PM, locked most at 7233 and is holding 25%.",
+    adamTrade: {
+      label: "7316 FBD (Sun 6:25 PM) + 7223 FBD (Mon 11:50 AM) + 7223 Re-entry (Mon 1:15 PM)",
+      entryPrice: 7228,
+      entryTime: "~11:50 AM Mon (also Sun 6:25 PM, Mon 1:15 PM)",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"Sun T1", price:7330, portion:"75% (7321 entry)", status:"hit"},
+        {label:"Sun Runner", price:null, portion:"25% cut slightly below break-even", status:"stopped"},
+        {label:"AM T1", price:7238, portion:"75% (7228 entry)", status:"hit"},
+        {label:"AM T2", price:7242, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"AM Runner", price:null, portion:"10% cut below the lows after 7248 rejected to 7210", status:"stopped"},
+        {label:"PM T1", price:7233, portion:"majority locked (7228 entry)", status:"hit"},
+        {label:"PM Runner", price:null, portion:"25% still being held", status:"open"}
+      ],
+      narrative: "Sunday: ES opened at 6pm near 7302 and he was willing to engage the 7316 recovery at the 7321 trigger (7316 + 5, the non-acceptance protocol). It hit around 6:25PM and he got long, locked 75% at about 7330 (a couple of points shy of 7333, which topped at 7331; he never gives back 8-10 points over a point or two), left 25%, then cut the runner slightly below break-even when ES rejected, keeping a 9-point profit. With a green trade in the books he was in profit protection mode: sit on the runner, no other trades unless the runner stops below break-even and a pre-planned setup emerges, risking only the first trade's profit. Monday 7:30AM: ES was chopping near 7275 and he did nothing until a planned trigger. At 9:40AM ES went elevator down from 7275 to 7216 by 11:40AM (tagging 7215 for the bonus), then recovered 7223 by 11:50AM; 7223 + 5 = 7228, where he got long. He locked 75% at 7238, more at 7242 and left 10%. ES ran to 7248, rejected to 7210, and he cut the runner under the lows. He would take 7223 again, and did around 1:15PM, locking most at 7233 and leaving a 25% runner that he is holding into Tuesday."
+    },
+    recapSetups: [
+      { level:"7282", setupLabel:"7282 Failed Breakdown (Friday Late, Adam Skipped)", time:"3:25 PM Fri", outcome:"notrigger", outcomeLabel:"Triggered, But Adam Passed On It", note:"ES sold to 7278 by 3:25PM Friday, recovered 7282, and rallied to 7312 into the close. He skipped it because it was so close to the Friday close and waited for the 7316 major Failed Breakdown instead. His plan said 7282 was one he would not touch unless a slow grind." },
+      { level:"7316", setupLabel:"7316 Failed Breakdown (Sunday Open, Adam Long)", time:"6:25 PM Sun", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7321 And Won", note:"A shelf of two lows (7316 Thursday low of day and 7307 from Friday 10AM). ES opened Sunday near 7302 and recovered 7316; the non-acceptance trigger was 7321 (7316 + 5, held a few minutes). He locked 75% near 7330 and cut the 25% runner just below break-even, a roughly 9-point win." },
+      { level:"7223", setupLabel:"7223 Failed Breakdown (Triggered, Adam Long)", time:"11:50 AM Mon", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7228 And Won", note:"His plan called 7223 (the 9:45AM Friday low of day) a high quality Failed Breakdown with a bonus at 7215. ES hit 7215, recovered 7223 by 11:50AM, and he went long at 7228. Locked 75% at 7238, more at 7242, left 10%; cut the runner after 7248 rejected to 7210." },
+      { level:"7223", setupLabel:"7223 Re-entry (Triggered, Adam Long Again)", time:"~1:15 PM Mon", outcome:"notrigger", outcomeLabel:"Triggered Again: Same Entry, 25% Runner Held", note:"After the runner was cut, he said he'd take the 7223 reclaim again and did, around 1:15PM. First profit take was 7233, where he locked the majority; he is holding the remaining 25% into Tuesday." },
+      { level:"7275", setupLabel:"7275 Chop Monday Morning (Nothing To Do)", time:"7:30 AM Mon", outcome:"notrigger", outcomeLabel:"No Planned Trigger, Adam Sat Out", note:"At 7:30AM ES was around 7275 after chopping all evening. He did not touch it: his fresh triggers were all much lower (7255, 7225) or higher (7316)." }
+    ],
+    whatsDifferent: [
+      "Both Monday entries came in the 11am-2pm window he says he rarely trades because it is often chop; here the planned 7223 Failed Breakdown simply triggered then (11:50AM and about 1:15PM), after a 2-hour elevator down.",
+      "After a Sunday win he was in profit protection mode, but the Monday trades were allowed because the Sunday runner had already been cut below break-even and the 7223 setup was pre-planned.",
+      "The second 7223 trade used a lower first target (7233 instead of 7238) because price had already rejected from 7248 down to 7210.",
+      "He emphasizes 1-2 trades a day, usually before 11am or after 3pm, and quitting after two losses; Monday ended at two winners plus a runner.",
+      "He chose to skip the Friday late-day 7282 Failed Breakdown (near the close) and wait for the major 7316 one."
+    ]
+  },
+  "12/04/2026": {
+    intro: "Thursday evening through Friday gave Adam one planned long. ES was too strong Thursday evening to see his 7323 Failed Breakdown, and overnight ES sold to 7316 by 1AM, recovered 7323 by 1:10AM (the 7328 trigger) while he was asleep, and the 7355 reclaim triggered around 5:30AM. At 7:30AM ES was around 7370 and there was nothing to do. At 10AM ES finally went elevator down from 7370 to 7310, swept the lows, recovered 7323 by 10:10AM, and Adam got long at 7328. ES then dipped under 7300 into 1PM and spent the day battling 7307-7316.",
+    adamTrade: {
+      label: "7323 Failed Breakdown Long (10:10 AM Fri)",
+      entryPrice: 7328,
+      entryTime: "~10:10 AM Fri",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"T1", price:7333, portion:"75%", status:"hit"},
+        {label:"T2", price:7342, portion:"more locked in, leaving 10%", status:"hit"},
+        {label:"Runner", price:null, portion:"10% still being held", status:"open"}
+      ],
+      narrative: "His Thursday plan said to flush 7323 AND the 7315 daily low, then long the recovery of 7323 for a Failed Breakdown (prior day's low, definition #1). At 10AM ES went elevator down from 7370 to 7310 rapidly (a vertical plunge that instantly drops 40-60+ points), swept lows and recovered 7323 by 10:10AM. 7323 + 5 = 7328 was the non-acceptance trigger, and he got long again at 7328. He locked 75% at 7333 (1st up), left 25% to run, locked more at 7342 (2nd up) and left 10% to go. Technically one could have traded the Failed Breakdown of the 7316 major overnight low, but waiting for 7323 also worked. Profit protection mode followed, and he would add size again if ES recovered the 7316/23 region after dipping under 7300 into 1PM."
+    },
+    recapSetups: [
+      { level:"7323", setupLabel:"7323 Failed Breakdown (Overnight, Adam Asleep)", time:"1:10 AM Fri", outcome:"notrigger", outcomeLabel:"Triggered Overnight, Adam Slept Through It", note:"ES sold to 7316 by 1AM and recovered 7323 by 1:10AM, hitting the 7328 trigger for those who wanted to take it. Adam was asleep and did not take it." },
+      { level:"7355", setupLabel:"7355 Reclaim (Overnight)", time:"~5:30 AM Fri", outcome:"notrigger", outcomeLabel:"Reclaim Triggered, Adam Did Not Take It", note:"The 7355 reclaim trigger came around 5:30AM overnight for those who wanted to take it. He called 7355 high risk and said to wait for a flush and recovery." },
+      { level:"7370", setupLabel:"Friday 7:30AM Check: Nothing To Do", time:"7:30 AM Fri", outcome:"notrigger", outcomeLabel:"ES Up At 7370, No Setup", note:"At 7:30AM ES was up around 7370. He did nothing up there until the 10AM elevator down." },
+      { level:"7375", setupLabel:"7375-80 And 7355 (Thursday Evening, Not Needed)", time:"Thu Evening", outcome:"notrigger", outcomeLabel:"ES Too Strong Thursday Evening", note:"ES was too strong to see the 7323 Failed Breakdown Thursday evening. The 7375-80 and 7355 flush-and-recover spots he flagged as higher risk were the only other candidates." }
+    ],
+    whatsDifferent: [
+      "A 10AM elevator down (a vertical 60-point plunge) rather than his usual 7:30AM-8:30AM entry window; he says there is no hard rule on time as long as the setup is planned.",
+      "He chose the 7323 recovery over the 7316 overnight-low Failed Breakdown, and noted either would have worked.",
+      "He would add size again if ES recovers the 7316/23 region after dipping under 7300 into 1PM.",
+      "Both overnight triggers (7328 at 1:10AM and the 7355 reclaim at 5:30AM) happened while he slept, consistent with his 15-minutes-a-day approach: if you aren't awake for the setup, you don't take it.",
+      "Three straight lows of day in the 7307-7316 area (Thursday, the 1AM Friday low and Friday), making 7307-7316 the battleground for the Monday plan."
+    ]
+  },
   "12/03/2026": {
     intro: "A two-trade stretch for Adam after four sessions without an entry. ES finally sold off: at 7pm Wednesday evening it went elevator down from the 7420s to 7375, losing the major 7380 low (the 1:30-2AM Wednesday low of day), then recovered 7380 by 7:20PM for a Failed Breakdown and ripped. Thursday morning at 7:30AM, ES was down at 7315 and he took the second Failed Breakdown (7323) at 7328, and ES ripped to the 7430s. Both trades followed the same pattern: lock 75% at the 1st level, more at the 2nd, leave 10% to go.",
     adamTrade: {
@@ -9145,10 +10021,14 @@ function renderCalendar() {
   var html = "";
   var dows = ["Sun","Mon","Tue","Wed","Thu","Fri","Week Total"];
   for (var d = 0; d < 7; d++) html += "<div class='cal-dow " + (d===6?"total":"normal") + "'>" + dows[d] + "</div>";
-  var col = firstDow === 6 ? 0 : firstDow;
+  // A month starting Mon-Fri skips its first partial week: that week belongs to the previous month's trailing row.
+  var skipLead = (firstDow >= 1 && firstDow <= 5) ? (7 - firstDow) : 0;
+  var col = (firstDow === 6 || skipLead > 0) ? 0 : firstDow;
+  var spillPnl = 0, spillCnt = 0, spillWins = 0;
   for (var e = 0; e < col; e++) html += "<div class='cal-cell empty'></div>";
   var wPnl=0, wCnt=0, wWins=0;
   for (var day = 1; day <= daysInMonth; day++) {
+    if (day <= skipLead) continue;
     var jsDate = new Date(calYear, calMonth, day);
     var dow = jsDate.getDay();
     if (dow === 6) continue;
@@ -9193,6 +10073,7 @@ function renderCalendar() {
       var sData = map[sKey];
       if (sData) {
         wPnl += sData.pnl; wCnt += sData.count; wWins += sData.wins;
+        spillPnl += sData.pnl; spillCnt += sData.count; spillWins += sData.wins;
         var sPnlStr = (sData.pnl>=0?"+$":"-$")+Math.abs(sData.pnl).toFixed(2);
         var sBg = sData.pnl>=0?" green-bg":" red-bg";
         var sWr = Math.round(sData.wins/sData.count*100);
@@ -9207,8 +10088,8 @@ function renderCalendar() {
   }
   // Month total: its own row, sitting under the WEEK TOTAL column
   var mKeyPrefix = calYear + "-" + String(calMonth+1).padStart(2,"0") + "-";
-  var mPnl = 0, mCnt = 0, mWins = 0;
-  Object.keys(map).forEach(function(k){ if (k.indexOf(mKeyPrefix) === 0) { mPnl += map[k].pnl; mCnt += map[k].count; mWins += map[k].wins; } });
+  var mPnl = spillPnl, mCnt = spillCnt, mWins = spillWins;
+  Object.keys(map).forEach(function(k){ if (k.indexOf(mKeyPrefix) === 0 && parseInt(k.slice(mKeyPrefix.length), 10) > skipLead) { mPnl += map[k].pnl; mCnt += map[k].count; mWins += map[k].wins; } });
   for (var me = 0; me < 6; me++) html += "<div class='cal-cell empty'></div>";
   if (mCnt > 0) {
     var mStr = (mPnl>=0?"+$":"-$")+Math.abs(mPnl).toFixed(2);
@@ -9414,7 +10295,126 @@ function renderTodaySidebar() {
 var TODAY_WEEKDAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
 var CURRENT_TODAY_DATE = null;
+var adamTweets = [
+{"id": "2131116475209437564", "t": "2026-12-10T19:58:56Z", "x": "Note: Its been an excellent 24hrs with numerous quality entries, before a big drop off in volatility this afternoon as we settled back into an untradable grind. Bears retain full control. 7108 must reclaim to reverse. Downside entries and supports are in newsletter (just sent)", "h": ["Bears retain full control. 7108 must reclaim to reverse."]},
+{"id": "2131090492469256679", "t": "2026-12-10T18:15:41Z", "x": "Volatility low & little to do in #ES_F. This has been the best 24hr window of 2026 in terms of entry frequency /follow through. Protect gains. Bears control under 7210. Don't knife catch, reclaims only\n\n7136 must reclaim to rip (likely late day/evening). 7108 reclaim below there", "h": ["Protect gains. Bears control under 7210. Don't knife catch, reclaims only", "7136 must reclaim to rip (likely late day/evening). 7108 reclaim below there"]},
+{"id": "2131078913774481499", "t": "2026-12-10T17:29:41Z", "x": "We've had trade after trade after trade for 24hrs now in the wake of FOMC and now job is just protect profits. Last good entry was the 7210-15 reclaim which hit 7223, 7242, 7264 provided targets in #ES_F. Bears control under 7210-15.\n\n7136 must reclaim to see 7168, 7190, 7210-15", "h": ["now job is just protect profits", "Bears control under 7210-15", "7136 must reclaim to see 7168, 7190, 7210-15"]},
+{"id": "2131066835030405209", "t": "2026-12-10T16:41:41Z", "x": "Note: 7136 recoveries are also an actionable entry. All other entries and levels are in newsletter. I do not share full content here anymore due to low engagement/due to the fact newsletter readers pay for it", "h": ["7136 recoveries are also an actionable entry"]},
+{"id": "2131065749347430462", "t": "2026-12-10T16:37:22Z", "x": "Most lucrative 24hrs of 2026 for #ES_F Failed Breakdown trading continues. Last entry was the 7210-15 reclaim to trigger long to 7223 (hit), 7242 (hit), 7264 (hit). No need to trade anymore today, but 7168 reclaims trigger back if we luck out and get more entries. Protect gains", "h": ["No need to trade anymore today", "7168 reclaims trigger back if we luck out and get more entries. Protect gains"]},
+{"id": "2131036016102273409", "t": "2026-12-10T14:39:13Z", "x": "Most lucrative 24hrs for #ES_F Failed Breakdown trading this year by a large margin. We just got another huge entry. Given free here + in newsletter, 7210-15 reclaim triggers long to 7223 (hit), 7242 (hit), 7264 next, then we head to 7290, 7316.\n\nJust ride runner from here", "h": ["7210-15 reclaim triggers long to 7223 (hit), 7242 (hit), 7264 next", "Just ride runner from here"]},
+{"id": "2131032775096713651", "t": "2026-12-10T14:26:20Z", "x": "Note: Downside support entries/levels only in newsletter going forward", "h": ["Downside support entries/levels only in newsletter going forward"]},
+{"id": "2131032289526104163", "t": "2026-12-10T14:24:25Z", "x": "Last late afternoon/evening was likely (due to FOMC) the most lucrative 12hr window for #ES_F 2026 with the 7165 Failed Breakdown paying out 3x for +126, +138 and +68 points. Today is protect profit mode.\n\n7210-15 must reclaim to rally again to 7223, 7242, 7264+", "h": ["the 7165 Failed Breakdown paying out 3x for +126, +138 and +68 points", "Today is protect profit mode", "7210-15 must reclaim to rally again to 7223, 7242, 7264+"]},
+{"id": "2131020751717208561", "t": "2026-12-10T13:38:34Z", "x": "Note: Rest of downside supports/entries in newsletter"},
+{"id": "2131020623191105949", "t": "2026-12-10T13:38:03Z", "x": "This has been a dream market for #ES_F day traders. Yesterday, the 7168 Failed Breakdown was our long trigger given at 310pm to readers. It paid 3x for +126, +138, and +68 points last eve. For now, still glued to the 7223 magnet\n\nWatch 7215 reclaims to see 7223, 7234, 7244+", "h": ["the 7168 Failed Breakdown was our long trigger given at 310pm to readers", "Watch 7215 reclaims to see 7223, 7234, 7244+"]},
+{"id": "2131012653476929809", "t": "2026-12-10T13:06:23Z", "x": "TYPO: 7168 reclaim was the entry given in newsletter, not 7163 reclaim", "h": ["7168 reclaim was the entry given in newsletter, not 7163 reclaim"]},
+{"id": "2131009870161912036", "t": "2026-12-10T12:55:19Z", "x": "Day 4 at the 7223 magnet but we were paid massively yesterday in #ES_F. Per 310pm newsletter, 7163 reclaims were our longer trigger. Afterwards, we got this *3x*, paying +136, +138, and +68.\n\nPlan: Ride runner. 7210-15, 7223=supports. 7234, 7244 (watch reclaims), 7264, 7290 next", "h": ["Plan: Ride runner. 7210-15, 7223=supports. 7234, 7244 (watch reclaims), 7264, 7290 next"]},
+{"id": "2130765847954374884", "t": "2026-12-09T20:45:40Z", "x": "FOMC days are known for 1 thing: Traps, and traps mean Failed Breakdowns. A trap is always preceded by an \"elevator down\" drop. We just sold to 7163. Newsletter readers at 310PM were given the 7168 Failed Breakdown. We are now +66 on that long.\n\n7242, 7264, 7316 next", "h": ["FOMC days are known for 1 thing: Traps, and traps mean Failed Breakdowns", "A trap is always preceded by an \"elevator down\" drop", "Newsletter readers at 310PM were given the 7168 Failed Breakdown", "7242, 7264, 7316 next"]},
+{"id": "2130759867094986857", "t": "2026-12-09T20:21:54Z", "x": "Closing update #ES_F: Excellent FOMC session with good volatility and still going. Newsletter was sent early as there are multiple quality entries in this region we are at now. Expect good follow through this evening", "h": ["Newsletter was sent early as there are multiple quality entries in this region", "Expect good follow through this evening"]},
+{"id": "2130751433699962961", "t": "2026-12-09T19:48:23Z", "x": "As newsletter readers were warned, first FOMC move is usually a trap. Nice recovery of 7212 now which ripped to 7223 1st up, then into the 7230's. 7242, 7264 if ES wants more.\n\n7242 reclaims also actionable if we get there. Protect profits, this is pure FOMC noise now", "h": ["first FOMC move is usually a trap", "Nice recovery of 7212 now which ripped to 7223 1st up", "7242 reclaims also actionable", "Protect profits, this is pure FOMC noise now"]},
+{"id": "2130741076067762260", "t": "2026-12-09T19:07:14Z", "x": "Initial FOMC reaction in #ES_F and we have some volatility which means we may get a second trade today. No surprise where we are: Back to the 7223 magnet. Watch recoveries of 7212 now to see 7223, then back to 7242, 7264, 7272, 7290+. Same upside levels.\n\nDownsides in newsletter", "h": ["we may get a second trade today", "Back to the 7223 magnet", "Watch recoveries of 7212 now to see 7223"]},
+{"id": "2130726518469136592", "t": "2026-12-09T18:09:23Z", "x": "Perfectly precise levels today in #ES_F but its noise now until FOMC. 7242 support as posted, tested. Weak now. 7264, 7272, 7292, 7316 were today's targets. All hit except for 7316. 7264 reclaims to trigger back up.\n\n7223, 7210 (watch traps) are below now", "h": ["its noise now until FOMC", "7264 reclaims to trigger back up", "7223, 7210 (watch traps) are below now"]},
+{"id": "2130716364063347114", "t": "2026-12-09T17:29:02Z", "x": "Typo: 4 of 5 are hit"},
+{"id": "2130715107055309305", "t": "2026-12-09T17:24:02Z", "x": "Work is done now - ride runner into FOMC. 7210/23 was range support discussed extensively here and in newsletter. Longs triggered. Todays target slate was: 7242, 7264, 7272, 7292, 7316. 3 of 4 are hit.\n\nJust 7316 next then we trend. 7242=support now. 64 reclaims trigger again", "h": ["Work is done now - ride runner into FOMC", "Just 7316 next then we trend", "7242=support now. 64 reclaims trigger again"]},
+{"id": "2130694130330378671", "t": "2026-12-09T16:00:41Z", "x": "There's 7290 tagged in #ES_F and almost all targets for day run through before FOMC. Little to do from here but let runner work. 7210/23 was range support. Longs triggered. Targets for today were 7242, 7264 range resistance (hit), then 7272, 7290.\n\nOnly 7316 left, then we trend", "h": ["almost all targets for day run through before FOMC", "Little to do from here but let runner work", "Only 7316 left, then we trend"]},
+{"id": "2130676989522526400", "t": "2026-12-09T14:52:35Z", "x": "Note: No change to supports from newsletter.", "h": ["No change to supports from newsletter."]},
+{"id": "2130676934963331077", "t": "2026-12-09T14:52:22Z", "x": "We are running targets nicely in #ES_F and this is perfect on an FOMC day. We get paid before the meeting and don't need to risk it in the randomness after. Today's slate of targets was 7242, 7264 (hit). Then, breakout to 7272 (hit), 7290. 7316 is above, then we can trend", "h": ["We get paid before the meeting and don't need to risk it in the randomness after", "7316 is above, then we can trend"]},
+{"id": "2130674302643257523", "t": "2026-12-09T14:41:54Z", "x": "We continue to push nicely up the levels in #ES_F and there's 7264 next up tagged. Today's target slate was 7242 (hit), 7264 (hit). We then break the range and see 7272, 7290, 7316. Above 7316, bulls take back macro control.\n\nRide runner. Newsletter entries still all apply", "h": ["Above 7316, bulls take back macro control", "Ride runner. Newsletter entries still all apply"]},
+{"id": "2130662043976163657", "t": "2026-12-09T13:53:11Z", "x": "Long continues to pay in #ES_F. We are rangebound 7210/7223 to 7264 and 7223 reclaims are paying over and over. Today's targets were 7242, 7264, then breakout to 7272, 7290, 7316. Most the action today will be after FOMC, don't overtrade before then. Everything 7264-7210=chop", "h": ["7223 reclaims are paying over and over", "don't overtrade before then", "Everything 7264-7210=chop"]},
+{"id": "2130646972268777665", "t": "2026-12-09T12:53:18Z", "x": "The same trade paid us over and over this week. Its all about 7223 and 7223 reclaims are the long trigger. We got it Monday, yesterday, and 10 minutes ago. 7210/7223 to 7264=chop\n\nPlan: 7242 next, reclaim sees 7264. Then 7272, 7290, 7316. Sell<7210 today. Ride runner until FOMC", "h": ["7223 reclaims are the long trigger", "Sell<7210 today", "Ride runner until FOMC"]},
+{"id": "2130359983636373678", "t": "2026-12-08T17:52:54Z", "x": "Long continues to run nicely in #ES_F. We are stuck in a tight range mostly 7210/7223 to 7264. 7223 reclaims were our long entry given here and in newsletter. Paying over and over. Targets wre 7233 (hit), 7242 (hit), 7264 next. Then we can head to 7316 for the big test", "h": ["7223 reclaims were our long entry", "7264 next. Then we can head to 7316 for the big test"]},
+{"id": "2130351371312410842", "t": "2026-12-08T17:18:41Z", "x": "Lots of opportunities to catch points today and the 7223 level is an ATM Machine. 7223 reclaims as just posted target 7233 (hit), 7242 (hit). 7264+ is bonus for runner. Entering mid day chop window now so just ride runner - we've been spoiled.\n\n7316 remains the magnet.", "h": ["Entering mid day chop window now so just ride runner", "7316 remains the magnet"]},
+{"id": "2130327558914728220", "t": "2026-12-08T15:44:04Z", "x": "Nice little vol expansion in #ES_F which means we can stalk a second trade to grab even more points. 7223 reclaim was last good long and we got to 7264, 7272 targets.\n\n7223/7210=supports. Watch reclaims to see 7233, 7242, 7264+ again. Downside entries/supports only in newsletter", "h": ["we can stalk a second trade", "Watch reclaims to see 7233, 7242, 7264+ again", "Downside entries/supports only in newsletter"]},
+{"id": "2130319251135201408", "t": "2026-12-08T15:11:03Z", "x": "Targets running in #ES_F. 7242 was support today. Held. Targets were 7264 (hit), 7272 (hit), 7292, 7316 still above. Bears control under 7316.\n\nOriginal long was the 7223 reclaim yesterday late after noon given in newsletter. Ride leftover runner", "h": ["Bears control under 7316", "Ride leftover runner"]},
+{"id": "2130310583455281191", "t": "2026-12-08T14:36:37Z", "x": "Precise levels today in #ES_F. 7242 was first support down and we just tagged 7240 and ripped. Ultimately longs still working from yesterday's 7223 reclaim long. Targets were 7264 (hit), 7316 above which bulls retake control.\n\n7272, 7292 are en route there.", "h": ["7242 was first support down and we just tagged 7240 and ripped", "7316 above which bulls retake control"]},
+{"id": "2130297003192021319", "t": "2026-12-08T13:42:39Z", "x": "Long worked in #ES_F. Per newsletter, 7223 reclaim was the long trigger (remember, after chop days, ES rallies in the evening). Targets were 7264 (hit), 7316. Bulls must recover both to take control back from bears.\n\n7264, 7272, 7292, 7316 next. 7242 (watch traps), 7223=supports", "h": ["after chop days, ES rallies in the evening", "Bulls must recover both to take control back from bears", "7242 (watch traps), 7223=supports"]},
+{"id": "2130282493609648176", "t": "2026-12-08T12:44:59Z", "x": "Volatility still low in #ES_F but the long is working. Per 230pm newsletter ystd, 7223 reclaims were the long entry and played out. 7264 and 7316 are the big challenges for bulls to recover to regain control\n\nPlan: 7264, 7272, 7292, 7316 next. 7242, 7223 are supports today", "h": ["7264 and 7316 are the big challenges for bulls to recover to regain control"]},
+{"id": "2130034994064036262", "t": "2026-12-07T20:21:31Z", "x": "Closing update #ES_F: Very slow session but we got a few trades. Newsletter sent out early with entries. 7223-25 reclaims work us back up the levels. 7264 is a major resistance and bears retain full control below 7316. Both those need to recover to allow ES to sustain bounces", "h": ["7223-25 reclaims work us back up the levels", "Both those need to recover to allow ES to sustain bounces"]},
+{"id": "2129999000787095672", "t": "2026-12-07T17:58:29Z", "x": "Volatility still low in #ES_F but we got an actionable trade. 7225 reclaims were actionable and we ran to 7238, 7242 profit takes from the newsletter. 7255/64 is the first big resistance above, then 7316. Bears fully control under 7316 (bounces sell)\n\n7225 reclaim to pop again", "h": ["7225 reclaims were actionable", "Bears fully control under 7316 (bounces sell)", "7225 reclaim to pop again"]},
+{"id": "2129982788048929241", "t": "2026-12-07T16:54:04Z", "x": "Slow session & little to engage so far in #ES_F. No change. Bears control fully under 7316 with bulls retaking control above. 7225 was next down and just flushed it. Watch for recoveries of 7225 to rally to 7255/7264 (big resistance), then 7283, 7295+\n\nSupports in newsletter", "h": ["Watch for recoveries of 7225 to rally to 7255/7264 (big resistance)"]},
+{"id": "2129966721683652647", "t": "2026-12-07T15:50:13Z", "x": "Nice little volatility spike after the open in #ES_F but now back to grinding, downward chop with no good entries triggering. Don't overtrade. Bears retain full control under 7316.\n\n7255/7264 must reclaim to rally today to 7283, 7295, 7316+\n\n7225 (watch traps) is next down", "h": ["no good entries triggering. Don't overtrade", "7255/7264 must reclaim to rally today", "7225 (watch traps) is next down"]},
+{"id": "2129948773879030236", "t": "2026-12-07T14:38:54Z", "x": "Now we have a nice little vol spike to work with, so we can start paying attention to price action in #ES_F. I trade smooth \"elevator down\" sells. Never touch chop.\n\n7255/7264 must reclaim to rally today to 7283, 7295, 7316 (bears control under 7316). 7225 (watch traps) below", "h": ["I trade smooth \"elevator down\" sells. Never touch chop."]},
+{"id": "2129936322349748466", "t": "2026-12-07T13:49:26Z", "x": "Slow, choppy action in #ES_F and as newsletter readers know, I don't touch this. I trade smooth, fast moves (elevator down, Failed Breakdown, rip). Bears control under 7316, bulls control above.\n\n7264/7255 (watch traps)=support. 7225 below. 7282 reclaims to rally to 7295, 7316", "h": ["I don't touch this. I trade smooth, fast moves (elevator down, Failed Breakdown, rip)", "7282 reclaims to rally to 7295, 7316"]},
+{"id": "2129921613533442334", "t": "2026-12-07T12:50:59Z", "x": "Choppy action since the 6pm open last night in #ES_F - don't overtrade chop. 7316 is the bull/bear line today with bears controlling below, bulls above. Expect weak, choppy noise below\n\nPlan today: 7264/7255 (watch traps)=support. 7225 below. 7282 reclaims trigger to 7295, 7316+", "h": ["don't overtrade chop", "7316 is the bull/bear line today with bears controlling below, bulls above"]},
+{"id": "2129658858058428513", "t": "2026-12-06T19:26:53Z", "x": "Early in my career, I noticed my best days were when I had *0 opinion* on price path. I had a plan, let price choose the path, and *reacted*. This turned into a rule & 1st thing I do when I sit to trade is acknowledge then drop any bias I have. Trade your plan, not what you think", "h": ["*0 opinion* on price path", "acknowledge then drop any bias I have", "Trade your plan, not what you think"]},
+{"id": "2129224983939289392", "t": "2026-12-05T14:42:49Z", "x": "Big Picture View #ES_F: For months ES has been controlled by a huge megaphone pattern. We lost it Nov 20th, collapsed, recovered last week. Its now at 7225.\n\nPlan Next Week: 7225 must hold and recover 7316 to rip to 7395, 7519, 7600+. 7225 fails and we sell back toward lows", "h": ["7225 must hold and recover 7316 to rip to 7395, 7519, 7600+", "7225 fails and we sell back toward lows"]},
+{"id": "2128937944149074384", "t": "2026-12-04T19:42:14Z", "x": "NOTE: Newsletter sent out early with triggers for Monday and downside supports. Watch this region though. 7342 is the next big resistance to the upside and recovery there is also actionable back to 7375-80.", "h": ["7342 is the next big resistance to the upside and recovery there is also actionable back to 7375-80"]},
+{"id": "2128913323509039590", "t": "2026-12-04T18:04:24Z", "x": "Note: Not much left to do today, but watch for reclaims of 7316/7323 if we get it. Otherwise, all remaining entries are in newsletter", "h": ["watch for reclaims of 7316/7323 if we get it. Otherwise, all remaining entries are in newsletter"]},
+{"id": "2128909594680578479", "t": "2026-12-04T17:49:35Z", "x": "The past few days have been clean, highly lucrative trading all centered around 7323. We are now into chop though, so just protect gains. Its all about 7323-09. We reclaiming yesterday for +100, we reclaimed overnight for +75, we reclaimed this morning to 7342 target\n\nSame lvls", "h": ["We are now into chop though, so just protect gains"]},
+{"id": "2128899584319799527", "t": "2026-12-04T17:09:48Z", "x": "Bulls holding where they need to in #ES_F and as stated - its all about 7323/7309. We reclaimed yesterday morning for +100, we reclaimed overnight for +75 and we reclaimed this morning to 7333, 7342 targets.\n\n7375-80 next big one and above there we can head to 7420+ again", "h": ["7375-80 next big one and above there we can head to 7420+ again"]},
+{"id": "2128882683782566322", "t": "2026-12-04T16:02:39Z", "x": "This market is all about 7323 as I've said for two days. Yesterday's long was the 7323 reclaim, which paid us +100 points. Overnight, we got it again for +75. This morning, we got it again to 7333, 7342 targets. 7375-80 is the bull/bear line now.\n\nRide runner for any bonus", "h": ["7375-80 is the bull/bear line now", "Ride runner for any bonus"]},
+{"id": "2128871047319400454", "t": "2026-12-04T15:16:24Z", "x": "Note: To changes to downside newsletter entries or supports. I won't be posting as many levels/entries here publically", "h": ["I won't be posting as many levels/entries here publically"]},
+{"id": "2128870751398723879", "t": "2026-12-04T15:15:14Z", "x": "Finally a nice vol spike in #ES_F and this market remains about 7323 only. Yesterday at 757AM I posted the 7323 reclaim and it paid out for +100. Overnight, we got it again for +75. We just swept it again. Its more dangerous now so lock gains\n\n7333, 7342, 7355, 7375-80 upside", "h": ["Its more dangerous now so lock gains"]},
+{"id": "2128846211813896253", "t": "2026-12-04T13:37:43Z", "x": "7323 zone has been a money printer in #ES_F. The 7323 reclaim was yesterday's long given at 757Am that paid out +100. Then overnight, we swept 7323 and recovered again. Little to do up here.\n\n7375-80=support (defending). 7391, 7405, 7423, 7437, 7472, 7519 next. 7355, 7323 below", "h": ["Little to do up here", "7375-80=support (defending)"]},
+{"id": "2128833265343885789", "t": "2026-12-04T12:46:16Z", "x": "Yesterday, we got paid 100 points on the 7323 Failed Breakdown in #ES_F given live at 7:57AM. Then overnight, we got it again (given in newsletter). Same drill everyday\n\nPlan today: 7375-80=support, 7355 below. 7391, 7405, 7423, 7437, 7519 are next up from here. Ride runner", "h": ["Same drill everyday"]},
+{"id": "2128547660382826680", "t": "2026-12-03T17:51:23Z", "x": "Let  the runner work and we are +100 points on this long today. As always, the 7323 long was given in advance (free here at 757AM and in newsletter) in #ES_F. Main target was 7375-80, above which bulls retake control for a rip. 7405, 7426, 7438, 7519 bonus. 7519=swing target", "h": ["As always, the 7323 long was given in advance", "7405, 7426, 7438, 7519 bonus. 7519=swing target"]},
+{"id": "2128533851773247719", "t": "2026-12-03T16:56:31Z", "x": "Enormous payout on todays long (given free live and in newsletter). The entry was the 7323 reclaim given at 757AM. 5mins later, we triggered. Targets were 7334, 7342, 7375-80. All hit, bulls took full control above 7375-80\n\nBonus today were 7405 (hit), 7426, 7519 swing target", "h": ["Targets were 7334, 7342, 7375-80. All hit, bulls took full control above 7375-80"]},
+{"id": "2128513206360363358", "t": "2026-12-03T15:34:28Z", "x": "Note: Trading does not need to be harder than this. Elevator down, Failed Breakdown, Short Squeeze. Do it everyday, don't short, don't chase longs, don't trade chop, don't predict.", "h": ["Elevator down, Failed Breakdown, Short Squeeze. Do it everyday, don't short, don't chase longs, don't trade chop, don't predict."]},
+{"id": "2128512562362974681", "t": "2026-12-03T15:31:55Z", "x": "Today was perfect in #ES_F: In yesterday's newsletter and free here at 7:57AM I posted the long: The 7323 reclaim. We recovered 5 minutes later. Targets were 7334, 7342, 7375-80. All hit\n\nBonus today are 7405, 7426, 7438. Then we head to 7519 which remains the macro/swing target", "h": ["7323 reclaim. We recovered 5 minutes later. Targets were 7334, 7342, 7375-80."]},
+{"id": "2128500885378773224", "t": "2026-12-03T14:45:31Z", "x": "Very easy work today in #ES_F. The daily long was posted at 7:57AM: The 7323 reclaim. We reclaimed minutes later. Targets given for this trade were 7334, 7342, 7375-80. All targets complete. Now, just ride runner.\n\n7405, 7426, 7438 are bonus today. 7375-80 is the bull/bear line", "h": ["7375-80 is the bull/bear line"]},
+{"id": "2128486035340525947", "t": "2026-12-03T13:46:30Z", "x": "Always best to be done the day before 930AM. The entry was given here for free and in newsletter. 7323 reclaim was our long entry. We triggered shortly after my post. Targets were also given: 7334, 7342, 7375-80. Just 7375-80 left. Bull/bear line, we rip hard above. Ride runner", "h": ["Always best to be done the day before 930AM", "Bull/bear line, we rip hard above"]},
+{"id": "2128474604653916604", "t": "2026-12-03T13:01:05Z", "x": "Note: The shelf at 7375-80 is the main bull/bear line today. Be skeptical of bounces until that recovers", "h": ["Be skeptical of bounces until that recovers"]},
+{"id": "2128473588936106485", "t": "2026-12-03T12:57:03Z", "x": "Finally a little volatility to work with in #ES_F. Last evening at 920AM, we got another Failed Breakdown. Per newsletter, 7380 Failed Breakdown was actionable. We swept it, ran to 7420 for 40 points, then dipped\n\nPlan: 7323 reclaims see 7334, 7342, 7375-80. 7309, 7295, 7255 below", "h": ["Plan: 7323 reclaims see 7334, 7342, 7375-80"]},
+{"id": "2128215578058035514", "t": "2026-12-02T19:51:48Z", "x": "No volatility and don't force action in #ES_F. We are still running from the macro 6994 Failed Breakdown last Wednesday, with 7405 reclaims today being actionable. Targets were 7426 (hit), 7438 (hit - ceiling). We can then progress to 7519.\n\nNewsletter just sent talking entries", "h": ["No volatility and don't force action"]},
+{"id": "2128214760525353077", "t": "2026-12-02T19:48:33Z", "x": "Note: Newsletter was just sent out with next set of entries. Continue riding runner for 7519.", "h": ["Continue riding runner for 7519."]},
+{"id": "2128196208615133292", "t": "2026-12-02T18:34:50Z", "x": "We are now into low volatility chop - don't trade this. 7405 reclaim was long trigger today to add to the 6994 Macro Failed breakdown 1 week ago given in newsletter. 7426, 7438 (this has been a ceiling all day) were targets. Once 7438 clears we can resume to 7519 major magnet", "h": ["low volatility chop - don't trade this", "Once 7438 clears we can resume to 7519 major magnet"]},
+{"id": "2128181695115640852", "t": "2026-12-02T17:37:10Z", "x": "Keep riding the runner in #ES_F. Today's targets for the 7405 reclaim were 7426, 7438 (the ceiling so far) then we can head up to 7457, then 7519 which is the next big magnet on the upside. On a macro basis, longs still working from the 6994 Failed Breakdown 1 week ago today.", "h": ["Keep riding the runner"]},
+{"id": "2128155549464485895", "t": "2026-12-02T15:53:16Z", "x": "Excerpt from newsletter on how this dynamic works"},
+{"id": "2128154646141194371", "t": "2026-12-02T15:49:41Z", "x": "We are glued to the 7405 level. Remember from newsletter after a big macro Failed Breakdown (6994 last Wednesday that got us long), #ES_F begins to backtest shelves that failed during the downtrend. There were three. 7309 (recovered), 7405 (here), and 7519 is the final remaining", "h": ["after a big macro Failed Breakdown", "begins to backtest shelves that failed during the downtrend"]},
+{"id": "2128146956841054351", "t": "2026-12-02T15:19:08Z", "x": "Levels working well today in #ES_F but volatility very low. 6994 Failed Breakdown from last Wednesday is still working. Today's targets were 7426 (hit), 7438 (hit exact, dipped), 7455, 7474, then 7519 is the next big macro target.\n\n7405 was support, swept, recovered. 7376 below", "h": ["7405 was support, swept, recovered"]},
+{"id": "2128126979287499164", "t": "2026-12-02T13:59:45Z", "x": "Little to do & after last weeks monster 6994 Failed breakdown long from newsletter AND bulls recovering 7309 (the bull/bear line) which was my target bulls are relentlessly in control. Today's targets were 7426 (hit), 7438 (hit). 7455, 7474, 7519 next. 7519=magnet\n\n7405=support", "h": ["bulls recovering 7309 (the bull/bear line)"]},
+{"id": "2128109430206050617", "t": "2026-12-02T12:50:01Z", "x": "As always, this was all given in advance, step by step. Excerpt from my Thursday/Friday thanksgiving newsletter. 7309 was the \"bull/bear line\" shifting the macro picture and taking control back for bulls. All triggered by Wednesday's monster classic Failed Breakdown", "h": ["7309 was the \"bull/bear line\" shifting the macro picture and taking control back for bulls"]}
+];
+var adamTweetsUpdated = "2026-12-10";
+
+function tdEtParts(iso) {
+  var d = new Date(iso);
+  var f = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit", hour:"numeric", minute:"2-digit", hour12:true});
+  var o = {}; f.formatToParts(d).forEach(function(q){ o[q.type]=q.value; });
+  return {key:o.year+"-"+o.month+"-"+o.day, time:o.hour+":"+o.minute+" "+o.dayPeriod.toUpperCase(), md:o.month+"/"+o.day};
+}
+function tdEsc(x) { return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function tdHl(tw) {
+  var txt = tw.x, hs = tw.h || [], r = [];
+  for (var a = 0; a < hs.length; a++) { var at = txt.indexOf(hs[a]); if (at > -1) r.push([at, at + hs[a].length]); }
+  r.sort(function(p,q){ return p[0]-q[0]; });
+  var out = "", pos = 0;
+  for (var b = 0; b < r.length; b++) {
+    if (r[b][0] < pos) continue;
+    out += tdEsc(txt.slice(pos, r[b][0])) + "<mark class='tw-hl'>" + tdEsc(txt.slice(r[b][0], r[b][1])) + "</mark>";
+    pos = r[b][1];
+  }
+  return out + tdEsc(txt.slice(pos));
+}
+function renderAdamTweets(dateStr) {
+  var box = document.getElementById("td-tweets");
+  if (!box) return;
+  var p = tdParseDate(dateStr);
+  var hi = p.y + "-" + ("0"+p.m).slice(-2) + "-" + ("0"+p.day).slice(-2);
+  var lo = "0000-00-00";
+  for (var i = 0; i < setupDays.length; i++) {
+    if (setupDays[i].date === dateStr) { if (setupDays[i+1] && setupDays[i+1].date) { var q = tdParseDate(setupDays[i+1].date); lo = q.y + "-" + ("0"+q.m).slice(-2) + "-" + ("0"+q.day).slice(-2); } break; }
+  }
+  var list = [];
+  for (var k = 0; k < adamTweets.length; k++) {
+    var e = tdEtParts(adamTweets[k].t);
+    if (e.key > lo && e.key <= hi) list.push({tw:adamTweets[k], e:e});
+  }
+  if (!list.length) { box.style.display = "none"; return; }
+  list.sort(function(a,b){ return a.tw.t < b.tw.t ? 1 : -1; });
+  var out = "";
+  for (var m = 0; m < list.length; m++) {
+    var x = list[m];
+    out += "<div class='tw-item" + (m >= 4 ? " tw-extra" : "") + "'" + (m >= 4 ? " style='display:none'" : "") + ">" +
+      "<div class='tw-meta'><a href='https://x.com/AdamMancini4/status/" + x.tw.id + "' target='_blank' rel='noopener'>" + x.e.md + " &middot; " + x.e.time + " ET &nearr;</a></div>" +
+      "<div class='tw-text'>" + tdHl(x.tw) + "</div></div>";
+  }
+  if (list.length > 4) out += "<button class='tw-more' onclick=\"var n=this.parentNode.querySelectorAll('.tw-extra');var show=n[0].style.display==='none';for(var z=0;z<n.length;z++)n[z].style.display=show?'':'none';this.textContent=show?'Show fewer':'Show all " + list.length + " posts';\">Show all " + list.length + " posts</button>";
+  document.getElementById("td-tweets-list").innerHTML = out;
+  document.getElementById("td-tweets-upd").textContent = "snapshot " + adamTweetsUpdated + " \u00b7 newest first";
+  box.style.display = "";
+}
 function selectTodayDate(dateStr) {
+  renderAdamTweets(dateStr);
   CURRENT_TODAY_DATE = dateStr;
   var sd = null;
   for (var i = 0; i < setupDays.length; i++) { if (setupDays[i].date === dateStr) { sd = setupDays[i]; break; } }
@@ -9451,8 +10451,8 @@ function selectTodayDate(dateStr) {
   if (isLatest) {
     runnerRow.style.display = "";
     document.getElementById("td-runner-dot").className = "today-runner-dot";
-    document.getElementById("td-runner-text").textContent = "Holding 10% runners from 6992 FBD (11/25), 7385 FBD (12/02) & 7328 FBD (12/03)";
-    document.getElementById("td-runner-since").textContent = "since Wed 11/25 9:45AM, Wed 12/02 7:20PM & Thu 12/03 7:30AM";
+    document.getElementById("td-runner-text").textContent = "Holding a 10% runner from 7108 FBD (12/11)";
+    document.getElementById("td-runner-since").textContent = "since Fri 12/11 11:30AM";
   } else {
     runnerRow.style.display = "";
     document.getElementById("td-runner-dot").className = "today-runner-dot none";
