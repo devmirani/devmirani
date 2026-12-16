@@ -1065,8 +1065,8 @@
 
       <div class="today-runner" id="td-runner-row">
         <span class="today-runner-dot" id="td-runner-dot"></span>
-        <span class="today-runner-text" id="td-runner-text">Holding a 10% runner from 7079 FBD (12/14, rolled to March)</span>
-        <span class="today-runner-since" id="td-runner-since">since Mon 12/14 12:30PM</span>
+        <span class="today-runner-text" id="td-runner-text">Holding a 10% runner from the 6960 Failed Breakdown (12/15 9:35PM, March)</span>
+        <span class="today-runner-since" id="td-runner-since">since Tue 12/15 9:35PM</span>
       </div>
 
       <div class="tw-wrap" id="td-tweets" style="display:none">
@@ -3293,6 +3293,101 @@ var watchDays = [
 ];
 
 var setupDays = [
+  { date:"12/17/2026", title:"Bounce For SPX Today, But Will It Get Sold? Dec 17 Plan", control:"bear", setups:[
+    {level:7135,type:"BACKTEST",priority:"b",notes:"High-risk short spot (already so well tested), as are 7195-7200, 7274-7279, and 7380 if ES really rips. Adam doesn't short and hasn't taken one in over a year."},
+    {level:7200,type:"Reclaim",priority:"b",notes:"7195-7200 was last Wednesday's low of day and is where rallies have been stuck this week. One of the three shelves (with 7135 and 7272) bulls must recover to take control."},
+    {level:7135,type:"Reclaim",priority:"b",notes:"A big shelf of lows on Sunday and Monday that failed Monday morning and sold off to the lows. 7135 must clear to see 7195-7200 and then proper upside."},
+    {level:7079,type:"Reclaim",priority:"b",notes:"Bull case: a recovery of 7079, a major low from Monday morning that was then lost. A 7079 reclaim is the spot he lists to add on strength."},
+    {level:7010,type:"BACKTEST",priority:"b",notes:"First support down of interest. It was a major resistance shelf Tuesday night into Wednesday that broke out Wednesday morning. A backtest long is possible, but if ES is knifing down, wait for it to flush and recover."},
+    {level:6987,type:"FBD",priority:"b",notes:"A nice shelf that flushed and recovered Wednesday morning. He wouldn't buy it directly; if you want to engage it, wait for a flush to 6980 or 6975 and a recovery. There's a big gap of empty space below until 6958."},
+    {level:6948,type:"FBD",priority:"a",notes:"6958-60 is the Failed Breakdown re-test zone that held Wednesday, and it's critical bulls hold it. Instead of buying it, trade the Failed Breakdown of the 11:10 AM 6948 low: wait for both 6948 AND 6958 to recover to get long. Nothing below until 6923."},
+    {level:6923,type:"FBD",priority:"a",notes:"Tuesday's low of day. A Failed Breakdown of it is highly actionable; it's a bonus if ES tags 6911 or 6897 on the flush."},
+    {level:6897,type:"FBD",priority:"b",notes:"Strong in its own right, but when bears control and ES is below all major shelves, supports mostly fail regardless of strength. There's a big dead zone below with nothing until 6849-6854."},
+    {level:6854,type:"FBD",priority:"a",notes:"6849-6854 is a very high quality zone. Don't knife-catch at full speed: wait for a small flush and recovery, or wait for a defense and bounce. April 7th ripped 6850 to 7020s in a straight line, and a sell back into that region tends to retrace in a straight line. 6832 below it uses the same drill."}
+  ],
+  bull:"At 9:35PM Tuesday ES put in a big Failed Breakdown by sweeping the November 20th 6960 low and recovering. But Failed Breakdowns give actionable trades, not bottoms. To bottom, multiple shelves must recover: 7079, 7135, 7195-7200. The bull case is simply that ES can defend the 6958-60 Failed Breakdown; as long as it's above there it remains intact. From there ES can return to 7079, recover, and rip to 7135, 7195-7200+. A 7079 reclaim is an add-on strength spot.",
+  bear:"Begins below 6958. Breakdown trades (shorts when a support is lost) are an advanced setup: around 80% of breakdowns trap shorts and more than 60% of these trades fail. For a 6958 short, the ideal setup is one final bounce or a Failed Breakdown, then short below the low of that bounce, with a likely entry around 6948. Adam doesn't short; backtest short spots are 7135 (high risk), 7195-7200, 7274-7279 and 7380 if ES really rips.",
+  summary:"Plan for Thursday Dec 17, all levels on the March (ESH2027) contract. Bears retain control: ES has recovered none of the shelves it lost (7135, 7195-7200, 7272), so bounces are actionable but eventually fail. The cycle: elevator down, Failed Breakdown (Tuesday's flush to 6920s lost the November 20th 6960 low, then recovered at 9:35PM), short squeeze, then a backtest of the shelf whose failure triggered the flush. His lean: the Failed Breakdown continues to follow through, with ES rallying to 7079, 7135 and 7200+. Wednesday ES made it to 7010 and was rejected, then retested 6958-60 (a Failed Breakdown re-test) and defended; it's critical bulls hold that. Actionable: a 7010 backtest (only if not knifing), the 6987 flush to 6980/6975, the 6948 + 6958 recovery, the 6923 Failed Breakdown, and 6849-6854. He's holding a 10% runner from the 9:35PM 6960 Failed Breakdown.",
+  targets: {
+    major: [7040,7057,7079,7096,7116,7135,7165,7195,7200,7232,7244,7259,7274,7279,7306,7328,7336,7346,7354,7380,7399,7426,7459,7480,7502],
+    minor: [7046,7067,7089,7100,7104,7126,7147,7160,7172,7181,7214,7219,7241,7269,7287,7298,7314,7324,7341,7360,7368,7373,7390,7408,7419,7448,7454,7469,7474,7484,7496]
+  },
+  supports: {
+    major: [7022,7010,6987,6958,6943,6923,6911,6897,6854,6849,6835,6830,6812,6786,6767],
+    minor: [7031,7005,6995,6980,6975,6965,6948,6938,6929,6886,6874,6864,6844,6823,6804,6790,6776]
+  },
+  range: {
+    status: "Bears in control below 7079 and 7135",
+    headline: "The 6960 Failed Breakdown is intact only while ES holds 6958-60. Bulls have recovered none of 7079, 7135 and 7195-7200, so bounces are actionable but eventually fail. His lean is that it follows through to 7079, 7135 and 7200+.",
+    summary: "Failed Breakdowns and reclaims only; he wouldn't buy 7010 or 6987 directly. Actionable: a backtest of 7010 (not if knifing), a flush to 6980/6975 and recovery, a 6948 + 6958 recovery, the 6923 low, and 6849-6854. A loss of 6958 starts the bear case, with a short entry around 6948.",
+    ladder: [
+      {level:"7380", kind:"target", label:"The next major gateway higher; a high-risk short spot if ES really rips (as are 7195-7200 and 7274-7279)."},
+      {level:"7195 - 7200", kind:"ceiling", label:"Last Wednesday's low of day and where rallies are stuck; one of the three shelves bulls must recover."},
+      {level:"7135", kind:"ceiling", label:"A big shelf of lows Sunday and Monday that failed Monday morning. Must clear for bulls to take control; a high-risk backtest short."},
+      {level:"7079", kind:"mid", label:"A major low from Monday morning, then lost. A recovery is the bull case; a 7079 reclaim is an add-on strength spot."},
+      {level:"7010", kind:"floor", label:"First support down; a major shelf that broke out Wednesday morning. A backtest long is possible, but wait for a flush and recovery if knifing."},
+      {level:"6987", kind:"floor", label:"A shelf that flushed and recovered Wednesday morning. Don't buy directly; wait for a flush to 6980 or 6975 and a recovery."},
+      {level:"6958 - 6960", kind:"price", label:"The November 20th low Failed Breakdown zone, retested Wednesday and defended. Critical for bulls to hold. Trade the 6948 low recovery rather than buying here."},
+      {level:"6923", kind:"below", label:"Tuesday's low of day; its Failed Breakdown is highly actionable. A bonus if ES tags 6911 or 6897 first."},
+      {level:"6897", kind:"below", label:"Strong, but supports mostly fail when bears control. A big dead zone sits below it."},
+      {level:"6849 - 6854", kind:"below", label:"A very high quality zone; wait for a small flush and recovery or a defense and bounce. 6832 below uses the same drill."}
+    ],
+    notes: [
+      "All levels are the March contract (ESH2027). His housekeeping section still cites September roll dates and says all prices are March from Monday December 14 at 6pm.",
+      "I set control to bear: 'Bears retain control until they recover' the lost shelves, and he lists 7079, 7135 and 7195-7200 as unrecovered.",
+      "He's holding a 10% long runner from the 9:35PM Tuesday 6960 Failed Breakdown. He did not trade Wednesday, and calls it profit protection mode.",
+      "His lean for Thursday: the Failed Breakdown continues to follow through, with ES rallying to 7079, 7135 and 7200+."
+    ]
+  },
+  },
+  { date:"12/16/2026", title:"What Will Trigger A Rally In SPX? Dec 16 Plan", control:"bear", setups:[
+    {level:7274,type:"BACKTEST",priority:"b",notes:"High-risk short spots: a backtest of 7195-7200 (already so well tested), 7244, and 7274-7279; 7380 if ES really rips. Adam doesn't short."},
+    {level:7200,type:"Reclaim",priority:"b",notes:"7195-7200 was last Wednesday's low of day and is where rallies have been stuck this week. One of the three big shelves bulls must recover (with 7135 and 7272)."},
+    {level:7135,type:"Reclaim",priority:"b",notes:"A big shelf of lows on Sunday and Monday that failed Monday morning and sold off to 7039. 7135 must recover for bulls to take control."},
+    {level:7079,type:"Reclaim",priority:"b",notes:"A major low from Monday morning that was then lost. Bull case: ES recovers 7079, above which it can tackle 7135. A 7079 reclaim is actionable to add on strength."},
+    {level:7044,type:"Reclaim",priority:"b",notes:"7044 reclaims are actionable to add on strength."},
+    {level:7022,type:"Reclaim",priority:"b",notes:"7022 reclaims are actionable to add on strength."},
+    {level:7010,type:"Reclaim",priority:"a",notes:"Key support, a major shelf from 11:10 AM that ES swept and recovered multiple times. He's holding a runner from the 2:15 PM 7010 reclaim. He wouldn't buy it again directly, but if ES sweeps it (ideally to 6996, though it doesn't have to be that deep) and recovers, it's actionable. Reclaims of 7010 are also add-on strength spots."},
+    {level:6986,type:"FBD",priority:"a",notes:"The low of day today. A Failed Breakdown of 6986 is actionable. Below it is a dead zone of empty space with little support for hundreds of points, so entries will be scarce."},
+    {level:6960,type:"FBD",priority:"a",notes:"The major November 20th low. Its Failed Breakdown is highly actionable; there's nothing below until it, and again a big gap of empty space under it."},
+    {level:6897,type:"FBD",priority:"b",notes:"A possible zone of interest, but don't rush in: wait to see it flush and recover, or wait for it to bounce hard and then get in. Nothing high quality until 6849-6854."},
+    {level:6854,type:"FBD",priority:"a",notes:"6849-6854 is a very high quality zone. If knifing at full speed into it, don't just knife-catch: wait for a small flush and recovery, or wait for it to defend and bounce. On April 7th ES ripped from 6850 to 7020s in a straight line; a sell back into a region ripped in a straight line also tends to retrace in a straight line."}
+  ],
+  bull:"Around 4pm Monday ES put in a Failed Breakdown of Friday's ~7058 low, recovered, and ripped to 7100+ before selling off Tuesday. But Failed Breakdowns give actionable trades, not necessarily sustained lows: to do that, ES must recover the shelves lost in the preceding selloff. The three big challenges are 7135, 7195-7200 and 7272, and bulls have recovered none, so bounces (actionable and lucrative) all eventually fail. The bull case is ES recovers 7079, the major low from Monday morning that was then lost; above it ES can tackle 7135, which must clear to see 7195-7200 and then start proper upside. Spots to add on strength: reclaims of 7010, 7022, 7044 and 7079.",
+  bear:"Begins under 6988. Shorts when price loses a support are breakdown trades (about 80% of breakdowns trap shorts; expect more than 60% of these to fail; an advanced setup). For the 6988 short, the ideal setup is one final bounce or a Failed Breakdown, then short below the low of that bounce, likely around 6981. Adam doesn't short, and backtest shorts are 7195-7200 (high risk, so well tested), 7244, 7274-7279 and 7380 if ES really rips.",
+  summary:"Plan for Wednesday Dec 16, all levels on the March (ESH2027) contract. Bears are in control: ES lost 7135 and 7195-7200 and hasn't recovered any of the shelves it needs. He wrote that the cycle repeats: elevator down, Failed Breakdown, short squeeze, then a backtest of the shelf that failed, and if it can't recover that shelf, ES resumes lower (Friday's 7066/7058 Failed Breakdown, Monday's 4pm 7058 Failed Breakdown, Tuesday's 6986 low). His lean: ES reclaims and defends 7010, then sees 7079, above which it sees 7135 then 7200. 7135 must recover for bulls to take control. He's holding a runner from the 2:15 PM 7010 reclaim. Actionable: 7010 only on a sweep and recovery, the 6986 and November 20th 6960 Failed Breakdowns, and 6849-6854. He doesn't buy 7010 directly, and there's a dead zone below 6986.",
+  targets: {
+    major: [7022,7040,7065,7096,7116,7135,7165,7195,7200,7232,7244,7259,7274,7279,7306,7328,7336,7346,7354,7380,7399,7426,7459,7480,7502],
+    minor: [7031,7046,7076,7089,7100,7104,7126,7147,7160,7172,7181,7214,7219,7241,7269,7287,7298,7314,7324,7341,7360,7368,7373,7390,7408,7419,7448,7454,7469,7474,7484,7496]
+  },
+  supports: {
+    major: [7010,6988,6975,6958,6943,6911,6897,6854,6849,6835],
+    minor: [7005,6996,6980,6965,6955,6938,6929,6921,6886,6874,6864,6844]
+  },
+  range: {
+    status: "Bears in control below 7135",
+    headline: "ES lost 7135 and 7195-7200 and hasn't recovered any of the lost shelves. Bounces are actionable but eventually fail until 7135 recovers. His lean is to reclaim and defend 7010, then see 7079, 7135 and 7200.",
+    summary: "Failed Breakdowns and reclaims only; never just buy supports with bears in control. Actionable: a sweep and recovery of 7010, the Failed Breakdown of 6986, the November 20th 6960 low, and 6849-6854. Add-on strength reclaims: 7010, 7022, 7044, 7079. There's a dead zone below 6986 with little support, so entries will be scarce.",
+    ladder: [
+      {level:"7380", kind:"target", label:"The next major gateway higher; a high-risk short spot if ES really rips (as are 7244 and 7274-7279)."},
+      {level:"7195 - 7200", kind:"ceiling", label:"Last Wednesday's low of day and where rallies are stuck; one of three shelves bulls must recover. A high-risk backtest short (already so well tested)."},
+      {level:"7135", kind:"ceiling", label:"A big shelf of lows Sunday and Monday that failed Monday and sold off to 7039. Must recover for bulls to take control."},
+      {level:"7079", kind:"mid", label:"A major low from Monday morning, then lost. Bull case is a recovery of 7079, then 7135. A 7079 reclaim is an add-on strength spot."},
+      {level:"7044 / 7022", kind:"mid", label:"Reclaims of 7044 and 7022 are actionable to add on strength."},
+      {level:"7010", kind:"floor", label:"Key support, swept and recovered several times since 11:10 AM. He holds a runner from the 2:15 PM reclaim. Not a direct bid: wait for a sweep (ideally to 6996) and a recovery."},
+      {level:"6988 / 6986", kind:"floor", label:"6986 is today's low and a Failed Breakdown here is actionable. The bear case starts under 6988 (short entry about 6981 after a bounce)."},
+      {level:"6960", kind:"below", label:"The major November 20th low. Its Failed Breakdown is highly actionable; nothing below until it, then a big gap."},
+      {level:"6897", kind:"below", label:"A possible zone of interest, but don't rush: wait for a flush and recovery, or a hard bounce first."},
+      {level:"6849 - 6854", kind:"below", label:"A very high quality zone; wait for a small flush and recovery, or a defense and bounce. April 7th ripped 6850 to 7020s in a straight line."}
+    ],
+    notes: [
+      "All levels in this plan are the March contract (ESH2027), the second plan since the roll. He notes ES is now rolling and the newsletter's housekeeping section still cites September dates for the roll.",
+      "I set control to bear: 'Generally bears control until ES can start recovering some major previously lost shelves', and bulls have recovered none of 7135, 7195-7200 and 7272.",
+      "He's holding a runner from the 2:15 PM Tuesday 7010 reclaim. He added it as a small runner because it was his third trade there.",
+      "He wrote the bear case 'begins under 6988' with a 6981 short entry, and notes he hasn't taken a short in over a year. Backtest shorts are for those who accept a lower win rate and lower R/R."
+    ]
+  },
+  },
   { date:"12/15/2026", title:"Is The Recent Bounce The Start of The Santa Rally, Or Another Dead Cat For SPX? Dec 15 Plan", control:"bear", setups:[
     {level:7232,type:"BACKTEST",priority:"b",notes:"A backtest of 7232 is one high-risk short spot, as are 7259, 7274-7279 and 7380 if ES really rips. Adam doesn't short."},
     {level:7200,type:"Reclaim",priority:"b",notes:"The lost shelf (Wednesday's low, heavily traded Thursday), backtested Sunday evening before dipping. Bulls must recover it to regain control. A riskier add-on reclaim: it could be trappy, so make sure there's good momentum before engaging the Non-Acceptance protocol."},
@@ -6978,6 +7073,64 @@ var setupDays = [
 // discloses lot/contract counts or dollar P&L), so it's rendered with a dedicated
 // card, not the $-based MES/SPY renderCard() used for Dev's own trades.
 var dissections = {
+  "12/16/2026": {
+    intro: "A Tuesday 4pm 6960 Failed Breakdown long (the November 20th low), a trailed-out 25% runner, and a same-trigger re-entry at 9:35PM that he held as a 10% runner into Wednesday. ES went elevator down to 6958 just before 4pm, then to 6921 by 8:40PM, and recovered 6965 again at 9:35PM. Wednesday at 7:30AM ES was back at 7010, and with his points already in he sat in profit protection mode while ES retested the 6958-60 zone and defended.",
+    adamTrade: {
+      label: "6960 FBD Long (Tue ~4 PM, re-entered 9:35 PM)",
+      entryPrice: 6965,
+      entryTime: "~4:00 PM Tue",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"T1", price:6975, portion:"75%", status:"hit"},
+        {label:"T2", price:6988, portion:"on the 9:35PM re-entry he locked more here, leaving 10%", status:"hit"},
+        {label:"Runner", price:null, portion:"first entry's 25% runner trailed out; the re-entry's 10% is still being held", status:"open"}
+      ],
+      narrative: "It's the November 20th 6960 low Failed Breakdown he flagged the night before ('There is really nothing below there until the Failed Breakdown of the major November 20th 6960 low and this entry is highly actionable'). ES swept it to 6958 at 4pm, recovered, and he went long at 6965 (6960 + 5, non-acceptance trigger). He locked 75% at 6975 1st up and left 25% to run, but ES didn't have the energy for a second level and rejected below his break-even, so he trailed out of the runner. ES sold to 6921 by 8:40PM, returned to the 6965 trigger at 9:35PM, and he took the same entry again: locked 75% at 6975, more at 6988, and left 10% to work, which he's still holding."
+    },
+    recapSetups: [
+      { level:"6986", setupLabel:"Tuesday 6986 Failed Breakdown (Flagged, Superseded)", time:"Tue ~4 PM", outcome:"notrigger", outcomeLabel:"ES Sold Far Lower, 6960 Took Priority", note:"His Tuesday newsletter (sent 2:50PM, ES just above 7010) said a Failed Breakdown of 6986, the multi-hour 20+ point low of the day, was actionable, with a non-acceptance trigger at 6991 (6986 + 5). Just before 4pm ES went elevator down to 6958 instead, so the deeper Failed Breakdowns closer to the lows were the better entries." },
+      { level:"6960", setupLabel:"4pm 6960 Failed Breakdown (Triggered, Adam Long)", time:"~4:00 PM Tue", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 6965, Locked 6975, Trailed Out The Runner", note:"ES swept the major November 20th 6960 low to 6958 at 4pm, recovered, and he took the long at 6965 (6960 + 5). It followed through nicely: he locked 75% at 6975 1st up and left 25% to run. There was no energy for a second level, and ES rejected below his break-even, so he trailed out of the runner to protect profits. ES sold to 6921 by 8:40PM." },
+      { level:"6960", setupLabel:"9:35PM Same-Trigger Re-Entry (Triggered, Adam Long)", time:"~9:35 PM Tue", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 6965, Locked 6975 And 6988, Holding 10%", note:"By 9:35PM ES returned to the 6965 trigger, and he said he'd be willing to take it again if triggered. Same management: locked 75% at 6975, locked more at 6988 and left 10% to work. He tweeted this one made 92 points on the recovery and called it the shot for bulls." },
+      { level:"7010", setupLabel:"Wednesday 7:30AM Check: Ride The Runner", time:"7:30 AM Wed", outcome:"notrigger", outcomeLabel:"ES Back At 7010, Nothing To Do", note:"When he woke up and checked at 7:30AM ES was back at 7010. There was little to do but ride his runner, and since he already got his points the evening before, he was good sidelined. 7010 was the magnet that had to recover to resume the move up, and ES rejected there." },
+      { level:"6958", setupLabel:"Wednesday Retest Of 6958-60 (Failed Breakdown Re-Test, Not Taken)", time:"Wed morning, 6948 low ~11:10 AM", outcome:"notrigger", outcomeLabel:"Not Taken: Defended, He Was Sidelined", note:"After the rejection at 7010, ES retested the 6958-60 zone Wednesday morning and defended it, a Failed Breakdown re-test, with a 6948 low at 11:10AM. He wrote it's absolutely critical bulls hold it; he did not trade it and said he was just sitting in a runner and watching it closely." }
+    ],
+    whatsDifferent: [
+      "His 4pm entry was a 6965 non-acceptance trigger (6960 + 5) on a deep flush, not at the first level (6986) he'd flagged. When ES sells far lower than the plan, he takes the Failed Breakdown closest to the actual lows.",
+      "When the first runner trailed out below break-even, he re-entered the exact same trigger at 9:35PM with identical targets (6975, then 6988, leave 10%). The re-entry is allowed because the runner stopped out and the setup was pre-planned.",
+      "Both of his trades came after 3pm (about 4pm and 9:35PM), and he did nothing Wednesday: 'This means it's time for profit protection mode and time to let runners work and do absolutely nothing.' He doesn't trade because the market is moving, he's bored or he has FOMO.",
+      "He said the 7:30AM check at 7010 required no action, and he declined to buy the 6958-60 retest, instead planning the Failed Breakdown of the 6948 low (wait for both 6948 and 6958 to recover). He trades one hyper-specific condition only: an elevator down sell into a Failed Breakdown."
+    ]
+  },
+  "12/15/2026": {
+    intro: "A Monday 4pm 7058 Failed Breakdown long carried into Tuesday, then nothing at 7:30AM when ES had ripped to 7100+, then a 10AM elevator down to 7030s and two 7024 Failed Breakdown longs (about 10:15AM and 11:10AM), and a small runner added on the 2:15PM 7010 reclaim. ES sold to 6986 by 1:45PM. He wrote that it was a good example of how one zone can produce multiple trades on a slow day, and then wrapped up in profit protection mode.",
+    adamTrade: {
+      label: "7024 FBD Long (Tue ~10:15 AM)",
+      entryPrice: 7029,
+      entryTime: "~10:15 AM Tue",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"T1", price:7040, portion:"75%", status:"hit"},
+        {label:"T2", price:7046, portion:"came 3 points short, so he cut it on the way down to a 10% runner", status:"miss"},
+        {label:"Runner", price:null, portion:"10% trailed out below break-even at 7010, then he re-entered the same trigger at 11:10AM", status:"stopped"}
+      ],
+      narrative: "It's the 7024 Failed Breakdown he flagged the night before ('Below that, watch for a Failed Breakdown of the November 25th low at 7046. The next level down is 7024. If you want to try a bid, this would be a spot to do so. If we're knifing down at full speed, though, skip it and wait for ES to flush and recover. It's a bonus if we tag 7010 on that flush'). ES arrived at 7024 by 10:15AM, flushed it to 7017 and recovered, and he went long at 7029 (7024 + 5, non-acceptance trigger). He locked 75% at 7040 1st up and left 25% to run, but ES came 3 points shy of 7046 2nd up, so he cut down to a 10% runner on the way back. ES dipped to 7010 by 10:50AM, trailing the runner out below break-even as always."
+    },
+    recapSetups: [
+      { level:"7058", setupLabel:"4pm Monday 7058 Failed Breakdown (Triggered, Adam Long)", time:"Mon ~4:05 PM", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7063 And Won +66", note:"His Monday newsletter said 'One option is to wait for a Failed Breakdown of 7058, Friday's low.' At 4pm, right before the close, ES sold to 7039, losing 7058, then recovered 7058 by 4:05PM and hit the 7063 trigger (7058 + 5, non-acceptance protocol). He locked 75% at 7073 1st up, left 25%, then locked more at 7079 2nd up and left 10% to work. He tweeted that the trade paid +66. It's the textbook Failed Breakdown he says is worth studying closely." },
+      { level:"7100", setupLabel:"Tuesday 7:30AM Check: Nothing To Do", time:"7:30 AM Tue", outcome:"notrigger", outcomeLabel:"ES Had Already Ripped To 7100+", note:"When he woke up and checked at 7:30AM ES had ripped to 7100+. There was nothing for him to do unless ES went elevator down again: he doesn't short, chase longs, flip back and forth or trade chop. He is only waiting for an elevator down sell, or riding a runner with a stop under the previous day's low." },
+      { level:"7024", setupLabel:"10:15AM 7024 Failed Breakdown (Triggered, Adam Long)", time:"~10:15 AM Tue", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7029, Locked 7040, Cut To 10%", note:"Around 10AM ES finally went elevator down to the 7030s. It arrived at 7024 by 10:15AM, flushed it to 7017 and recovered. He took the long at 7029 (7024 + 5), locked 75% at 7040 and left 25% to run, but ES came 3 points shy of 7046, so he cut to a 10% runner on the way down. ES dipped to 7010 by 10:50AM, trailing the runner out below break-even." },
+      { level:"7024", setupLabel:"11:10AM 7024 Recovery, Same Trigger (Triggered, Adam Long)", time:"~11:10 AM Tue", outcome:"notrigger", outcomeLabel:"Triggered: Adam Long At 7029, Cut At 7040", note:"ES recovered 7024 again into 11:10AM, triggering the same entry, and he hopped back in with the exact same trigger and targets. This time it came 3 points shy of 7046 before selling again, so he had to cut it on the way down at 7040." },
+      { level:"7010", setupLabel:"2:15PM 7010 Reclaim, Small Runner (Triggered, Adam Long)", time:"~2:15 PM Tue", outcome:"notrigger", outcomeLabel:"Triggered: Small Runner, Still Holding", note:"ES sold to 6986 by 1:45PM, trailing his 10% runner out below break-even. Most of the structure was at 7010, and he'd be willing to trade the recovery. Since it was his third trade there, he opted to add just a small runner at 7015 (7010 + 5) at 2:15PM, to be managed level to level. He tweeted at 1:44PM that bears retain full control under 7079 and the 7130-35 shelf." }
+    ],
+    whatsDifferent: [
+      "He didn't touch anything at 7:30AM even though ES was at 7100+. He only trades one hyper-specific condition: an elevator down sell into a Failed Breakdown, or riding a long runner with a stop under the previous day's low.",
+      "He cut both 7024 trades as soon as they stalled 3 points short of the 7046 second target, rather than hoping for it. Level to level management means locking in at 7040 and cutting the remainder on the way down.",
+      "He took the second 7024 entry only because the first runner had trailed out below break-even, and the third (7010) only as a small runner. He described it as one zone producing multiple trades on a slow day, with each trade using the identical pre-planned trigger.",
+      "After a green trade he wrapped up: 'I was good wrapping it up here. With a green trade in the books, this means it's time for profit protection mode and time to let runners work and do absolutely nothing.' He trades 1-2 times a day, usually before 11AM or after 3PM, and rarely in the 11AM-2PM window."
+    ]
+  },
   "12/14/2026": {
     intro: "A Sunday 7096 recovery long, a second 7085 reclaim Monday morning, a skipped 7042 bounce, and a 7015 Failed Breakdown long. Futures opened Sunday at 6pm and recovered 7096; Adam took it and ran it to 7136 in the evening. At 7:30AM Monday ES had sold to about 7078, taking out his runner, so he rebuilt with the same 7085 recovery around 8:55AM. ES then went elevator down at 11:30AM to 7042 (his runner trailed out) and again to 7015 by 12:15PM, sweeping 7015 to 7004 by 12:30PM; he took the 7015 Failed Breakdown at 7020 and was still holding a 10% runner into the roll.",
     adamTrade: {
@@ -10374,6 +10527,26 @@ var TODAY_WEEKDAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","F
 
 var CURRENT_TODAY_DATE = null;
 var adamTweets = [
+{"id": "2133273705732288600", "t": "2026-12-16T18:51:00Z", "x": "We are ripping the targets nicely in #ES_F. 6958-60 reclaims was today's entry given in newsletter. This was - as posted about nonstop - lmake or break for bulls. We would collapse into a bear market below. It held.\n\nTargets were 7010 (hit), 7022 (hit), 7040 (hit). 79 next", "h": ["6958-60 reclaims was today's entry given in newsletter", "We would collapse into a bear market below. It held.", "Targets were 7010 (hit), 7022 (hit), 7040 (hit). 79 next"]},
+{"id": "2133269147572207839", "t": "2026-12-16T18:32:53Z", "x": "Levels respecting very well today in #ES_F. Its all about 6958-60. Sweeps and recoveries are actionable as posted here/newsletter. WE did this multiple times, running to 6986, 7010 targets. 7010 is a ceiling above which ES can finally rally to 7022, 7040, 7079+.\n\nHard sell<6958", "h": ["Its all about 6958-60", "7010 is a ceiling above which ES can finally rally to 7022, 7040, 7079+", "Hard sell<6958"]},
+{"id": "2133251791152198071", "t": "2026-12-16T17:23:55Z", "x": "Fantastic follow through and bulls held where they had to hold to prevent catastrophe (so far). 6958-60 recoveries have been the trade outlined in the newsletter and we keep sweeping and recovering. We collapse below. 6986, 7010 were targets.\n\nAbove 7010 we see 7022, 7042, 7079+", "h": ["bulls held where they had to hold to prevent catastrophe (so far)", "6958-60 recoveries have been the trade outlined in the newsletter", "Above 7010 we see 7022, 7042, 7079+"]},
+{"id": "2133239189684589035", "t": "2026-12-16T16:33:51Z", "x": "Note: I do not discuss downside levels here anymore - they are only found in newsletter - but it is critical bulls hold this Failed Breakdown. A failure here could trigger a massive, trend changing cascade lower to levels discussed in newsletter", "h": ["it is critical bulls hold this Failed Breakdown", "A failure here could trigger a massive, trend changing cascade lower"]},
+{"id": "2133238341273301338", "t": "2026-12-16T16:30:28Z", "x": "Mid day chop for #ES_F and levels respecting well. Today is all about 6960. It was the reclaim here (Nov 20th low) that triggered long last eve - per newsletter - to 7010 this morning. \n\n6958-60 testing again now. Long way down below. 86 reclaims to rally. 58-86=pure chop", "h": ["Today is all about 6960", "6958-60 testing again now", "86 reclaims to rally. 58-86=pure chop"]},
+{"id": "2133220155178303604", "t": "2026-12-16T15:18:12Z", "x": "Bulls held where they had to hold (so far). It was the Failed Breakdown of the 6960-58 Nov 20th low that triggered the Failed Breakdown last evening that took us to 7010. We just retested 6960-58, and defended. That must hold.\n\n6986 big lvl here. 6996, 7010 above, then rally", "h": ["We just retested 6960-58, and defended. That must hold.", "6986 big lvl here. 6996, 7010 above, then rally"]},
+{"id": "2133214968258363883", "t": "2026-12-16T14:57:36Z", "x": "Note: Downside levels and profit takes etc are all in newsletter. I no longer include them for free here anymore", "h": ["Downside levels and profit takes etc are all in newsletter"]},
+{"id": "2133214855813599306", "t": "2026-12-16T14:57:09Z", "x": "Last evening we got a quality Failed Breakdown long (given in newsletter) of 6960 (nov 20th low) that took #ES_F back to the 7010 magnet. That had to recover to resume up, and we rejected. Bulls in *very* deep trouble if this Failed Breakdown invalidates \n\n6986 reclaims to rally", "h": ["Bulls in *very* deep trouble if this Failed Breakdown invalidates", "6986 reclaims to rally"]},
+{"id": "2133203289000837455", "t": "2026-12-16T14:11:11Z", "x": "Chop time now in #ES_F.  Last evening we got a big Failed Breakdown given in newsletter. The recovery of the macro Nov 20th low of 6960. We swept it to 6920s, recovered, longed. Ride runner - this is the last chance for bulls\n\n6986=support. Above 7010 we see 7022, 7040, 7079+", "h": ["Ride runner - this is the last chance for bulls", "6986=support. Above 7010 we see 7022, 7040, 7079+"]},
+{"id": "2133184850328797690", "t": "2026-12-16T12:57:55Z", "x": "Last eve, we got a fantastic long. #ES_F went *elevator down* to 6920's. In doing so, ES lost the macro Nov 20th low at 6960. Per newsletter, recover triggers long. We recovered, made 92 points. This is the shot for bulls\n\nPlan: 6986=support. Above 7010 we see 7022, 7040, 7079+", "h": ["We recovered, made 92 points. This is the shot for bulls", "Plan: 6986=support. Above 7010 we see 7022, 7040, 7079+"]},
+{"id": "2132930272173986029", "t": "2026-12-15T20:06:19Z", "x": "Closing update #ES_F: Slow, grinding day and we have been stuck at 7010 since 11am. 7010 reclaims see 7024, 7046, 7079+. Bears control fully until ES recovers 7079, then recovers 7135 ultimately. Newsletter just sent with next entries from here", "h": ["Bears control fully until ES recovers 7079, then recovers 7135 ultimately", "7010 reclaims see 7024, 7046, 7079+"]},
+{"id": "2132909719434260905", "t": "2026-12-15T18:44:39Z", "x": "Volatility remains very low in #ES_F as we are in a grinding, downward chop. As posted early this morning, after multiple good trades everything else today = bonus. Bears retain full control under 7079 and the 7130-35 shelf.\n\n7010 reclaims now see 7024, 7046, 7079+", "h": ["Bears retain full control under 7079 and the 7130-35 shelf", "7010 reclaims now see 7024, 7046, 7079+"]},
+{"id": "2132888392216326201", "t": "2026-12-15T17:19:54Z", "x": "We are into mid-day chop now in #ES_F and we've had numerous good newsletter trades. 1) The 7058 Failed Breakdown 4pm yesterday that paid +66 2) Multiple traps of 7024. Bears retain control under the 7130-35 shelf.\n\n7024 reclaims to pop to 7066, 7079 above which we see 7130-35", "h": ["The 7058 Failed Breakdown 4pm yesterday that paid +66", "Bears retain control under the 7130-35 shelf", "7024 reclaims to pop to 7066, 7079 above which we see 7130-35"]},
+{"id": "2132871967820951733", "t": "2026-12-15T16:14:38Z", "x": "Lots of action around the 7024 level. Per newsletter, flushes of 7024 (ideally that got to 7010), then recover, were buyable. We swept 7024 down to 7010, recovered, popped in #ES_F. 7066, 7079 are the major levels above here and bulls must recover 7079 to stop bounces being sold", "h": ["We swept 7024 down to 7010, recovered, popped", "bulls must recover 7079 to stop bounces being sold"]},
+{"id": "2132859597149159762", "t": "2026-12-15T15:25:29Z", "x": "Nice little vol spike in #ES_F and as always, whenever ES goes \"elevator down\" it means we can stalk new long entries. Per newsletter 7024 was next major support. We defended/quickly swept, and now +20. 7066, 7079 next up. 7079 must recover to rally today in any sustained way", "h": ["7024 was next major support. We defended/quickly swept, and now +20", "7079 must recover to rally today in any sustained way"]},
+{"id": "2132851569607463065", "t": "2026-12-15T14:53:35Z", "x": "Note: These are all March levels now. And also note I no longer provide downside entries/levels for free here. They are only in newsletter going forward due to low engagement", "h": ["I no longer provide downside entries/levels for free here"]},
+{"id": "2132851438640320697", "t": "2026-12-15T14:53:04Z", "x": "We got paid on a heavy long last evening in #ES_F. The ~7053-7058 Friday low Failed Breakdown given to newsletter readers. We swept ~4pm, recovered, ripped +70. Anything else today is bonus.\n\n7079 was today's support. Watch sweeps. 7089, 7116, 7130-35 upsides for today.", "h": ["recovered, ripped +70. Anything else today is bonus", "7089, 7116, 7130-35 upsides for today"]},
+{"id": "2132833277606273328", "t": "2026-12-15T13:40:54Z", "x": "Last evening around 4pm #ES_F saw a textbook Failed Breakdown sent to newsletter readers. We swept Friday's 7053-7058 low by 20 points, recovered, longed, ripped. Now, bulls must defend it. 7135 remains the big overhead shelf that must clear with 7116, 7130 en route\n\n7079=support", "h": ["Now, bulls must defend it. 7135 remains the big overhead shelf that must clear", "7079=support"]},
+{"id": "2132819477876347372", "t": "2026-12-15T12:46:04Z", "x": "Note: ES has rolled. These are now all March levels", "h": ["These are now all March levels"]},
+{"id": "2132819341242515619", "t": "2026-12-15T12:45:31Z", "x": "Around the 4pm yesterday, #ES_F triggered us long. Per newsletter sent 1hr before, Failed Breakdown's of Friday's 7053-7058 low were actionable. We swept it to 7039, trapped bears, reclaimed, went +60\n\nPlan: Ride runner. 7116, 7130, 7135 next. Then, rip 7200. 7079, 7066=supports", "h": ["We swept it to 7039, trapped bears, reclaimed, went +60", "Ride runner. 7116, 7130, 7135 next. Then, rip 7200. 7079, 7066=supports"]},
 {"id": "2132555909520048169", "t": "2026-12-14T19:18:44Z", "x": "Note: Tonights newsletter will feature updated levels as I roll over from December front month, to March front month. Starting at 6pm this evening, all levels will be March contract. Newsletter will be out shortly, but 7015 reclaim is paying out nicely", "h": ["Starting at 6pm this evening, all levels will be March contract", "7015 reclaim is paying out nicely"]},
 {"id": "2132546661813727284", "t": "2026-12-14T18:41:59Z", "x": "7015 a key level today in #ES_F discussed in newsletter. Sweeps and recoveries were actionable. We swept it, recovered, ripped. 7042 was first major target up, tagged. Next up is 7071, 7085 then we can head to 7136 again.\n\nThis time, it likely clears and takes us to 7210-15", "h": ["We swept it, recovered, ripped", "Next up is 7071, 7085 then we can head to 7136 again", "it likely clears and takes us to 7210-15"]},
 {"id": "2132526509730431033", "t": "2026-12-14T17:21:55Z", "x": "Levels are ultra precise today and no shortage of entries. 7015 was next support down. We just held *exact* in #ES_F and rallied 15 points. 7042 must recover to return up the levels to 7071, 7085+. Anything else today is bonus as we already had the 7085 reclaim this morning", "h": ["We just held *exact* in #ES_F and rallied 15 points", "7042 must recover to return up the levels to 7071, 7085+", "Anything else today is bonus as we already had the 7085 reclaim this morning"]},
@@ -10465,7 +10638,7 @@ var adamTweets = [
 {"id": "2128126979287499164", "t": "2026-12-02T13:59:45Z", "x": "Little to do & after last weeks monster 6994 Failed breakdown long from newsletter AND bulls recovering 7309 (the bull/bear line) which was my target bulls are relentlessly in control. Today's targets were 7426 (hit), 7438 (hit). 7455, 7474, 7519 next. 7519=magnet\n\n7405=support", "h": ["bulls recovering 7309 (the bull/bear line)"]},
 {"id": "2128109430206050617", "t": "2026-12-02T12:50:01Z", "x": "As always, this was all given in advance, step by step. Excerpt from my Thursday/Friday thanksgiving newsletter. 7309 was the \"bull/bear line\" shifting the macro picture and taking control back for bulls. All triggered by Wednesday's monster classic Failed Breakdown", "h": ["7309 was the \"bull/bear line\" shifting the macro picture and taking control back for bulls"]}
 ];
-var adamTweetsUpdated = "2026-12-14";
+var adamTweetsUpdated = "2026-12-16";
 
 function tdEtParts(iso) {
   var d = new Date(iso);
@@ -10552,8 +10725,8 @@ function selectTodayDate(dateStr) {
   if (isLatest) {
     runnerRow.style.display = "";
     document.getElementById("td-runner-dot").className = "today-runner-dot";
-    document.getElementById("td-runner-text").textContent = "Holding a 10% runner from 7079 FBD (12/14, rolled to March)";
-    document.getElementById("td-runner-since").textContent = "since Mon 12/14 12:30PM";
+    document.getElementById("td-runner-text").textContent = "Holding a 10% runner from the 6960 Failed Breakdown (12/15 9:35PM, March)";
+    document.getElementById("td-runner-since").textContent = "since Tue 12/15 9:35PM";
   } else {
     runnerRow.style.display = "";
     document.getElementById("td-runner-dot").className = "today-runner-dot none";
