@@ -3293,6 +3293,49 @@ var watchDays = [
 ];
 
 var setupDays = [
+  { date:"01/04/2027", title:"After a 500+ Point Rally, SPX Retraces. Will Bulls Buy The Dip In January? Jan 4th Plan", control:"contested", setups:[
+    {level:7335,type:"Reclaim",priority:"a",notes:"Recoveries of 7335 are actionable: 7335 was a nice low from 9:45AM Thursday Dec 31. Be aware 7355 is a big resistance just above. The bull case starts with ES recovering then defending the 7355 zone."},
+    {level:7306,type:"Reclaim",priority:"b",notes:"7306 reclaims are actionable, a spot to add on strength."},
+    {level:7279,type:"FBD",priority:"a",notes:"7274-79 is the first major support down; ES set a nice low here at 12:30PM Thursday Dec 31 and Failed Breakdowns here are actionable. If knifing, wait for a flush and recovery (ideal to 7257) before getting long."},
+    {level:7240,type:"FBD",priority:"a",notes:"7237-40: ES set a nice low at 7238 at 8:40AM Friday Dec 18; the Failed Breakdown here is actionable, bonus if 7224 tags. There is a big gap with no supports below until 7150, so just buying it is high risk."},
+    {level:7135,type:"BACKTEST",priority:"b",notes:"7130-35 was a resistance shelf on Thursday Dec 17 whose breakout took ES parabolic; one can try the backtest long here."},
+    {level:7103,type:"FBD",priority:"b",notes:"Nothing below 7130-35 until 7103; watch for a Failed Breakdown of this big low from last Thursday Dec 17."}
+  ],
+  bull:"On Tuesday Dec 15, ES put in a massive Failed Breakdown: it sold off 190 points, swept the November 20th 6958-60 low to 6923, recovered it and ripped 500+ points. Generally bulls stay in control as long as that Failed Breakdown defends at 6958-60, though that is hundreds of points lower (ES could retrace there without it being technically bearish). More shortly: ES broke out of a bull flag on Wed Dec 23 (7355 support, 7405 resistance), ripped to 7502 on Xmas eve, then retraced into the flag and lost it Thursday. The bull case is for ES to recover then defend 7355; from there it can contest 7435-40, last week's big multi-touch support shelf that failed Wednesday. If bulls recover that they should regain full control and run to 7467, 7502; above there, 7544 and 7582. Spots to add on strength: 7306 and 7335 reclaims; be aware 7355 is a big resistance just above.",
+  bear:"The bear case begins below 7274. Breakdown trades (shorts when a support is lost) are an advanced, low-win-rate, high-R/R setup: around 80% of breakdowns trap shorts and more than 60% of these trades fail. For the 7279 short, the ideal setup is one final bounce here or a Failed Breakdown, then short below the low of that bounce, with a likely entry around 7270. He doesn't short ES; 7435 (high risk), 7502, 7544 and 7582 (the highest odds) are short spots for those who accept a substantially lower win rate and R/R.",
+  summary:"Plan for Monday Jan 4, the first day back after the New Year holiday, all levels on the March contract (ESH2027). After a 586-point rally from mid-December, ES began retracing: it was rejected at 7502 on Xmas eve and on Thursday Dec 31 lost 7355 support (the bottom of the bull flag), going elevator down to the 7274-79 shelf, where it set a low at 12:30PM. Bulls still hold the macro Dec 15 Failed Breakdown at 6958-60. His lean is a retest of 7335: recovery there takes ES to 7355, 7370, 7405, then 7435-40; above that, 7502+ again. He is still holding his 10% long runners and took the 7355 Failed Breakdown Thursday morning.",
+  targets: {
+    major: [7306,7335,7355,7370,7388,7405,7435,7458,7467,7484,7502,7517,7536,7556,7571,7582,7603,7613,7666,7698,7728,7752,7787,7835],
+    minor: [7298,7324,7345,7358,7380,7392,7400,7415,7425,7450,7476,7496,7506,7523,7549,7563,7587,7596,7608,7623,7633,7644,7655,7674,7689,7713,7717,7737,7764,7774,7797,7802,7811,7815,7822]
+  },
+  supports: {
+    major: [7274,7240,7223,7205,7185,7165,7150,7135,7116,7102,7079,7057,7040,7020,7010,6987,6975,6958,6943],
+    minor: [7287,7262,7257,7232,7214,7195,7181,7172,7160,7126,7104,7096,7089,7067,7046,7031,7005,6995,6980,6965,6948]
+  },
+  range: {
+    status: "Contested: bull flag lost Thursday; first major support 7274-79 held at 12:30PM",
+    headline: "After a 586-point rally, ES retraced and lost the 7355-7405 flag on Thursday, flushing to 7274-79. Bulls regain control by recovering and defending 7355, then 7435-40; the bear case begins below 7274.",
+    summary: "His lean is a retest of 7335. Recovery there takes ES to 7355, 7370, 7405, then 7435-40; above that it rips to 7467, 7502, 7544 and 7582. Reclaims of 7306 and 7335 are actionable, as are Failed Breakdowns of 7274-79 and 7237-40. Below 7274 the bear case starts, and a big gap with no supports sits below 7240 until 7150.",
+    ladder: [
+      {level:"7582", kind:"target", label:"The highest-odds short spot for those who like them; the next huge magnet if bulls regain control."},
+      {level:"7502 - 7544", kind:"target", label:"7502 the Xmas eve magnet; above there the rally can reach 7544, then 7582. Short spots for those who accept lower win rates."},
+      {level:"7435 - 7440", kind:"ceiling", label:"Last week's multi-touch support shelf that failed Wednesday. If bulls recover it they should regain full control and run to 7467, 7502. A high-risk short spot."},
+      {level:"7405 - 7370", kind:"ceiling", label:"The top of the old bull flag (7405) and the 7370 resistance, the next levels up after 7355."},
+      {level:"7355", kind:"ceiling", label:"A big resistance just above 7335, and the bottom of the Xmas eve flag. The bull case begins by recovering and defending it."},
+      {level:"7335", kind:"mid", label:"The nice low from 9:45AM Thursday. Recoveries are actionable; his lean is a retest of 7335."},
+      {level:"7306", kind:"mid", label:"Reclaims are actionable, a spot to add on strength."},
+      {level:"7274 - 7279", kind:"floor", label:"First major support: a nice low set at 12:30PM Thursday. Failed Breakdowns are actionable; if knifing, wait to flush and recover (ideal to 7257). Below 7274 the bear case begins."},
+      {level:"7237 - 7240", kind:"below", label:"7238 low at 8:40AM Friday Dec 18; bonus if 7224 tags. A big gap with no supports sits below until 7150, so just buying is high risk."},
+      {level:"7130 - 7135", kind:"below", label:"A Thursday Dec 17 resistance shelf whose breakout took ES parabolic; backtest long possible. Nothing below until 7103 (watch a Failed Breakdown of last Thursday's big low)."},
+      {level:"6958 - 6960", kind:"price", label:"The Dec 15 macro Failed Breakdown zone. Bulls stay generally in control above it, though ES could retrace there without it being technically bearish."}
+    ],
+    notes: [
+      "All levels are the March contract (ESH2027).",
+      "Added by hand from the Gmail newsletter on Thu Dec 31. Plan for Monday Jan 4, the first trading day after the New Year holiday.",
+      "He's still holding 10% long runners; Thursday's entry was the 8:45AM 7360 Failed Breakdown of the 7355 low."
+    ]
+  },
+  },
   { date:"12/31/2026", title:"The Santa Rally Has Begun. Will It Continue All Week? Dec 29-31 Plan (Thu Dec 31)", control:"bull", setups:[
     {level:7472,type:"FBD",priority:"b",notes:"First support, a weak level close to the highs that he wouldn't engage. If you're desperate, wait for it to flush (ideally to 7464) and recover to long."},
     {level:7440,type:"FBD",priority:"a",notes:"7435-40 is next support: ES set a nice low near 7440 at 7:40PM Wednesday Dec 23 and another there at 9:30AM Monday from which it ripped. Let it flush to 7435 and recover 7444 to get long."},
@@ -7503,6 +7546,80 @@ var setupDays = [
 // discloses lot/contract counts or dollar P&L), so it's rendered with a dedicated
 // card, not the $-based MES/SPY renderCard() used for Dev's own trades.
 var dissections = {
+  "12/31/2026": {
+    intro: "A Thursday that finally gave the elevator down sell: ES came into 7355, the bottom of the Xmas eve bull flag, flushed it before dawn (down to 7352), recovered, then lost it again and went vertical to the 7274-79 shelf by 12:30PM. Adam took the morning 7355 Failed Breakdown and sat out the afternoon.",
+    adamTrade: {
+      label: "7355 Failed Breakdown (Thu 8:45AM)",
+      entryPrice: 7360,
+      entryTime: "8:45 AM Thu 12/31",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"7370", price:7370, portion:"75% locked in at 1st up", status:"hit"},
+        {label:"7380", price:7380, portion:"more at 2nd up, ES came a couple points shy", status:"miss"},
+        {label:"7375", price:7375, portion:"locked in on the way down, 10% left to work", status:"hit"},
+        {label:"Runner", price:null, portion:"10% left to work", status:"open"}
+      ],
+      narrative: "At 7:30AM Thursday ES was at 7355 support, having flushed it a few hours earlier down to 7352 and recovered. He had written in the previous newsletter that the 7355 Failed Breakdown was highly actionable. The 7360 trigger hit at 8:45AM and he went long, locking in 75% at 7370 and trying for more at 7380; ES came a couple of points shy, so he locked in more at 7375 on the way down and left 10% to work. ES then dipped to 7335 support by 9:50AM and bounced to 7355, but he didn't touch that backtest. It kept falling into the 7310s, and the next planned support was 7279. With a green trade in the books he was in profit protection mode and did not take the 7274-79 Failed Breakdown either."
+    },
+    recapSetups: [
+      { level:"7335", setupLabel:"7335 Backtest (9:45AM Low)", time:"Thu Dec 31 ~9:50 AM", outcome:"notrigger", outcomeLabel:"Bounced To 7355, Not Taken", note:"He wrote in the previous newsletter that one can try a backtest long at 7335 if you want a higher-risk entry. ES dipped here by 9:50AM and bounced to 7355. He didn't touch it, but would have been willing to long a 7335 recovery had it lost and recovered later." },
+      { level:"7279", setupLabel:"7274-79 Failed Breakdown Zone", time:"Thu Dec 31 12:30 PM", outcome:"notrigger", outcomeLabel:"Held And Bounced, Not Taken", note:"ES went into the 7310s with no planned supports until 7279. It got to the 7274-79 shelf by 12:30PM, held and bounced. He did not take it: he had already won on the 7355 Failed Breakdown, so he sat in profit protection mode." }
+    ],
+    whatsDifferent: [
+      "The Failed Breakdown returns reminder: on Dec 15 the 6960 macro Failed Breakdown went 500+ points; Wednesday's 7370 Failed Breakdown went about 20. He can never predict which batch an entry falls into. Generally returns approximate a normal distribution: most 30-50 points, ~15% on the right tail 70-600, ~15% on the left tail 4-15.",
+      "The cycle repeated again: elevator down, Failed Breakdown, short squeeze. It applies in uptrends and downtrends; in downtrends the squeezes don't retrace 100% of the sell and make a lower high.",
+      "His template: 1-2 trades a day, usually before 11AM or after 3PM, typically entering 7:30-8:30AM. First trade a win, he holds the runner and stops; first trade a loss, he trades one more; both losses, he quits for the day."
+    ]
+  },
+  "12/30/2026": {
+    intro: "A Wednesday that opened in the 7470s and finally sold off at 10:15AM, an elevator down from the 7470s to 7405 by 11:30AM. The 7435-40 shelf had already been used for a Failed Breakdown on Tuesday and didn't hold on the second drop through, so Adam waited for the planned 7370 sweep, which arrived at 3PM.",
+    adamTrade: {
+      label: "7370 Failed Breakdown (Wed 3:00PM)",
+      entryPrice: 7375,
+      entryTime: "3:00 PM Wed 12/30",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"7380", price:7380, portion:"75% locked in at 1st up", status:"hit"},
+        {label:"7385", price:7385, portion:"more at 2nd up, 10% left to work", status:"hit"},
+        {label:"Runner", price:null, portion:"10% left to work; ES ran to 7390s then dipped into Thursday morning", status:"open"}
+      ],
+      narrative: "He had written in the previous newsletter: 7370 is next down; wait for ES to sweep the 7367 9:30AM low from Wednesday Dec 23 and recover both that and 7370 before getting long. ES swept it down to 7358 by 2:30PM and by 3PM returned to 7370 and hit the 7375 (7370+5) trigger. He hopped back in and managed it level to level: 75% locked in at 7380 on 1st up, 25% left to run, more locked at 7385 on 2nd up, and 10% left to work. ES ran to the 7390s and then dipped into Thursday morning. Remember that price often but not always puts in a Failed Breakdown at a zone, rips, and then on a second test of the zone it often fails, which is why he skipped the second drop through 7435-40 earlier."
+    },
+    recapSetups: [
+      { level:"7440", setupLabel:"7435-40 Second Test (Elevator Down)", time:"Wed Dec 30 10:15 AM - 11:30 AM", outcome:"failed", outcomeLabel:"Second Test Failed Through, Not Taken", note:"ES flushed from the 7470s to about 7405 by 11:30AM, losing the 7435-40 shelf that had already put in a Failed Breakdown on Tuesday. The zone didn't hold on the second drop through. He would have been willing to long again if another Failed Breakdown of 7435-40 triggered; otherwise he was sidelined until the planned 7370 region." }
+    ],
+    whatsDifferent: [
+      "Second-test rule: price often (not always) puts in a Failed Breakdown at a zone, rips, and on a second test of the zone often fails. That is an average, not a rule.",
+      "He is only trading one hyper-specific set of conditions: a vertical elevator down sell into a Failed Breakdown. Otherwise he is just riding the long runner with the stop under the previous day's low.",
+      "He sized small on the holiday-week trades because of the low volatility."
+    ]
+  },
+  "12/29/2026": {
+    intro: "A Tuesday that opened in the 7470s with nothing to do but wait for an elevator down sell. ES took its time, finally sweeping the 7435-40 shelf into the 1:30PM low at 7438.",
+    adamTrade: {
+      label: "7435-40 Failed Breakdown (Tue 1:45PM)",
+      entryPrice: 7445,
+      entryTime: "1:45 PM Tue 12/29",
+      setup: "FBD",
+      result: "win",
+      targets: [
+        {label:"7454", price:7454, portion:"75% locked in at 1st up", status:"hit"},
+        {label:"7457", price:7457, portion:"more at 2nd up, 10% left to work", status:"hit"},
+        {label:"Runner", price:null, portion:"10% left to work; ES ran to the 7470s on Wednesday", status:"open"}
+      ],
+      narrative: "ES never tested 7435-40 Monday evening, so he waited. The significant low here was a cluster or shelf of lows (definition #3): the 7440ish low at 7:40PM Wednesday Dec 23 and another at 9:30AM Monday. ES swept it to 7438 by 1:30PM Tuesday, recovered 7440 and hit the 7445 (7440+5) Non-Acceptance trigger at 1:45PM. He took the long in small size due to the low holiday volatility, locking in 75% at 7454 on 1st up and 25% left to run, more at 7457 on 2nd up, 10% left to work. With a green trade in the books it was profit protection mode: sit on the runner and do nothing."
+    },
+    recapSetups: [
+      { level:"7440", setupLabel:"7435-40 Failed Breakdown (Monday Evening)", time:"Mon Dec 28 evening", outcome:"notrigger", outcomeLabel:"Not Triggered Monday, Triggered Tuesday 1:30PM", note:"He had written that one should let it flush to 7435 and recover 7444 to get long. ES never tested it Monday evening, so he waited; it triggered Tuesday at 1:45PM." }
+    ],
+    whatsDifferent: [
+      "Why this is a Failed Breakdown: a significant low has three definitions: 1) the prior day's low, 2) a multi-hour low or a low that produces a 20+ point move, 3) a cluster or shelf of lows. At 7435-40 it was number 3, a multi-touch shelf.",
+      "The first 5 points above the significant low are the danger zone for Failed Breakdowns: either see clear acceptance or wait for the Non-Acceptance protocol (recover by 5 points and hold a few minutes). Non-Acceptance suits shallow (under 10 points below) and fast Failed Breakdowns.",
+      "Profit protection mode after a win: sit on the runner and do nothing all day. A second or third trade only if the runner stops out below break-even and a new pre-planned setup emerges, risking only the first trade's profits to keep the day green."
+    ]
+  },
   "12/28/2026": {
     intro: "A Monday with no new entries: ES opened Sunday at 6PM with a rejection off the 7502 target and mildly retraced; Adam checked price at 7:30AM Monday with ES at 7464 and there was nothing to do. The recap also covers the post-newsletter run: ES was too strong Wednesday Dec 23 for any dip entry, and the only available entry was a high-risk 7425 breakout he didn't take, which paid massively into 7502 on Xmas eve.",
     adamTrade: {
